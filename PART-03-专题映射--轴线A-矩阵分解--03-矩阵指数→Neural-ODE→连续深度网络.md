@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-矩阵指数--neural-ode--连续深度网络"></a>
+<a name="section-1a6e70e4fadd917c5782"></a>
 
 # 矩阵指数 → Neural ODE → 连续深度网络
 
@@ -8,11 +8,11 @@
 
 **难度**：[进阶]（需要微分方程 + 线性代数 + 熟悉ResNet）
 
-<a name="section-一纯数学版"></a>
+<a name="section-4351d0b0e878365cfaa5"></a>
 
 ## 一、纯数学版
 
-<a name="section-11-从微分方程到矩阵指数"></a>
+<a name="section-ff7ef126472074b3710d"></a>
 
 ### 1.1 从微分方程到矩阵指数
 
@@ -55,9 +55,9 @@ e^{At} = I + At + \frac{(At)^2}{2!} + \frac{(At)^3}{3!} + \cdots = \sum_{k=0}^{\
 | $`\frac{d}{dt}e^{at} = ae^{at}`$ | $`\frac{d}{dt}e^{At} = Ae^{At}`$ |
 | $`e^{a(t+s)} = e^{at}e^{as}`$ | $`e^{A(t+s)} = e^{At}e^{As}`$（对同一矩阵 $`A`$ 无条件成立；需要可交换条件的是 $`AB=BA\Rightarrow e^{A+B}=e^Ae^B`$（这是充分条件；单次等式不推出交换）） |
 
-> 📖 微分方程解结构与线性代数的联系：[常微分方程详解](https://github.com/CacinieP/Mathematics-Universe/wiki/03-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6--07-%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B--%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E8%AF%A6%E8%A7%A3) 和 [跨分支深层联系](https://github.com/CacinieP/Mathematics-Universe/wiki/08-%E6%95%B0%E5%AD%A6%E8%81%94%E7%B3%BB%E7%BD%91%E7%BB%9C--%E8%B7%A8%E5%88%86%E6%94%AF%E6%B7%B1%E5%B1%82%E8%81%94%E7%B3%BB#section-12-%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E7%9A%84%E8%A7%A3%E7%BB%93%E6%9E%84--%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E7%9A%84%E8%A7%A3%E7%BB%93%E6%9E%84)
+> 📖 微分方程解结构与线性代数的联系：[常微分方程详解](https://github.com/CacinieP/Mathematics-Universe/wiki/03-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6--07-%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B--%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E8%AF%A6%E8%A7%A3) 和 [跨分支深层联系](https://github.com/CacinieP/Mathematics-Universe/wiki/08-%E6%95%B0%E5%AD%A6%E8%81%94%E7%B3%BB%E7%BD%91%E7%BB%9C--%E8%B7%A8%E5%88%86%E6%94%AF%E6%B7%B1%E5%B1%82%E8%81%94%E7%B3%BB#section-5033eb1d0f9d8a30b48e)
 
-<a name="section-12-计算矩阵指数"></a>
+<a name="section-8cda31fc35b5e5b05ba0"></a>
 
 ### 1.2 计算矩阵指数
 
@@ -84,7 +84,7 @@ e^{At} = Pe^{\Lambda t}P^{-1} = P\text{diag}(e^{\lambda_1 t}, \ldots, e^{\lambda
 | 逆 | $`(e^{At})^{-1} = e^{-At}`$ | 可逆，逆就是负时间 |
 | 特征值 | $`e^{At}`$ 的特征值 = $`e^{\lambda_i t}`$ | 每个特征值独立演化 |
 
-<a name="section-13-手动计算示例"></a>
+<a name="section-d7e10bec7a49f56c4c45"></a>
 
 ### 1.3 手动计算示例
 
@@ -123,7 +123,7 @@ e^{At} = P\begin{pmatrix} e^{-t} & 0 \\ 0 & e^{-2t} \end{pmatrix}P^{-1} = \begin
 
 **验证**：$`\mathbf{x}(t) = e^{At}\mathbf{x}(0)`$ 满足 $`\dot{\mathbf{x}} = A\mathbf{x}`$。
 
-<a name="section-14-物理直觉演化算符"></a>
+<a name="section-8b5052114b4a6952365e"></a>
 
 ### 1.4 物理直觉：演化算符
 
@@ -141,15 +141,15 @@ e^{At} = P\begin{pmatrix} e^{-t} & 0 \\ 0 & e^{-2t} \end{pmatrix}P^{-1} = \begin
 - 特征值 $`\lambda > 0`$ → 该方向**增长**（不稳定方向）
 - 特征值 $`\lambda = 0`$ → 该方向**不变**
 
-> 📖 矩阵指数与微分方程的完整理论：[跨分支深层联系](https://github.com/CacinieP/Mathematics-Universe/wiki/08-%E6%95%B0%E5%AD%A6%E8%81%94%E7%B3%BB%E7%BD%91%E7%BB%9C--%E8%B7%A8%E5%88%86%E6%94%AF%E6%B7%B1%E5%B1%82%E8%81%94%E7%B3%BB#section-13-%E7%9F%A9%E9%98%B5%E6%8C%87%E6%95%B0%E4%B8%8E%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B)
+> 📖 矩阵指数与微分方程的完整理论：[跨分支深层联系](https://github.com/CacinieP/Mathematics-Universe/wiki/08-%E6%95%B0%E5%AD%A6%E8%81%94%E7%B3%BB%E7%BD%91%E7%BB%9C--%E8%B7%A8%E5%88%86%E6%94%AF%E6%B7%B1%E5%B1%82%E8%81%94%E7%B3%BB#section-3d302ee14ef4f9dcf6ff)
 
 ---
 
-<a name="section-二从微分方程到-resnet"></a>
+<a name="section-c893679b57fc734cd78c"></a>
 
 ## 二、从微分方程到 ResNet
 
-<a name="section-21-resnet-的残差连接"></a>
+<a name="section-71fd78f622eb9f085fc9"></a>
 
 ### 2.1 ResNet 的残差连接
 
@@ -189,7 +189,7 @@ x₀ → x₀ + f(x₀) → x₀ + f(x₀) + f(x₀ + f(x₀)) → ...
 | $`f(\mathbf{x}) = A\mathbf{x}`$（线性） | $`f(\mathbf{x}_\theta)`$（可学习的非线性） |
 | 精确解：$`\mathbf{x}(t) = e^{At}\mathbf{x}(0)`$ | 递推：$`\mathbf{x}_{l+1}=\mathbf{x}_l+\Delta t f_l(\mathbf{x}_l)`$ |
 
-<a name="section-22-resnet-是-ode-求解器的离散化"></a>
+<a name="section-411fa05812970977dcc8"></a>
 
 ### 2.2 ResNet 是 ODE 求解器的离散化
 
@@ -219,11 +219,11 @@ x₀ → x₀ + f(x₀) → x₀ + f(x₀) + f(x₀ + f(x₀)) → ...
 
 ---
 
-<a name="section-三neural-ode连续深度网络"></a>
+<a name="section-ef8a4694a2f4ba2db64f"></a>
 
 ## 三、Neural ODE：连续深度网络
 
-<a name="section-31-定义"></a>
+<a name="section-96eda4875ead1218ad45"></a>
 
 ### 3.1 定义
 
@@ -251,7 +251,7 @@ Neural ODE 不把网络定义为一系列离散层，而是定义为**一个连�
 
 
 
-<a name="section-32-为什么叫neural-ode"></a>
+<a name="section-5452583eb345bbeb7b7e"></a>
 
 ### 3.2 为什么叫"Neural ODE"
 
@@ -269,7 +269,7 @@ Layer L: h_L = ...          ODE solver 自动计算
 - ResNet：固定层数 $`L`$，每层做一次残差跳跃
 - Neural ODE：固定**时间区间** $`[t_0, t_1]`$，自适应 ODE solver 根据容差决定需要多少"微步"（固定步长求解器须指定离散网格）
 
-<a name="section-33-pytorch-实现"></a>
+<a name="section-5d0166b773271b5c1727"></a>
 
 ### 3.3 PyTorch 实现
 
@@ -319,7 +319,7 @@ for x, y in train_loader:
     optimizer.step()
 ```
 
-<a name="section-34-ode-solver-的选择"></a>
+<a name="section-39cea6479a18dad6ab85"></a>
 
 ### 3.4 ODE Solver 的选择
 
@@ -357,11 +357,11 @@ def adaptive_step(f, t, y, h, tol=1e-4):
 
 ---
 
-<a name="section-四反向传播的新范式adjoint-method"></a>
+<a name="section-3c50faf11abd9581a121"></a>
 
 ## 四、反向传播的新范式：Adjoint Method
 
-<a name="section-41-普通反向传播的问题"></a>
+<a name="section-3027988e9ec970f51964"></a>
 
 ### 4.1 普通反向传播的问题
 
@@ -372,7 +372,7 @@ def adaptive_step(f, t, y, h, tol=1e-4):
 - ODE solver 可能取数百到数千个微步
 - **存储所有中间状态不现实**
 
-<a name="section-42-adjoint-methodo1-内存"></a>
+<a name="section-5f43f831f297a30bc1cc"></a>
 
 ### 4.2 Adjoint Method：$`O(1)`$ 内存
 
@@ -432,11 +432,11 @@ def backward_pass(f, t_span, h_final, adj_final):
 
 ---
 
-<a name="section-五neural-ode-的实际应用"></a>
+<a name="section-de51d56aae5f3c50907f"></a>
 
 ## 五、Neural ODE 的实际应用
 
-<a name="section-51-图像分类"></a>
+<a name="section-f022e9d9bed102a03c04"></a>
 
 ### 5.1 图像分类
 
@@ -447,7 +447,7 @@ Neural ODE 在 ImageNet 上：
 - 可以通过调整ODE solver的容差（tolerance）在**精度和速度之间trade-off**
 - 精度与速度需在具体数据集、求解容差和架构下比较，不能由连续深度推出与 ResNet 等效
 
-<a name="section-52-连续时间序列建模"></a>
+<a name="section-1a09098772988e40be84"></a>
 
 ### 5.2 连续时间序列建模
 
@@ -464,7 +464,7 @@ observation_times = torch.tensor([0.0, 0.3, 1.2, 3.5, 7.0])  # 不均匀采样
 observed = odeint(func, x0, observation_times)  # (len(observation_times), ...)
 ```
 
-<a name="section-53-生成模型cnf连续归一化流"></a>
+<a name="section-bc6a4a9b5193e779c9af"></a>
 
 ### 5.3 生成模型：CNF（连续归一化流）
 
@@ -494,7 +494,7 @@ Neural ODE 的一个变种——**连续归一化流**：
 
 ---
 
-<a name="section-六完整进化链"></a>
+<a name="section-440d312e2e8100dd8729"></a>
 
 ## 六、完整进化链
 
@@ -533,7 +533,7 @@ Neural ODE 的一个变种——**连续归一化流**：
 
 ---
 
-<a name="section-七直觉总结"></a>
+<a name="section-ad41d1093638bafc1ace"></a>
 
 ## 七、直觉总结
 
@@ -559,11 +559,11 @@ Neural ODE 的一个变种——**连续归一化流**：
 
 ---
 
-<a name="section-八延伸阅读"></a>
+<a name="section-3234fced76d40ccac8c2"></a>
 
 ## 八、延伸阅读
 
-<a name="section-论文"></a>
+<a name="section-916a0b17530c915bab5c"></a>
 
 ### 论文
 - **Neural ODE**：Chen et al. (2018) "Neural Ordinary Differential Equations" — NeurIPS 最佳论文
@@ -571,20 +571,20 @@ Neural ODE 的一个变种——**连续归一化流**：
 - **CNF**：Chen et al. (2018) "Neural Ordinary Differential Equations"（同一篇）— 第4节
 - **FFJORD**：Grathwohl et al. (2018) "FFJORD: Free-Form Continuous Dynamics for Scalable Reversible Generative Models"
 
-<a name="section-代码"></a>
+<a name="section-e6f04ffbaa424001e971"></a>
 
 ### 代码
 - [torchdiffeq](https://github.com/rtqichen/torchdiffeq) — 官方 ODE solver 库（PyTorch）
 - [torchcde](https://github.com/patrick-kidger/torchcde) — 控制微分方程库
 - [torchdyn](https://github.com/DiffEqML/torchdyn) — 连续深度模型完整工具包
 
-<a name="section-课程"></a>
+<a name="section-60db1afb402244837613"></a>
 
 ### 课程
 - [CS229T: Trustworthy ML](https://cs229t.stanford.edu/) — Stanford 的可信机器学习（Trustworthy ML）专题
 - [NeurIPS 2018 教程](https://slideslive.com/neurips-2018) — Neural ODE 作者本人的教程
 
-<a name="section-关联文章"></a>
+<a name="section-80b848411cf301d7674f"></a>
 
 ### 关联文章
 - [特征值分解 → PCA → 自编码器](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFA-%E7%9F%A9%E9%98%B5%E5%88%86%E8%A7%A3--01-%E7%89%B9%E5%BE%81%E5%80%BC%E5%88%86%E8%A7%A3%E2%86%92PCA%E2%86%92%E8%87%AA%E7%BC%96%E7%A0%81%E5%99%A8)（轴线A上一篇）
@@ -593,7 +593,7 @@ Neural ODE 的一个变种——**连续归一化流**：
 
 ---
 
-<a name="section-联系网络"></a>
+<a name="section-e66b0b57aab840ceec82"></a>
 
 ## 联系网络
 

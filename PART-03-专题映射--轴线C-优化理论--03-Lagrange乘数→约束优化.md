@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-lagrange-乘数--约束优化"></a>
+<a name="section-cf203fd2d8ae09be94f3"></a>
 
 # Lagrange 乘数 → 约束优化
 
@@ -8,11 +8,11 @@
 
 **难度**：[进阶]（需要多元微分 + 了解 GAN/RL 基本概念）
 
-<a name="section-一纯数学版"></a>
+<a name="section-4351d0b0e878365cfaa5"></a>
 
 ## 一、纯数学版
 
-<a name="section-11-问题定义"></a>
+<a name="section-08a199a18f6eb85e1854"></a>
 
 ### 1.1 问题定义
 
@@ -54,9 +54,9 @@
         (可能不在约束上)              (在约束与等高线相切处)
 ```
 
-> 📖 Lagrange 乘数法的完整推导：[多元微分学详解](https://github.com/CacinieP/Mathematics-Universe/wiki/03-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6--04-%E5%A4%9A%E5%85%83%E5%BE%AE%E5%88%86%E5%AD%A6--%E5%A4%9A%E5%85%83%E5%BE%AE%E5%88%86%E5%AD%A6%E8%AF%A6%E8%A7%A3#section-32-%E6%9D%A1%E4%BB%B6%E6%9E%81%E5%80%BClagrange%E4%B9%98%E6%95%B0%E6%B3%95)
+> 📖 Lagrange 乘数法的完整推导：[多元微分学详解](https://github.com/CacinieP/Mathematics-Universe/wiki/03-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6--04-%E5%A4%9A%E5%85%83%E5%BE%AE%E5%88%86%E5%AD%A6--%E5%A4%9A%E5%85%83%E5%BE%AE%E5%88%86%E5%AD%A6%E8%AF%A6%E8%A7%A3#section-c18a44de84b4c745ba44)
 
-<a name="section-12-lagrange-乘数法"></a>
+<a name="section-8acf1717acd6276df784"></a>
 
 ### 1.2 Lagrange 乘数法
 
@@ -101,7 +101,7 @@
 
 这个几何等价要求两个梯度均非零；$`\nabla f=0`$ 时乘数条件仍可成立，但目标等值面可能退化，不能直接称为相切。
 
-<a name="section-13-不等式约束kkt-条件"></a>
+<a name="section-fff927c41f070d93cd0b"></a>
 
 ### 1.3 不等式约束：KKT 条件
 
@@ -124,11 +124,11 @@
 
 ---
 
-<a name="section-二第一次应用gan-中的判别器"></a>
+<a name="section-8fd401d3d1a7fa9f86a2"></a>
 
 ## 二、第一次应用：GAN 中的判别器
 
-<a name="section-21-gan-的极小极大博弈"></a>
+<a name="section-c23b735eb545e4574704"></a>
 
 ### 2.1 GAN 的极小极大博弈
 
@@ -165,7 +165,7 @@ GAN（Generative Adversarial Network）的目标：
 
 
 
-<a name="section-22-最优判别器"></a>
+<a name="section-6bf5bd626d5b2976f143"></a>
 
 ### 2.2 最优判别器
 
@@ -190,7 +190,7 @@ D^*(x) = \frac{p_{\text{data}}(x)}{p_{\text{data}}(x) + p_G(x)}
 
 **这是在 $`p_{\text{data}}(x)+p_G(x)>0`$ 处的最优判别器**；两者均为零处任意取值。
 
-<a name="section-23-最优生成器"></a>
+<a name="section-72fe1aa97b02848e99f0"></a>
 
 ### 2.3 最优生成器
 
@@ -250,11 +250,11 @@ class GAN:
 
 ---
 
-<a name="section-三第二次应用强化学习中的约束"></a>
+<a name="section-0c16b171ba304c959ac7"></a>
 
 ## 三、第二次应用：强化学习中的约束
 
-<a name="section-31-带约束的-rl-问题"></a>
+<a name="section-c2bb16b790954416e4af"></a>
 
 ### 3.1 带约束的 RL 问题
 
@@ -280,7 +280,7 @@ class GAN:
 
 
 
-<a name="section-32-lagrange-方法在-rl-中的应用"></a>
+<a name="section-033a051458dbc780ec1e"></a>
 
 ### 3.2 Lagrange 方法在 RL 中的应用
 
@@ -341,11 +341,11 @@ class LagrangianRL:
 
 ---
 
-<a name="section-四第三次应用对比学习中的-infonce-损失"></a>
+<a name="section-db7c5e01d7ee15aa9031"></a>
 
 ## 四、第三次应用：对比学习中的 InfoNCE 损失
 
-<a name="section-41-infonce-是互信息下界代理"></a>
+<a name="section-69e39e8f910614a3d2d3"></a>
 
 ### 4.1 InfoNCE 是互信息下界代理
 
@@ -361,7 +361,7 @@ class LagrangianRL:
 
 分母的 log-sum-exp 不能直接替换为 $`\log N`$；即便打分函数最优，有限负样本下也不一般得到等号。最小化 InfoNCE 最大化这个代理下界，不等于直接最大化真实互信息，也不是 Lagrange 对偶推导。
 
-<a name="section-42-triplet-loss-是间隔惩罚"></a>
+<a name="section-b7481b15a5432664d205"></a>
 
 ### 4.2 Triplet Loss 是间隔惩罚
 
@@ -394,7 +394,7 @@ def triplet_loss(anchor, positive, negative, margin=0.2):
 
 ---
 
-<a name="section-五完整映射图"></a>
+<a name="section-8eaebee800b07972f3ed"></a>
 
 ## 五、完整映射图
 
@@ -425,7 +425,7 @@ def triplet_loss(anchor, positive, negative, margin=0.2):
 
 ---
 
-<a name="section-六直觉总结"></a>
+<a name="section-33f13462b8d70de36e53"></a>
 
 ## 六、直觉总结
 
@@ -452,11 +452,11 @@ Lagrange:   min f(x) + λ·g(x)
 
 ---
 
-<a name="section-七延伸阅读"></a>
+<a name="section-42ff7ac3b03aff077be9"></a>
 
 ## 七、延伸阅读
 
-<a name="section-论文"></a>
+<a name="section-916a0b17530c915bab5c"></a>
 
 ### 论文
 - **GAN 理论**：Goodfellow et al. (2014) — 原始 GAN 论文的定理 1（全局最优）
@@ -464,13 +464,13 @@ Lagrange:   min f(x) + λ·g(x)
 - **对比学习**：Chen et al. (2020) "A Simple Framework for Contrastive Learning"
 - **安全 RL 综述**：García & Fernández (2015) "A Comprehensive Survey on Safe Reinforcement Learning"
 
-<a name="section-课程"></a>
+<a name="section-60db1afb402244837613"></a>
 
 ### 课程
 - [CS229: Constrained Optimization](https://cs229.stanford.edu/) — Lagrange / KKT 条件
 - [Stanford EE178: Lagrange Duality](https://web.stanford.edu/class/ee178/) — 对偶性的严格推导
 
-<a name="section-关联文章"></a>
+<a name="section-80b848411cf301d7674f"></a>
 
 ### 关联文章
 - [梯度 → 反向传播](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFC-%E4%BC%98%E5%8C%96%E7%90%86%E8%AE%BA--01-%E6%A2%AF%E5%BA%A6%E2%86%92%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD)（轴线C上一篇）
@@ -479,7 +479,7 @@ Lagrange:   min f(x) + λ·g(x)
 
 ---
 
-<a name="section-联系网络"></a>
+<a name="section-e66b0b57aab840ceec82"></a>
 
 ## 联系网络
 

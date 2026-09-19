@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-bayes-定理--贝叶斯神经网络"></a>
+<a name="section-39fae2b6789ea363d0c0"></a>
 
 # Bayes 定理 → 贝叶斯神经网络
 
@@ -8,11 +8,11 @@
 
 **难度**：[标准]（需要概率论基础 + 了解神经网络前向传播）
 
-<a name="section-一纯数学版"></a>
+<a name="section-4351d0b0e878365cfaa5"></a>
 
 ## 一、纯数学版
 
-<a name="section-11-bayes-公式"></a>
+<a name="section-1859932ec1a0d3186613"></a>
 
 ### 1.1 Bayes 公式
 
@@ -38,9 +38,9 @@ P(B) = \sum_i P(B|A_i)P(A_i) \quad (\text{若 } \{A_i\} \text{ 是完备事件�
 
 
 
-> 📖 条件概率与全概率公式：[随机事件与概率详解](https://github.com/CacinieP/Mathematics-Universe/wiki/05-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1--01-%E9%9A%8F%E6%9C%BA%E4%BA%8B%E4%BB%B6%E4%B8%8E%E6%A6%82%E7%8E%87--%E9%9A%8F%E6%9C%BA%E4%BA%8B%E4%BB%B6%E4%B8%8E%E6%A6%82%E7%8E%87%E8%AF%A6%E8%A7%A3#section-12-%E6%9D%A1%E4%BB%B6%E6%A6%82%E7%8E%87%E9%93%BE)
+> 📖 条件概率与全概率公式：[随机事件与概率详解](https://github.com/CacinieP/Mathematics-Universe/wiki/05-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1--01-%E9%9A%8F%E6%9C%BA%E4%BA%8B%E4%BB%B6%E4%B8%8E%E6%A6%82%E7%8E%87--%E9%9A%8F%E6%9C%BA%E4%BA%8B%E4%BB%B6%E4%B8%8E%E6%A6%82%E7%8E%87%E8%AF%A6%E8%A7%A3#section-6cb3e7ecd26d6ccd7c78)
 
-<a name="section-12-用-monty-hall-问题直觉化"></a>
+<a name="section-89f4d3133f05b6767d6e"></a>
 
 ### 1.2 用 Monty Hall 问题直觉化
 
@@ -60,7 +60,7 @@ P(\text{车在门2}|\text{主持人开3}) = \frac{P(\text{开3}|\text{车在门2
 
 **直觉**：主持人知道答案，他的行为是"证据"。Bayes 公式教你如何把这个证据更新到你的信念中。
 
-<a name="section-13-连续形式贝叶斯推断"></a>
+<a name="section-137bada0b8c735d0184e"></a>
 
 ### 1.3 连续形式：贝叶斯推断
 
@@ -85,11 +85,11 @@ p(\theta|D) = \frac{p(D|\theta) \cdot p(\theta)}{p(D)}
 
 ---
 
-<a name="section-二第一次应用贝叶斯线性回归"></a>
+<a name="section-af2fa6b8ce827ec28e86"></a>
 
 ## 二、第一次应用：贝叶斯线性回归
 
-<a name="section-21-从确定性到概率性"></a>
+<a name="section-07aa7c88898398fb6746"></a>
 
 ### 2.1 从确定性到概率性
 
@@ -105,7 +105,7 @@ p(\theta|D) = \frac{p(D|\theta) \cdot p(\theta)}{p(D)}
 预测:     p(y|x) = ∫p(y|x,w)p(w|D)dw    ← 积分所有可能的w
 ```
 
-<a name="section-22-共轭先验的优雅"></a>
+<a name="section-8ee226d4448b5ebea6da"></a>
 
 ### 2.2 共轭先验的优雅
 
@@ -181,11 +181,11 @@ def predict_bayesian(x_new, mu_post, Sigma_post, sigma=0.1):
 
 ---
 
-<a name="section-三第二次应用贝叶斯神经网络"></a>
+<a name="section-154c11bdb4499bad4f89"></a>
 
 ## 三、第二次应用：贝叶斯神经网络
 
-<a name="section-31-为什么不能用共轭先验"></a>
+<a name="section-d69cf8783c8ec13959bf"></a>
 
 ### 3.1 为什么不能用共轭先验
 
@@ -198,7 +198,7 @@ def predict_bayesian(x_new, mu_post, Sigma_post, sigma=0.1):
 
 贝叶斯神经网络在 1990 年代已有研究；大规模近似推断的计算成本一直是挑战。
 
-<a name="section-32-变分推断用可学习的分布近似后验"></a>
+<a name="section-8c6071cff75556df4d92"></a>
 
 ### 3.2 变分推断：用可学习的分布近似后验
 
@@ -248,7 +248,7 @@ D_{KL}(q_\phi(\theta) \| p(\theta|D)) = \mathbb{E}_{q_\phi}[\log q_\phi(\theta)]
 - 第一项：让神经网络在"可能的权重"上都拟合数据（期望）
 - 第二项：让权重分布接近先验（防止过拟合）
 
-<a name="section-33-重参数化技巧概率版"></a>
+<a name="section-303dc0a37b91301c457f"></a>
 
 ### 3.3 重参数化技巧（概率版）
 
@@ -319,7 +319,7 @@ loss = model.elbo_loss(x, y, dataset_size=60)
 loss.backward()
 ```
 
-<a name="section-34-贝叶斯神经网络-vs-普通神经网络"></a>
+<a name="section-83c4df6ecd67189bee52"></a>
 
 ### 3.4 贝叶斯神经网络 vs 普通神经网络
 
@@ -334,11 +334,11 @@ loss.backward()
 
 ---
 
-<a name="section-四第三次应用mc-dropout--不精确但实用的近似"></a>
+<a name="section-8351964536b8d152fd08"></a>
 
 ## 四、第三次应用：MC Dropout — 不精确但实用的近似
 
-<a name="section-41-深度学习的朴素贝叶斯"></a>
+<a name="section-120c5ab2a44375b5f3f4"></a>
 
 ### 4.1 深度学习的"朴素贝叶斯"
 
@@ -391,7 +391,7 @@ def mc_dropout_predict(model, x, n_samples=20):
 
 ```
 
-<a name="section-42-不确定性的两种类型"></a>
+<a name="section-c88413b13be6a6163509"></a>
 
 ### 4.2 不确定性的两种类型
 
@@ -415,11 +415,11 @@ def mc_dropout_predict(model, x, n_samples=20):
 
 ---
 
-<a name="section-五bayes-在深度学习其他地方的影子"></a>
+<a name="section-1a8286e5ce52e8031621"></a>
 
 ## 五、Bayes 在深度学习其他地方的影子
 
-<a name="section-51-正则化--先验"></a>
+<a name="section-df2f78d37d3073dd5aec"></a>
 
 ### 5.1 正则化 = 先验
 
@@ -434,7 +434,7 @@ def mc_dropout_predict(model, x, n_samples=20):
 
 **关键洞见**：显式参数惩罚在合适归一化下可对应 MAP 先验；Dropout、数据增强等其他机制不能一概等同于先验选择。
 
-<a name="section-52-训练--求后验"></a>
+<a name="section-e50bc6df52f49da6660b"></a>
 
 ### 5.2 训练 = 求后验
 
@@ -446,7 +446,7 @@ def mc_dropout_predict(model, x, n_samples=20):
 
 ---
 
-<a name="section-六直觉总结"></a>
+<a name="section-33f13462b8d70de36e53"></a>
 
 ## 六、直觉总结
 
@@ -471,24 +471,24 @@ MC Dropout:      多次掩码前向传播 = 近似预测采样
 
 ---
 
-<a name="section-七延伸阅读"></a>
+<a name="section-42ff7ac3b03aff077be9"></a>
 
 ## 七、延伸阅读
 
-<a name="section-论文"></a>
+<a name="section-916a0b17530c915bab5c"></a>
 
 ### 论文
 - **贝叶斯深度学习综述**：Gal (2016) "Uncertainty in Deep Learning" — PhD thesis, UCL
 - **MC Dropout**：Gal & Ghahramani (2016) "Dropout as a Bayesian Approximation"
 - **贝叶斯神经网络**：[Blundell et al. (2015), Weight Uncertainty in Neural Networks](https://proceedings.mlr.press/v37/blundell15.html) — 重参数化技巧首次系统用于 BNN 权重（Bayes by Backprop；技巧本身更早出自 Kingma & Welling 2013 / Rezende et al. 2014）
 
-<a name="section-课程"></a>
+<a name="section-60db1afb402244837613"></a>
 
 ### 课程
 - [Bayesian Deep Learning Workshop](https://bayesiandeeplearning.org/) — 贝叶斯深度学习专题报告与论文
 - [CS229T: Trustworthy ML](https://cs229t.stanford.edu/) — Stanford 不确定性量化专题
 
-<a name="section-关联文章"></a>
+<a name="section-80b848411cf301d7674f"></a>
 
 ### 关联文章
 - [MLE → 交叉熵损失](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFB-%E6%A6%82%E7%8E%87%E6%A8%A1%E5%9E%8B--02-MLE%E2%86%92%E4%BA%A4%E5%8F%89%E7%86%B5%E6%8D%9F%E5%A4%B1)（轴线B下一篇）
@@ -497,7 +497,7 @@ MC Dropout:      多次掩码前向传播 = 近似预测采样
 
 ---
 
-<a name="section-联系网络"></a>
+<a name="section-e66b0b57aab840ceec82"></a>
 
 ## 联系网络
 

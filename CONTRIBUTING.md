@@ -1,16 +1,16 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-贡献指南"></a>
+<a name="section-c23b3122c231cececd2a"></a>
 
 # 贡献指南
 
 感谢你对 **math-to-deep-learning** 的兴趣！本仓库的目标是用应用数学串联数学知识与深度学习。欢迎贡献。
 
-<a name="section-如何贡献"></a>
+<a name="section-83f9cc87d865b6ff24a6"></a>
 
 ## 如何贡献
 
-<a name="section-报告问题"></a>
+<a name="section-0f7d68ecdcf65b2d15d8"></a>
 
 ### 报告问题
 
@@ -19,13 +19,13 @@
 - 问题描述
 - 建议的修改
 
-<a name="section-修正笔误与排版"></a>
+<a name="section-96969721ddcdcb6d8886"></a>
 
 ### 修正笔误与排版
 
 小修复（错字、公式排版、链接失效）直接提 PR，无需先开 Issue。
 
-<a name="section-贡献新内容"></a>
+<a name="section-602293a5f7fb250d7189"></a>
 
 ### 贡献新内容
 
@@ -43,7 +43,7 @@
 - 延伸阅读（论文 + 关联文章）
 - 联系网络框（`⬆上游 ⬇下游 ↔横联 🔗跨域`）
 
-<a name="section-写作规范"></a>
+<a name="section-74e4a787cedf69663235"></a>
 
 ## 写作规范
 
@@ -53,7 +53,7 @@
 - **术语**：中文为主，专有名词首次出现给英文（如"反向传播（backpropagation）"）
 - **难度递进**：从纯数学直觉 → ML 映射 → 工程实现，层层深入
 
-<a name="section-协作流程"></a>
+<a name="section-12f093445ac51d503549"></a>
 
 ## 协作流程
 
@@ -68,7 +68,7 @@ PR 合并前会检查：
 - [ ] 双向链接有效
 - [ ] 联系网络框完整
 
-<a name="section-许可证"></a>
+<a name="section-1b2ad79bbbdabd3e3d57"></a>
 
 ## 许可证
 
@@ -79,7 +79,7 @@ PR 合并前会检查：
 > 数学是深度学习的母语，代码是它的语法。欢迎一起把这条"从纸笔推导到 GPU 训练"的理解线织得更密。
 
 
-<a name="section-在线阅读版与本地检查"></a>
+<a name="section-21ed8be04de4f7923fc9"></a>
 
 ## 在线阅读版与本地检查
 
@@ -104,7 +104,7 @@ python -m mkdocs serve
 
 PR 会运行构建和链接检查；合并到 `main` 后，GitHub Actions 发布到 GitHub Pages。仓库 Pages 的 Source 应设置为 **GitHub Actions**。
 
-<a name="section-python-示例回归"></a>
+<a name="section-c0c7aef2e94c926439ca"></a>
 
 ## Python 示例回归
 
@@ -118,7 +118,7 @@ python scripts/test_examples.py
 测试从正文读取函数/类，执行小规模 CPU 数值检查；接口片段须注明所需上下文。CI 将示例回归与阅读站构建分开运行，两者均通过才部署。
 
 
-<a name="section-github-wiki-同步"></a>
+<a name="section-4904a9c236865f4f3f78"></a>
 
 ## GitHub Wiki 同步
 

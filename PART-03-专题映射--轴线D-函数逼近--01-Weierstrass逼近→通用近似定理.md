@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-weierstrass-逼近--通用近似定理"></a>
+<a name="section-3c7628320e1862c213fb"></a>
 
 # Weierstrass 逼近 → 通用近似定理
 
@@ -8,11 +8,11 @@
 
 **难度**：[标准]（需要连续性 + 一致收敛 + 一点泛函直觉）
 
-<a name="section-一纯数学版weierstrass-逼近定理"></a>
+<a name="section-a65488b7a75a9e0d4c72"></a>
 
 ## 一、纯数学版：Weierstrass 逼近定理
 
-<a name="section-11-定理陈述"></a>
+<a name="section-a8182e410692ab073015"></a>
 
 ### 1.1 定理陈述
 
@@ -30,7 +30,7 @@
 
 > 📖 连续函数空间：[极限与连续详解](https://github.com/CacinieP/Mathematics-Universe/wiki/03-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6--01-%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD--%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD%E8%AF%A6%E8%A7%A3)
 
-<a name="section-12-bernstein-多项式构造性证明"></a>
+<a name="section-7e5e02f17bf017947797"></a>
 
 ### 1.2 Bernstein 多项式构造性证明
 
@@ -55,7 +55,7 @@ B_n(f)(x) = \sum_{k=0}^n f\left(\frac{k}{n}\right) \binom{n}{k} x^k (1-x)^{n-k}
 
 > 📖 大数定律：[大数定律与中心极限定理详解](https://github.com/CacinieP/Mathematics-Universe/wiki/05-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1--05-%E5%A4%A7%E6%95%B0%E5%AE%9A%E5%BE%8B%E4%B8%8E%E4%B8%AD%E5%BF%83%E6%9E%81%E9%99%90%E5%AE%9A%E7%90%86--%E5%A4%A7%E6%95%B0%E5%AE%9A%E5%BE%8B%E4%B8%8E%E4%B8%AD%E5%BF%83%E6%9E%81%E9%99%90%E5%AE%9A%E7%90%86%E8%AF%A6%E8%A7%A3)
 
-<a name="section-13-函数空间的视角"></a>
+<a name="section-79ff9f1a18d16f55fbdf"></a>
 
 ### 1.3 函数空间的视角
 
@@ -75,11 +75,11 @@ B_n(f)(x) = \sum_{k=0}^n f\left(\frac{k}{n}\right) \binom{n}{k} x^k (1-x)^{n-k}
 
 ---
 
-<a name="section-二从多项式到神经网络换一组基"></a>
+<a name="section-2046f31a15f1daa9e4ce"></a>
 
 ## 二、从多项式到神经网络：换一组"基"
 
-<a name="section-21-通用近似定理cybenko-1989"></a>
+<a name="section-2163be46ca62da0070d3"></a>
 
 ### 2.1 通用近似定理（Cybenko, 1989）
 
@@ -101,7 +101,7 @@ B_n(f)(x) = \sum_{k=0}^n f\left(\frac{k}{n}\right) \binom{n}{k} x^k (1-x)^{n-k}
 
 两者都说：**某种简单函数族的线性组合能逼近任何连续函数**。
 
-<a name="section-22-hahn-banach-定理的妙用证明核心"></a>
+<a name="section-36142108d721243061fb"></a>
 
 ### 2.2 Hahn-Banach 定理的妙用（证明核心）
 
@@ -114,7 +114,7 @@ Cybenko 的证明用了**泛函分析的对偶论证**：
 
 **意义**：纯泛函分析的工具给出了神经网络表达能力的根基。
 
-<a name="section-23-多元与多层的推广"></a>
+<a name="section-23d202cfeb95e131d298"></a>
 
 ### 2.3 多元与多层的推广
 
@@ -123,11 +123,11 @@ Cybenko 的证明用了**泛函分析的对偶论证**：
 
 ---
 
-<a name="section-三宽度-vs-深度逼近效率的鸿沟"></a>
+<a name="section-884f1ff6f0b31f664d59"></a>
 
 ## 三、宽度 vs 深度：逼近效率的鸿沟
 
-<a name="section-31-单层要多少神经元"></a>
+<a name="section-1af17ed0392f06788785"></a>
 
 ### 3.1 单层要多少神经元
 
@@ -143,7 +143,7 @@ N = O\left(\left(\frac{L}{\varepsilon}\right)^d\right)
 
 **维数灾难**：一般函数的这种网格构造随维度很昂贵；这不是不带条件的单隐层网络最优宽度定理，结构化函数可能容易得多。
 
-<a name="section-32-深度的指数加速"></a>
+<a name="section-b758dd94dbc6e41a5197"></a>
 
 ### 3.2 深度的指数加速
 
@@ -158,11 +158,11 @@ N = O\left(\left(\frac{L}{\varepsilon}\right)^d\right)
 
 ---
 
-<a name="section-四工程实现层可视化通用近似"></a>
+<a name="section-075da5513fedf5b310e3"></a>
 
 ## 四、工程实现层：可视化通用近似
 
-<a name="section-41-用-relu-网络逼近-sin"></a>
+<a name="section-3f53fe56925e8aedcde5"></a>
 
 ### 4.1 用 ReLU 网络逼近 sin
 
@@ -186,7 +186,7 @@ for _ in range(3000):
 # 64 个 ReLU 单元就能把 sin 逼近得很好
 ```
 
-<a name="section-42-观察宽度的效果"></a>
+<a name="section-bd560e5d89ed5652a1a3"></a>
 
 ### 4.2 观察宽度的效果
 
@@ -211,7 +211,7 @@ for width in [4, 16, 64, 256]:
 # width=256: 几乎与 sin 重合（MSE 接近 0）
 ```
 
-<a name="section-43-深度-vs-宽度的实验"></a>
+<a name="section-6305525274ede6d7944a"></a>
 
 ### 4.3 深度 vs 宽度的实验
 
@@ -228,7 +228,7 @@ deep    = nn.Sequential(nn.Linear(1, 32), nn.ReLU(),
 
 ---
 
-<a name="section-五定理的边界能逼近--能学到"></a>
+<a name="section-f6b1a1506b90e65f9233"></a>
 
 ## 五、定理的边界：能逼近 ≠ 能学到
 
@@ -242,7 +242,7 @@ deep    = nn.Sequential(nn.Linear(1, 32), nn.ReLU(),
 
 ---
 
-<a name="section-六完整映射图"></a>
+<a name="section-6dd0c6d27456bd00e2a6"></a>
 
 ## 六、完整映射图
 
@@ -274,7 +274,7 @@ deep    = nn.Sequential(nn.Linear(1, 32), nn.ReLU(),
 
 ---
 
-<a name="section-七直觉总结"></a>
+<a name="section-ad41d1093638bafc1ace"></a>
 
 ## 七、直觉总结
 
@@ -291,11 +291,11 @@ Cybenko  (1989):  任何连续函数 ≈ Σαᵢσ(wᵢ·x+bᵢ)(基: 神经元)
 
 ---
 
-<a name="section-八延伸阅读"></a>
+<a name="section-3234fced76d40ccac8c2"></a>
 
 ## 八、延伸阅读
 
-<a name="section-论文"></a>
+<a name="section-916a0b17530c915bab5c"></a>
 
 ### 论文
 - **Weierstrass (1885)** "Über die analytische Darstellbarkeit sogenannter willkürlicher Functionen"
@@ -303,7 +303,7 @@ Cybenko  (1989):  任何连续函数 ≈ Σαᵢσ(wᵢ·x+bᵢ)(基: 神经元)
 - **Hornik (1991)** "Approximation Capabilities of Multilayer Feedforward Networks"
 - **Telgarsky (2016)** "Benefits of Depth in Neural Networks"——深度指数优势
 
-<a name="section-关联文章"></a>
+<a name="section-80b848411cf301d7674f"></a>
 
 ### 关联文章
 - [02-Fourier分析→注意力机制](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFD-%E5%87%BD%E6%95%B0%E9%80%BC%E8%BF%91--02-Fourier%E5%88%86%E6%9E%90%E2%86%92%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6)（另一组基：三角函数）
@@ -312,7 +312,7 @@ Cybenko  (1989):  任何连续函数 ≈ Σαᵢσ(wᵢ·x+bᵢ)(基: 神经元)
 
 ---
 
-<a name="section-联系网络"></a>
+<a name="section-e66b0b57aab840ceec82"></a>
 
 ## 联系网络
 

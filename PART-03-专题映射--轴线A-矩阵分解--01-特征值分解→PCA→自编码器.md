@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-特征值分解--pca--自编码器"></a>
+<a name="section-caf1548c7c16759e6cf0"></a>
 
 # 特征值分解 → PCA → 自编码器
 
@@ -8,11 +8,11 @@
 
 **难度**：[标准]（需要线性代数基础 + 能写简单PyTorch）
 
-<a name="section-一纯数学版"></a>
+<a name="section-4351d0b0e878365cfaa5"></a>
 
 ## 一、纯数学版
 
-<a name="section-11-定义"></a>
+<a name="section-09620b16f0bdcba64d6f"></a>
 
 ### 1.1 定义
 
@@ -34,7 +34,7 @@ A = Q\Lambda Q^T
 
 > 📖 详细推导与性质：[特征值与特征向量详解](https://github.com/CacinieP/Mathematics-Universe/wiki/04-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0--05-%E7%89%B9%E5%BE%81%E5%80%BC%E4%B8%8E%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F--%E7%89%B9%E5%BE%81%E5%80%BC%E4%B8%8E%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E8%AF%A6%E8%A7%A3)
 
-<a name="section-12-关键性质"></a>
+<a name="section-534fee9ffb6d94dd130f"></a>
 
 ### 1.2 关键性质
 
@@ -45,7 +45,7 @@ A = Q\Lambda Q^T
 | 排序不变性 | 可以按 $`\vert{}\lambda_1\vert{} \geq \vert{}\lambda_2\vert{} \geq \cdots`$ 排序 | 协方差矩阵半正定，此时最大特征值才表示最大方差 |
 | Frobenius范数 | $`\Vert{}A\Vert{}_F^2 = \sum_i \lambda_i^2`$ | 矩阵的"能量"全部集中在特征值上 |
 
-<a name="section-13-手动计算示例"></a>
+<a name="section-d7e10bec7a49f56c4c45"></a>
 
 ### 1.3 手动计算示例
 
@@ -86,11 +86,11 @@ A = \begin{pmatrix} 1/\sqrt{2} & 1/\sqrt{2} \\ 1/\sqrt{2} & -1/\sqrt{2} \end{pma
 
 ---
 
-<a name="section-二第一次应用pca主成分分析"></a>
+<a name="section-16f4751f658d052ecb76"></a>
 
 ## 二、第一次应用：PCA（主成分分析）
 
-<a name="section-21-从特征值分解到数据降维"></a>
+<a name="section-8bdb7158aae1cc538eb1"></a>
 
 ### 2.1 从特征值分解到数据降维
 
@@ -126,7 +126,7 @@ X_{\text{reduced}} = XQ_k \quad (Q_k \text{ 是前 } k \text{ 个特征向量组
 
 **这就是 PCA**——没有神经网络，没有反向传播，只是矩阵乘法。
 
-<a name="section-22-为什么是主成分"></a>
+<a name="section-795b714585ba43f206a0"></a>
 
 ### 2.2 为什么是"主成分"
 
@@ -138,9 +138,9 @@ X_{\text{reduced}} = XQ_k \quad (Q_k \text{ 是前 } k \text{ 个特征向量组
 
 **保留前 $`k`$ 个主成分 = 保留最大的 $`k`$ 个特征值对应的方向**。
 
-> 📖 深入理解：[特征值与特征向量详解](https://github.com/CacinieP/Mathematics-Universe/wiki/04-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0--%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E5%85%A8%E8%B2%8C#section-52-%E9%87%8D%E8%A6%81%E6%80%A7%E8%B4%A8) 和 [数字特征详解](https://github.com/CacinieP/Mathematics-Universe/wiki/05-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1--04-%E6%95%B0%E5%AD%97%E7%89%B9%E5%BE%81--%E6%95%B0%E5%AD%97%E7%89%B9%E5%BE%81%E8%AF%A6%E8%A7%A3#section-%E4%B8%89%E5%8D%8F%E6%96%B9%E5%B7%AE%E4%B8%8E%E7%9B%B8%E5%85%B3%E7%B3%BB%E6%95%B0)
+> 📖 深入理解：[特征值与特征向量详解](https://github.com/CacinieP/Mathematics-Universe/wiki/04-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0--%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E5%85%A8%E8%B2%8C#section-aa2fbbb2f6d5bf1273fe) 和 [数字特征详解](https://github.com/CacinieP/Mathematics-Universe/wiki/05-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1--04-%E6%95%B0%E5%AD%97%E7%89%B9%E5%BE%81--%E6%95%B0%E5%AD%97%E7%89%B9%E5%BE%81%E8%AF%A6%E8%A7%A3#section-87ef766d30c6c6b1c73e)
 
-<a name="section-23-pca-的数学目标"></a>
+<a name="section-7d4e10ef1e98370ffa0c"></a>
 
 ### 2.3 PCA 的数学目标
 
@@ -172,9 +172,9 @@ PCA 等价于求解以下优化问题：
 
 **结论**：PCA 的第一主成分就是协方差矩阵的最大特征值对应的特征向量。
 
-这直接来自 [多元微分学详解](https://github.com/CacinieP/Mathematics-Universe/wiki/03-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6--04-%E5%A4%9A%E5%85%83%E5%BE%AE%E5%88%86%E5%AD%A6--%E5%A4%9A%E5%85%83%E5%BE%AE%E5%88%86%E5%AD%A6%E8%AF%A6%E8%A7%A3#section-32-%E6%9D%A1%E4%BB%B6%E6%9E%81%E5%80%BClagrange%E4%B9%98%E6%95%B0%E6%B3%95)。
+这直接来自 [多元微分学详解](https://github.com/CacinieP/Mathematics-Universe/wiki/03-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6--04-%E5%A4%9A%E5%85%83%E5%BE%AE%E5%88%86%E5%AD%A6--%E5%A4%9A%E5%85%83%E5%BE%AE%E5%88%86%E5%AD%A6%E8%AF%A6%E8%A7%A3#section-c18a44de84b4c745ba44)。
 
-<a name="section-24-手写-pca"></a>
+<a name="section-097056570214cde80225"></a>
 
 ### 2.4 手写 PCA
 
@@ -234,11 +234,11 @@ print(f"保留信息比例: {ratio:.1%}")  # 随机数据各主成分方差接�
 
 ---
 
-<a name="section-三第二次应用自编码器autoencoder"></a>
+<a name="section-eceba7fdb105d44801ca"></a>
 
 ## 三、第二次应用：自编码器（Autoencoder）
 
-<a name="section-31-pca-的局限性"></a>
+<a name="section-ddf7134f574c79de4922"></a>
 
 ### 3.1 PCA 的局限性
 
@@ -256,7 +256,7 @@ X_{\text{reduced}} = XQ_k \quad (\text{只有矩阵乘法})
 - 人脸图像：人脸位于一个**非线性流形**上（姿态、光照的变化是非线性的）
 - 文本嵌入：语义空间有复杂的弯曲结构
 
-<a name="section-32-用神经网络替代线性投影"></a>
+<a name="section-0906a2e0433c57a292f3"></a>
 
 ### 3.2 用神经网络替代线性投影
 
@@ -282,7 +282,7 @@ X ──[Q_k]──→ 低维表示          X ──[Encoder f_θ]──→ Z �
 
 
 
-<a name="section-33-为什么这继承了-pca"></a>
+<a name="section-648215c1d1a191dbe8a0"></a>
 
 ### 3.3 为什么这"继承"了 PCA
 
@@ -301,7 +301,7 @@ X ──[Q_k]──→ 低维表示          X ──[Encoder f_θ]──→ Z �
 
 > 这就是为什么自编码器的**瓶颈层（bottleneck）** 被称为"非线性 PCA"——线性时退化为 PCA，非线性时超越 PCA。
 
-<a name="section-34-带非线性激活的自编码器"></a>
+<a name="section-d71d42e9cd64e619ea65"></a>
 
 ### 3.4 带非线性激活的自编码器
 
@@ -379,11 +379,11 @@ with torch.no_grad():
 
 ---
 
-<a name="section-四同一条线上的下一个跳跃vae"></a>
+<a name="section-5dd9c7b25393d50f1b78"></a>
 
 ## 四、同一条线上的下一个跳跃：VAE
 
-<a name="section-41-从确定性到概率性"></a>
+<a name="section-3326d7f54294db680cea"></a>
 
 ### 4.1 从确定性到概率性
 
@@ -402,7 +402,7 @@ X → Z (固定)    X → z (固定)    X → N(μ, σ²) → z (随机)
                                   z = μ + σ ⊙ ε（重参数化）
 ```
 
-<a name="section-42-重参数化技巧的数学本质"></a>
+<a name="section-ee0795d1544606fd16e6"></a>
 
 ### 4.2 重参数化技巧的数学本质
 
@@ -445,7 +445,7 @@ def reparameterize(mu, logvar):
 
 > 📖 变分推断的数学基础：[实变函数与测度论](https://github.com/CacinieP/Mathematics-Universe/wiki/06-%E8%B6%85%E7%BA%B2%E6%8B%93%E5%B1%95--%E5%AE%9E%E5%8F%98%E5%87%BD%E6%95%B0%E4%B8%8E%E6%B5%8B%E5%BA%A6%E8%AE%BA)
 
-<a name="section-43-vae-损失函数重构--正则"></a>
+<a name="section-8f02ab23773a691ad563"></a>
 
 ### 4.3 VAE 损失函数：重构 + 正则
 
@@ -479,7 +479,7 @@ def vae_loss(x_hat, x, mu, logvar):
 
 ---
 
-<a name="section-五完整进化链"></a>
+<a name="section-3ce957a29cd24a1bc61a"></a>
 
 ## 五、完整进化链
 
@@ -520,7 +520,7 @@ def vae_loss(x_hat, x, mu, logvar):
 
 ---
 
-<a name="section-六直觉总结"></a>
+<a name="section-33f13462b8d70de36e53"></a>
 
 ## 六、直觉总结
 
@@ -542,30 +542,30 @@ A = QΛQ^T           X @ Q_k            encoder(X) → z
 
 ---
 
-<a name="section-七延伸阅读"></a>
+<a name="section-42ff7ac3b03aff077be9"></a>
 
 ## 七、延伸阅读
 
-<a name="section-论文"></a>
+<a name="section-916a0b17530c915bab5c"></a>
 
 ### 论文
 - **PCA**：Pearson (1901) 原始论文 — 最早的降维方法
 - **自编码器**：Hinton & Salakhutdinov (2006) "Reducing the Dimensionality of Data with Neural Networks" — 用栈式AE做预训练
 - **VAE**：Kingma & Welling (2013) "Auto-Encoding Variational Bayes" — 重参数化技巧的原始出处
 
-<a name="section-课程"></a>
+<a name="section-60db1afb402244837613"></a>
 
 ### 课程
 - [MIT 6.041 Probabilistic Systems Analysis](https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/) — PCA 的概率论视角
 - [Stanford CS229](https://cs229.stanford.edu/) — 降维和因子分析的数学推导
 
-<a name="section-代码"></a>
+<a name="section-e6f04ffbaa424001e971"></a>
 
 ### 代码
 - [scikit-learn PCA](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html) — 生产级PCA实现
 - [PyTorch VAE 示例](https://github.com/pytorch/examples/tree/main/vae) — 官方示例仓库中的变分自编码器实现
 
-<a name="section-关联文章"></a>
+<a name="section-80b848411cf301d7674f"></a>
 
 ### 关联文章
 - [SVD → 推荐系统 → 协同过滤](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFA-%E7%9F%A9%E9%98%B5%E5%88%86%E8%A7%A3--02-SVD%E2%86%92%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F%E2%86%92%E5%8D%8F%E5%90%8C%E8%BF%87%E6%BB%A4)（轴线A下一篇）
@@ -574,7 +574,7 @@ A = QΛQ^T           X @ Q_k            encoder(X) → z
 
 ---
 
-<a name="section-联系网络"></a>
+<a name="section-e66b0b57aab840ceec82"></a>
 
 ## 联系网络
 

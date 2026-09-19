@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-mle--交叉熵损失"></a>
+<a name="section-8d0f0a3aa05349f26cbe"></a>
 
 # MLE → 交叉熵损失
 
@@ -8,11 +8,11 @@
 
 **难度**：[标准]（需要概率论 + 了解softmax）
 
-<a name="section-一纯数学版"></a>
+<a name="section-4351d0b0e878365cfaa5"></a>
 
 ## 一、纯数学版
 
-<a name="section-11-最大似然估计mle"></a>
+<a name="section-93cacd9d74bb60459cd9"></a>
 
 ### 1.1 最大似然估计（MLE）
 
@@ -46,9 +46,9 @@
 
 
 
-> 📖 MLE 的完整推导与性质：[数理统计基础详解](https://github.com/CacinieP/Mathematics-Universe/wiki/05-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1--06-%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E5%9F%BA%E7%A1%80--%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E5%9F%BA%E7%A1%80%E8%AF%A6%E8%A7%A3#section-%E4%BA%8C%E5%8F%82%E6%95%B0%E4%BC%B0%E8%AE%A1)
+> 📖 MLE 的完整推导与性质：[数理统计基础详解](https://github.com/CacinieP/Mathematics-Universe/wiki/05-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1--06-%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E5%9F%BA%E7%A1%80--%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E5%9F%BA%E7%A1%80%E8%AF%A6%E8%A7%A3#section-9b2a1f53d312d506f0e4)
 
-<a name="section-12-mle-的核心思想"></a>
+<a name="section-79f84e0ef1a35cb4f9c4"></a>
 
 ### 1.2 MLE 的核心思想
 
@@ -62,11 +62,11 @@
 
 ---
 
-<a name="section-二从-mle-到交叉熵"></a>
+<a name="section-93eefa83249bee20d035"></a>
 
 ## 二、从 MLE 到交叉熵
 
-<a name="section-21-分类问题的似然"></a>
+<a name="section-2d56e864e460bf812a8d"></a>
 
 ### 2.1 分类问题的似然
 
@@ -91,7 +91,7 @@ p(y=c|x; \theta) = \text{softmax}(z)_c = \frac{e^{z_c}}{\sum_{j=1}^C e^{z_j}}
 
 
 
-<a name="section-22-交叉熵的定义"></a>
+<a name="section-10026d8efe437f42c5fb"></a>
 
 ### 2.2 交叉熵的定义
 
@@ -127,7 +127,7 @@ MLE:       -Σ log p(y_i | x_i; θ)
                     完全等价
 ```
 
-<a name="section-23-分类损失的完整推导"></a>
+<a name="section-1740afc6f629be73322a"></a>
 
 ### 2.3 分类损失的完整推导
 
@@ -153,7 +153,7 @@ loss = nll.mean()
 
 **这就是 `F.cross_entropy` 在内部做的事**——而且它把 softmax + NLL 合并成了一步（数值更稳定）。
 
-<a name="section-24-为什么不用-mse"></a>
+<a name="section-8f194c399e5dd7a49a51"></a>
 
 ### 2.4 为什么不用 MSE
 
@@ -194,13 +194,13 @@ softmax 的 Jacobian 为 $`\operatorname{diag}(p)-pp^T`$，不能把各类别当
 
 ---
 
-<a name="section-三第三次应用信息论解释"></a>
+<a name="section-e9540d5840a8210d1f30"></a>
 
 ## 三、第三次应用：信息论解释
 
 以下自然对数以 nat 为单位，换成 $`\log_2`$ 才以 bit 为单位。$`-\log_2 p(c)`$ 是理想码长，不必为整数；单符号前缀码不一定精确达到它，块编码可渐近逼近平均熵。
 
-<a name="section-31-交叉熵--编码一个事件所需的比特数"></a>
+<a name="section-1d0f6675f8d5de0d9cb8"></a>
 
 ### 3.1 交叉熵 = 编码一个事件所需的比特数
 
@@ -229,7 +229,7 @@ I(c) = -\log p(c)
 - $`-\log(0.01) \approx 4.6`$（很大的损失）
 - 意味着模型需要"很多比特"才能表达这个标签——编码效率极低
 
-<a name="section-32-交叉熵-vs-kl-散度"></a>
+<a name="section-f32c010a1727c5e06f43"></a>
 
 ### 3.2 交叉熵 vs KL 散度
 
@@ -255,7 +255,7 @@ D_{KL}(p \| q) = \sum_c p(c) \log \frac{p(c)}{q(c)} = H(p, q) - H(p)
 
 **直觉**：让模型的预测分布 $`q_\theta`$ 尽可能接近真实分布 $`p`$。
 
-<a name="section-33-从-bce-到-bcewithlogits"></a>
+<a name="section-d806d05d66d323ba99ea"></a>
 
 ### 3.3 从 BCE 到 BCEWithLogits
 
@@ -295,7 +295,7 @@ loss = F.binary_cross_entropy_with_logits(logits, targets)
 
 ---
 
-<a name="section-四完整映射图"></a>
+<a name="section-4aead330954883ca2fca"></a>
 
 ## 四、完整映射图
 
@@ -329,7 +329,7 @@ loss = F.binary_cross_entropy_with_logits(logits, targets)
 
 ---
 
-<a name="section-五直觉总结"></a>
+<a name="section-a419d6bcd16b0bd8cd5e"></a>
 
 ## 五、直觉总结
 
@@ -359,23 +359,23 @@ loss = F.binary_cross_entropy_with_logits(logits, targets)
 
 ---
 
-<a name="section-六延伸阅读"></a>
+<a name="section-dfcf3d1796a90d8c0c6d"></a>
 
 ## 六、延伸阅读
 
-<a name="section-论文"></a>
+<a name="section-916a0b17530c915bab5c"></a>
 
 ### 论文
 - **交叉熵与分类**：最早的信息论应用到分类
 - **标签平滑**：Szegedy et al. (2016) — 用 soften 的标签（而非 one-hot）减少过拟合，本质是修改 $`p(y)`$ 使其不那么极端
 
-<a name="section-代码"></a>
+<a name="section-e6f04ffbaa424001e971"></a>
 
 ### 代码
 - [PyTorch `F.cross_entropy`](https://pytorch.org/docs/stable/generated/torch.nn.functional.cross_entropy.html) — 合并 softmax + NLL + label smoothing
 - [PyTorch `F.binary_cross_entropy_with_logits`](https://pytorch.org/docs/stable/generated/torch.nn.functional.binary_cross_entropy_with_logits.html) — 二分类的数值稳定版本
 
-<a name="section-关联文章"></a>
+<a name="section-80b848411cf301d7674f"></a>
 
 ### 关联文章
 - [Bayes 定理 → 贝叶斯神经网络](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFB-%E6%A6%82%E7%8E%87%E6%A8%A1%E5%9E%8B--01-Bayes%E5%AE%9A%E7%90%86%E2%86%92%E8%B4%9D%E5%8F%B6%E6%96%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C)（轴线B上一篇）
@@ -384,7 +384,7 @@ loss = F.binary_cross_entropy_with_logits(logits, targets)
 
 ---
 
-<a name="section-联系网络"></a>
+<a name="section-e66b0b57aab840ceec82"></a>
 
 ## 联系网络
 

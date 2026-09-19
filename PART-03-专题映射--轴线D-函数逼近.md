@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-轴线d-函数逼近"></a>
+<a name="section-ed32e4c3da6b3045cda9"></a>
 
 # 轴线D-函数逼近
 

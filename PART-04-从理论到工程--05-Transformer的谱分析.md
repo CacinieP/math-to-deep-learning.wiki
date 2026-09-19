@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-transformer-的谱分析"></a>
+<a name="section-fb6d36d84623494dd012"></a>
 
 # Transformer 的谱分析
 
@@ -8,11 +8,11 @@
 
 **难度**：[前沿]（需要 SVD + 特征值 + 范数 + 注意力机制）
 
-<a name="section-一纯数学矩阵的谱"></a>
+<a name="section-66f7fe14916cb1ab0b3b"></a>
 
 ## 一、纯数学：矩阵的谱
 
-<a name="section-11-特征值谱"></a>
+<a name="section-e16cb435040cbb61e1cd"></a>
 
 ### 1.1 特征值谱
 
@@ -23,7 +23,7 @@
 
 > 📖 特征值与 SVD：[特征值与特征向量详解](https://github.com/CacinieP/Mathematics-Universe/wiki/04-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0--05-%E7%89%B9%E5%BE%81%E5%80%BC%E4%B8%8E%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F--%E7%89%B9%E5%BE%81%E5%80%BC%E4%B8%8E%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E8%AF%A6%E8%A7%A3)
 
-<a name="section-12-谱半径与稳定性"></a>
+<a name="section-09b97e09e7fadc23c8ec"></a>
 
 ### 1.2 谱半径与稳定性
 
@@ -43,11 +43,11 @@
 
 ---
 
-<a name="section-二注意力矩阵的谱结构"></a>
+<a name="section-3b7c86790cf4efa5e36d"></a>
 
 ## 二、注意力矩阵的谱结构
 
-<a name="section-21-行随机矩阵的特征值"></a>
+<a name="section-5f7016c252559d250a72"></a>
 
 ### 2.1 行随机矩阵的特征值
 
@@ -58,7 +58,7 @@
 
 **意义**：行随机矩阵可有多个模 1 特征值（如置换矩阵），特征模态与"频率"无一般对应；"低通"仅对局部平滑型注意力是经验事实，不能由行随机性推出。
 
-<a name="section-22-注意力可能近似低秩"></a>
+<a name="section-e7cd1f7efd52ea9d8814"></a>
 
 ### 2.2 注意力可能近似低秩
 
@@ -74,7 +74,7 @@
 
 **应用**：Linformer 等基于（近似）低秩投影把 $`O(N^2)`$ 复杂度降到 $`O(N)`$；Linear Attention 基于核函数与结合律、Performer 基于随机特征，同样绕开显式 $`N \times N`$ 注意力矩阵（三者机理不同，不都是"低秩近似"）。
 
-<a name="section-23-谱坍缩问题"></a>
+<a name="section-c8197cd3e61a24b2d8f8"></a>
 
 ### 2.3 谱坍缩问题
 
@@ -86,11 +86,11 @@
 
 ---
 
-<a name="section-三残差与-layernorm-的谱作用"></a>
+<a name="section-9ac978e289f0e022009f"></a>
 
 ## 三、残差与 LayerNorm 的谱作用
 
-<a name="section-31-残差保持恒等谱"></a>
+<a name="section-7772951cd55ac71e9159"></a>
 
 ### 3.1 残差保持恒等谱
 
@@ -110,7 +110,7 @@
 
 > 📖 残差的数学：[03-正交基→残差与变换](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFD-%E5%87%BD%E6%95%B0%E9%80%BC%E8%BF%91--03-%E6%AD%A3%E4%BA%A4%E5%9F%BA%E2%86%92%E6%AE%8B%E5%B7%AE%E4%B8%8E%E5%8F%98%E6%8D%A2)
 
-<a name="section-32-layernorm-的谱影响"></a>
+<a name="section-82260b0efee061ddf886"></a>
 
 ### 3.2 LayerNorm 的谱影响
 
@@ -118,11 +118,11 @@ LayerNorm 的标准化部分控制特征尺度，再施加可学习仿射参数�
 
 ---
 
-<a name="section-四工程诊断监控谱"></a>
+<a name="section-72cb87b1cc266de92e17"></a>
 
 ## 四、工程诊断：监控谱
 
-<a name="section-41-计算注意力矩阵的奇异值"></a>
+<a name="section-498e8e3e6f2a67a48d8f"></a>
 
 ### 4.1 计算注意力矩阵的奇异值
 
@@ -141,7 +141,7 @@ print("相对阈值 1% 的数值秩:", (S > 0.01 * S[0]).sum().item())
 # 数值秩小表示行/列近似线性依赖；均匀注意力也为秩 1，不代表权重集中于少数 token
 ```
 
-<a name="section-42-监控雅可比谱范数近似"></a>
+<a name="section-abe3d3f198abf19f51d4"></a>
 
 ### 4.2 监控雅可比谱范数（近似）
 
@@ -170,7 +170,7 @@ def spectral_norm_estimate(f, x, iters=50):
     return sigma
 ```
 
-<a name="section-43-用谱归一化稳定训练"></a>
+<a name="section-c89316eb5ed4fe4ba0f2"></a>
 
 ### 4.3 用谱归一化稳定训练
 
@@ -183,23 +183,23 @@ layer = sn(nn.Linear(512, 512))
 
 ---
 
-<a name="section-五谱视角能解释的现象"></a>
+<a name="section-2f9eeb45b2e643e6e2b0"></a>
 
 ## 五、谱视角能解释的现象
 
-<a name="section-51-为什么深-transformer-需要残差--norm"></a>
+<a name="section-6fe9edd3727e7e4798be"></a>
 
 ### 5.1 为什么深 Transformer 需要残差 + Norm
 
 两者常能改善优化：残差提供恒等通路，LayerNorm 控制激活尺度。但它们不把完整雅可比谱锁定为 1，也不是所有架构的必要条件；具体稳定性还取决于初始化、残差缩放和学习率。
 
-<a name="section-52-注意力的低秩--加速"></a>
+<a name="section-f0fae69e6a8f52c7c89b"></a>
 
 ### 5.2 注意力的低秩 → 加速
 
 既然 $`A`$ 近似低秩 $`k`$，可用 $`A \approx U_k V_k^\top`$ 把 $`AV`$ 的 $`O(N^2 d)`$ 降到 $`O(N k d)`$。这是低秩方法的一条加速路线；核化、稀疏注意力和精确的 FlashAttention 使用不同机制，且直接先求完整 SVD 并不能省去二次开销。
 
-<a name="section-53-token-趋同representation-collapse"></a>
+<a name="section-a4ca66d2a2a1be5de5a2"></a>
 
 ### 5.3 token 趋同（representation collapse）
 
@@ -207,7 +207,7 @@ layer = sn(nn.Linear(512, 512))
 
 ---
 
-<a name="section-六完整映射图"></a>
+<a name="section-6dd0c6d27456bd00e2a6"></a>
 
 ## 六、完整映射图
 
@@ -236,7 +236,7 @@ layer = sn(nn.Linear(512, 512))
 
 ---
 
-<a name="section-七直觉总结"></a>
+<a name="section-ad41d1093638bafc1ace"></a>
 
 ## 七、直觉总结
 
@@ -252,18 +252,18 @@ A 常低秩 ⇒ 少数方向垄断信息 ⇒ 可低秩近似加速
 
 ---
 
-<a name="section-八延伸阅读"></a>
+<a name="section-3234fced76d40ccac8c2"></a>
 
 ## 八、延伸阅读
 
-<a name="section-论文"></a>
+<a name="section-916a0b17530c915bab5c"></a>
 
 ### 论文
 - **Dong et al. (2021)** "Attention is not all you need: pure attention loses rank doubly exponentially"（纯注意力秩双指数坍缩——谱坍缩分析）
 - **Choromanski et al. (2020)** "Performer"——随机特征注意力近似
 - **Jing et al. (2022)** "Understanding Dimensional Collapse in Contrastive Self-supervised Learning"——维度坍缩分析
 
-<a name="section-关联文章"></a>
+<a name="section-80b848411cf301d7674f"></a>
 
 ### 关联文章
 - [04-注意力机制的线性代数本质](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-04-%E4%BB%8E%E7%90%86%E8%AE%BA%E5%88%B0%E5%B7%A5%E7%A8%8B--04-%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6%E7%9A%84%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E6%9C%AC%E8%B4%A8)（注意力的矩阵结构）
@@ -272,7 +272,7 @@ A 常低秩 ⇒ 少数方向垄断信息 ⇒ 可低秩近似加速
 
 ---
 
-<a name="section-联系网络"></a>
+<a name="section-e66b0b57aab840ceec82"></a>
 
 ## 联系网络
 

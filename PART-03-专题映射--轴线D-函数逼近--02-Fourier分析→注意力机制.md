@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-fourier-分析--注意力机制"></a>
+<a name="section-1a2e375688040007abe6"></a>
 
 # Fourier 分析 → 注意力机制
 
@@ -8,11 +8,11 @@
 
 **难度**：[进阶]（需要 Fourier 级数 + 内积空间 + 注意力机制基础）
 
-<a name="section-一纯数学版fourier-分解"></a>
+<a name="section-8d22b8714fc5560b1670"></a>
 
 ## 一、纯数学版：Fourier 分解
 
-<a name="section-11-fourier-级数"></a>
+<a name="section-b6627c5b727ad01eed27"></a>
 
 ### 1.1 Fourier 级数
 
@@ -40,7 +40,7 @@ f(x) = \sum_{n=-\infty}^{\infty} c_n e^{inx}, \quad c_n = \frac{1}{2\pi}\int_{-\
 
 > 📖 无穷级数与 Fourier：[无穷级数详解](https://github.com/CacinieP/Mathematics-Universe/wiki/03-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6--06-%E6%97%A0%E7%A9%B7%E7%BA%A7%E6%95%B0--%E6%97%A0%E7%A9%B7%E7%BA%A7%E6%95%B0%E8%AF%A6%E8%A7%A3)
 
-<a name="section-12-正交性内积空间的视角"></a>
+<a name="section-2fe008d4e73af5e682f2"></a>
 
 ### 1.2 正交性：内积空间的视角
 
@@ -60,7 +60,7 @@ f(x) = \sum_{n=-\infty}^{\infty} c_n e^{inx}, \quad c_n = \frac{1}{2\pi}\int_{-\
 
 > 📖 内积空间：[向量与向量空间详解](https://github.com/CacinieP/Mathematics-Universe/wiki/04-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0--03-%E5%90%91%E9%87%8F%E4%B8%8E%E5%90%91%E9%87%8F%E7%A9%BA%E9%97%B4--%E5%90%91%E9%87%8F%E4%B8%8E%E5%90%91%E9%87%8F%E7%A9%BA%E9%97%B4%E8%AF%A6%E8%A7%A3)
 
-<a name="section-13-连续-fourier-变换"></a>
+<a name="section-846b17417a2b334c72c0"></a>
 
 ### 1.3 连续 Fourier 变换
 
@@ -78,11 +78,11 @@ f(x) = \sum_{n=-\infty}^{\infty} c_n e^{inx}, \quad c_n = \frac{1}{2\pi}\int_{-\
 
 ---
 
-<a name="section-二注意力机制数据驱动的基展开"></a>
+<a name="section-09851ba1e923a818fe3e"></a>
 
 ## 二、注意力机制：数据驱动的"基展开"
 
-<a name="section-21-标准-self-attention"></a>
+<a name="section-902416b49cbfbbe6b1ab"></a>
 
 ### 2.1 标准 Self-Attention
 
@@ -106,7 +106,7 @@ Q = X W_Q, \quad K = X W_K, \quad V = X W_V
 
 
 
-<a name="section-22-逐行拆解加权叠加的类比"></a>
+<a name="section-e473a845e69209fddfea"></a>
 
 ### 2.2 逐行拆解：加权叠加的类比
 
@@ -129,7 +129,7 @@ Q = X W_Q, \quad K = X W_K, \quad V = X W_V
 
 **类比的边界**：Fourier 使用固定正交基；注意力值向量可以线性相关、不正交，通常不构成基。注意力权重非负且和为 1，Fourier 系数可为负或复数。因此注意力是数据相关的凸组合，不是 Fourier 分解或正交投影。
 
-<a name="section-23-softmax连续的频率选择"></a>
+<a name="section-fdf551da2f55874bf01f"></a>
 
 ### 2.3 softmax：连续的"频率选择"
 
@@ -146,11 +146,11 @@ out_i = 0.05·v₁ + 0.7·v₂ + 0.2·v₃ + 0.05·v₄
 
 ---
 
-<a name="section-三为什么除以-sqrtd_k方差与梯度"></a>
+<a name="section-b34effe7c099cc37896a"></a>
 
 ## 三、为什么除以 $`\sqrt{d_k}`$：方差与梯度
 
-<a name="section-31-点积的方差"></a>
+<a name="section-b92852e8674145c2e49d"></a>
 
 ### 3.1 点积的方差
 
@@ -166,7 +166,7 @@ q \cdot k = \sum_{i=1}^{d_k} q_i k_i, \quad \mathbb{E}[q\cdot k] = 0, \quad \tex
 
 **点积的标准差随 $`d_k`$ 增大**。$`d_k`$ 大时，$`q\cdot k`$ 数值很大，softmax 进入饱和区（梯度近乎 0）。
 
-<a name="section-32-缩放的数学根据"></a>
+<a name="section-a32f1ee267bcf98d8d51"></a>
 
 ### 3.2 缩放的数学根据
 
@@ -184,11 +184,11 @@ q \cdot k = \sum_{i=1}^{d_k} q_i k_i, \quad \mathbb{E}[q\cdot k] = 0, \quad \tex
 
 ---
 
-<a name="section-四multi-head-attention多组基并行"></a>
+<a name="section-55f9d155ee5f442da573"></a>
 
 ## 四、Multi-Head Attention：多组基并行
 
-<a name="section-41-多头--多组可学习投影不要求正交"></a>
+<a name="section-5514a0377457a80a49bc"></a>
 
 ### 4.1 多头 = 多组可学习投影（不要求正交）
 
@@ -210,7 +210,7 @@ q \cdot k = \sum_{i=1}^{d_k} q_i k_i, \quad \mathbb{E}[q\cdot k] = 0, \quad \tex
 
 
 
-<a name="section-42-与多分辨率-fourier-的类比"></a>
+<a name="section-5192921b7c99396dbc19"></a>
 
 ### 4.2 与多分辨率 Fourier 的类比
 
@@ -221,11 +221,11 @@ q \cdot k = \sum_{i=1}^{d_k} q_i k_i, \quad \mathbb{E}[q\cdot k] = 0, \quad \tex
 
 ---
 
-<a name="section-五工程实现层pytorch-attention"></a>
+<a name="section-de4f3f4113995f00e617"></a>
 
 ## 五、工程实现层：PyTorch Attention
 
-<a name="section-51-手写-scaled-dot-product-attention"></a>
+<a name="section-30284f2ccc060177c926"></a>
 
 ### 5.1 手写 Scaled Dot-Product Attention
 
@@ -252,7 +252,7 @@ V = torch.randn(2, 8, 10, 64)
 out = attention(Q, K, V)        # (2, 8, 10, 64)
 ```
 
-<a name="section-52-multi-head-封装"></a>
+<a name="section-7445a5843c872a3198ea"></a>
 
 ### 5.2 Multi-Head 封装
 
@@ -279,7 +279,7 @@ class MultiHeadAttention(torch.nn.Module):
         return self.W_o(out)
 ```
 
-<a name="section-53-验证缩放的作用"></a>
+<a name="section-4f9370abdc8282282e31"></a>
 
 ### 5.3 验证缩放的作用
 
@@ -299,23 +299,23 @@ for s in [raw, raw / math.sqrt(d_k)]:    # 未缩放 vs 除以 √d_k（分数�
 
 ---
 
-<a name="section-六fourier-视角能解释什么"></a>
+<a name="section-64d7ea9318319c369bb5"></a>
 
 ## 六、Fourier 视角能解释什么
 
-<a name="section-61-注意力--低通滤波"></a>
+<a name="section-3d4b13764a9ee497f817"></a>
 
 ### 6.1 注意力 = 低通滤波
 
 某些局部平滑注意力可以近似低通滤波，但局部关注或行随机性本身不推出低通。一般注意力依赖输入、未必平移不变，也未必能由固定 Fourier 频响描述。
 
-<a name="section-62-傅里叶特征解决位置外推"></a>
+<a name="section-66586117ba3a41626b6d"></a>
 
 ### 6.2 傅里叶特征解决位置外推
 
 正弦位置特征可在任意位置计算，但这不等于模型能可靠外推到训练长度之外。周期性还可能带来混叠；外推效果依赖频率、训练长度和注意力结构，必须实验验证。
 
-<a name="section-63-谱视角的-transformer-分析"></a>
+<a name="section-2f849b59eb2ab3334b6c"></a>
 
 ### 6.3 谱视角的 Transformer 分析
 
@@ -325,7 +325,7 @@ SVD 给出奇异值谱，特征值分解给出特征值谱，两者不能混称�
 
 ---
 
-<a name="section-七完整映射图"></a>
+<a name="section-22fa13e3e537d43a3c4d"></a>
 
 ## 七、完整映射图
 
@@ -356,7 +356,7 @@ SVD 给出奇异值谱，特征值分解给出特征值谱，两者不能混称�
 
 ---
 
-<a name="section-八直觉总结"></a>
+<a name="section-6a4d7402754cca79b1dd"></a>
 
 ## 八、直觉总结
 
@@ -373,17 +373,17 @@ Attention: token = 其他 token 的值(自适应基)的加权叠加, 权重 = �
 
 ---
 
-<a name="section-九延伸阅读"></a>
+<a name="section-ac11d1f79a6c8d804835"></a>
 
 ## 九、延伸阅读
 
-<a name="section-论文"></a>
+<a name="section-916a0b17530c915bab5c"></a>
 
 ### 论文
 - **Vaswani et al. (2017)** "Attention Is All You Need"——Transformer 原文
 - **Lee et al. (2021)** "FNet: Mixing Tokens with Fourier Transforms"——用 Fourier 变换替换自注意力子层，是"注意力 vs Fourier"的直接对照实验
 
-<a name="section-关联文章"></a>
+<a name="section-80b848411cf301d7674f"></a>
 
 ### 关联文章
 - [01-Weierstrass逼近→通用近似定理](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFD-%E5%87%BD%E6%95%B0%E9%80%BC%E8%BF%91--01-Weierstrass%E9%80%BC%E8%BF%91%E2%86%92%E9%80%9A%E7%94%A8%E8%BF%91%E4%BC%BC%E5%AE%9A%E7%90%86)（函数逼近的另一组基）
@@ -392,7 +392,7 @@ Attention: token = 其他 token 的值(自适应基)的加权叠加, 权重 = �
 
 ---
 
-<a name="section-联系网络"></a>
+<a name="section-e66b0b57aab840ceec82"></a>
 
 ## 联系网络
 

@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-diffusion-模型的-sde-视角"></a>
+<a name="section-761dc25bf115b752922e"></a>
 
 # Diffusion 模型的 SDE 视角
 
@@ -8,11 +8,11 @@
 
 **难度**：[前沿]（需要随机过程 + SDE + 概率论）
 
-<a name="section-一纯数学随机微分方程"></a>
+<a name="section-44008c205b759b2de7b9"></a>
 
 ## 一、纯数学：随机微分方程
 
-<a name="section-11-从-ode-到-sde"></a>
+<a name="section-71d1d355df752648a7b6"></a>
 
 ### 1.1 从 ODE 到 SDE
 
@@ -34,7 +34,7 @@ dx = f(x, t)\,dt + g(x, t)\,dW_t
 
 > 📖 随机过程基础：[随机变量及其分布详解](https://github.com/CacinieP/Mathematics-Universe/wiki/05-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1--02-%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E5%8F%8A%E5%85%B6%E5%88%86%E5%B8%83--%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E5%8F%8A%E5%85%B6%E5%88%86%E5%B8%83%E8%AF%A6%E8%A7%A3)
 
-<a name="section-12-ornstein-uhlenbeck-过程"></a>
+<a name="section-cf39532ca50906eb836f"></a>
 
 ### 1.2 Ornstein-Uhlenbeck 过程
 
@@ -54,11 +54,11 @@ dx = -\theta x\,dt + \sigma\,dW_t
 
 ---
 
-<a name="section-二diffusion-的前向-sde"></a>
+<a name="section-f2c52f34d094b7b28cea"></a>
 
 ## 二、Diffusion 的前向 SDE
 
-<a name="section-21-逐渐加噪"></a>
+<a name="section-df2b08f00d88edc6582a"></a>
 
 ### 2.1 逐渐加噪
 
@@ -79,7 +79,7 @@ dx = -\frac{1}{2}\beta(t) x\,dt + \sqrt{\beta(t)}\,dW_t
 - 扩散项 $`\sqrt{\beta(t)}`$ 加噪声
 - $`\int_0^t\beta(s)ds\to\infty`$ 时，边缘分布趋近 $`\mathcal N(0,I)`$；有限训练终点通常只是近似纯噪声
 
-<a name="section-22-离散版本ddpm"></a>
+<a name="section-d2561caf9813c6e98f21"></a>
 
 ### 2.2 离散版本（DDPM）
 
@@ -107,11 +107,11 @@ x_t = \sqrt{\bar\alpha_t} x_0 + \sqrt{1-\bar\alpha_t}\,\epsilon, \quad \epsilon 
 
 ---
 
-<a name="section-三反向-sde从噪声生成数据"></a>
+<a name="section-b155f4e39965989ca05c"></a>
 
 ## 三、反向 SDE：从噪声生成数据
 
-<a name="section-31-反向扩散定理"></a>
+<a name="section-9813e585e0f63cdfea5e"></a>
 
 ### 3.1 反向扩散定理
 
@@ -139,7 +139,7 @@ dy_s=\left[-f(y_s,T-s)+g(T-s)^2\nabla_y\log p_{T-s}(y_s)\right]ds+g(T-s)dW_s.
 
 **关键项**：$`\nabla_x \log p_t(x)`$——**分数函数**（score function），指向概率密度上升方向。
 
-<a name="section-32-用神经网络学分数"></a>
+<a name="section-22b6deb2f69acd888c0b"></a>
 
 ### 3.2 用神经网络学分数
 
@@ -167,7 +167,7 @@ dy_s=\left[-f(y_s,T-s)+g(T-s)^2\nabla_y\log p_{T-s}(y_s)\right]ds+g(T-s)dW_s.
 
 **这就是为什么 Diffusion 训练就是"预测噪声 $`\epsilon`$"**。
 
-<a name="section-33-ddpm-的等价形式"></a>
+<a name="section-58adbe24a0586ea58fbb"></a>
 
 ### 3.3 DDPM 的等价形式
 
@@ -185,11 +185,11 @@ DDPM 实际训练网络 $`\epsilon_\theta`$ 预测噪声：
 
 ---
 
-<a name="section-四ode-视角概率流"></a>
+<a name="section-2bf49cc8d1492f34aa93"></a>
 
 ## 四、ODE 视角：概率流
 
-<a name="section-41-概率流-ode"></a>
+<a name="section-751b1ae4c57db273c224"></a>
 
 ### 4.1 概率流 ODE
 
@@ -205,7 +205,7 @@ Fokker-Planck 方程把 SDE 转成密度的演化。匹配相同的密度演化�
 
 **意义**：在精确 score 和适当正则条件下，该 ODE 与 SDE 具有相同的各时刻边缘分布，但路径分布不同。采样速度取决于求解器与误差要求，随机不意味着更快。
 
-<a name="section-42-与-normalizing-flow-的统一"></a>
+<a name="section-824c6f982edf72f46167"></a>
 
 ### 4.2 与 Normalizing Flow 的统一
 
@@ -215,11 +215,11 @@ Fokker-Planck 方程把 SDE 转成密度的演化。匹配相同的密度演化�
 
 ---
 
-<a name="section-五工程实现层"></a>
+<a name="section-fcd2f6f2d323c299bc9c"></a>
 
 ## 五、工程实现层
 
-<a name="section-51-ddpm-训练循环"></a>
+<a name="section-1b0f8190a22916035044"></a>
 
 ### 5.1 DDPM 训练循环
 
@@ -252,7 +252,7 @@ class Diffusion:
         return nn.functional.mse_loss(pred, noise)   # 预测噪声
 ```
 
-<a name="section-52-ddpm-采样"></a>
+<a name="section-c5a7917695b525823af9"></a>
 
 ### 5.2 DDPM 采样
 
@@ -275,7 +275,7 @@ def sample(diffusion, model, shape, device='cpu'):
 
 ---
 
-<a name="section-六完整映射图"></a>
+<a name="section-6dd0c6d27456bd00e2a6"></a>
 
 ## 六、完整映射图
 
@@ -304,7 +304,7 @@ def sample(diffusion, model, shape, device='cpu'):
 
 ---
 
-<a name="section-七直觉总结"></a>
+<a name="section-ad41d1093638bafc1ace"></a>
 
 ## 七、直觉总结
 
@@ -321,18 +321,18 @@ Diffusion = 用神经网络参数化的随机微分方程
 
 ---
 
-<a name="section-八延伸阅读"></a>
+<a name="section-3234fced76d40ccac8c2"></a>
 
 ## 八、延伸阅读
 
-<a name="section-论文"></a>
+<a name="section-916a0b17530c915bab5c"></a>
 
 ### 论文
 - **Song et al. (2021)** "Score-Based Generative Modeling Through SDEs"——SDE 视角的奠基
 - **Ho et al. (2020)** "Denoising Diffusion Probabilistic Models"（DDPM）
 - **Anderson (1982)** "Reverse-time Diffusion Equation"——反向 SDE 理论
 
-<a name="section-关联文章"></a>
+<a name="section-80b848411cf301d7674f"></a>
 
 ### 关联文章
 - [02-流模型与微分同胚](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-05-%E5%89%8D%E6%B2%BF%E4%B8%AD%E7%9A%84%E6%95%B0%E5%AD%A6--02-%E6%B5%81%E6%A8%A1%E5%9E%8B%E4%B8%8E%E5%BE%AE%E5%88%86%E5%90%8C%E8%83%9A)（概率流 ODE 统一两者）
@@ -340,7 +340,7 @@ Diffusion = 用神经网络参数化的随机微分方程
 
 ---
 
-<a name="section-联系网络"></a>
+<a name="section-e66b0b57aab840ceec82"></a>
 
 ## 联系网络
 

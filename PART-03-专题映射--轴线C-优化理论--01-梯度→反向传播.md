@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-梯度--反向传播"></a>
+<a name="section-af15e9329b4de2b7ef6b"></a>
 
 # 梯度 → 反向传播
 
@@ -8,11 +8,11 @@
 
 **难度**：[标准]（需要微积分 + 矩阵运算 + 了解神经网络前向传播）
 
-<a name="section-一纯数学版"></a>
+<a name="section-4351d0b0e878365cfaa5"></a>
 
 ## 一、纯数学版
 
-<a name="section-11-单变量链式法则"></a>
+<a name="section-23b405a1e8e32c7d92a0"></a>
 
 ### 1.1 单变量链式法则
 
@@ -44,9 +44,9 @@
 
 **这是反向传播的灵魂**——所有中间梯度都通过链式法则从后往前传播。
 
-> 📖 链式法则：[一元微分学详解](https://github.com/CacinieP/Mathematics-Universe/wiki/03-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6--04-%E5%A4%9A%E5%85%83%E5%BE%AE%E5%88%86%E5%AD%A6--%E5%A4%9A%E5%85%83%E5%BE%AE%E5%88%86%E5%AD%A6%E8%AF%A6%E8%A7%A3#section-23-%E5%A4%8D%E5%90%88%E5%87%BD%E6%95%B0%E6%B1%82%E5%AF%BC%E9%93%BE%E5%BC%8F%E6%B3%95%E5%88%99)
+> 📖 链式法则：[一元微分学详解](https://github.com/CacinieP/Mathematics-Universe/wiki/03-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6--04-%E5%A4%9A%E5%85%83%E5%BE%AE%E5%88%86%E5%AD%A6--%E5%A4%9A%E5%85%83%E5%BE%AE%E5%88%86%E5%AD%A6%E8%AF%A6%E8%A7%A3#section-454694d8122510058010)
 
-<a name="section-12-多变量链式法则jacobi-矩阵"></a>
+<a name="section-57042b63cb5f572e9093"></a>
 
 ### 1.2 多变量链式法则（Jacobi 矩阵）
 
@@ -79,15 +79,15 @@
 - $`\frac{\partial \mathbf{y}}{\partial \mathbf{x}}`$ 是 Jacobi 矩阵 $`(m \times n)`$
 - 结果 $`\frac{\partial z}{\partial \mathbf{x}}`$ 是行向量 $`(1 \times n)`$
 
-> 📖 Jacobi 矩阵：[多元微分学详解](https://github.com/CacinieP/Mathematics-Universe/wiki/08-%E6%95%B0%E5%AD%A6%E8%81%94%E7%B3%BB%E7%BD%91%E7%BB%9C--%E8%B7%A8%E5%88%86%E6%94%AF%E6%B7%B1%E5%B1%82%E8%81%94%E7%B3%BB#section-11-jacobi%E7%9F%A9%E9%98%B5--%E9%AB%98%E7%BB%B4%E7%9A%84%E5%AF%BC%E6%95%B0)
+> 📖 Jacobi 矩阵：[多元微分学详解](https://github.com/CacinieP/Mathematics-Universe/wiki/08-%E6%95%B0%E5%AD%A6%E8%81%94%E7%B3%BB%E7%BD%91%E7%BB%9C--%E8%B7%A8%E5%88%86%E6%94%AF%E6%B7%B1%E5%B1%82%E8%81%94%E7%B3%BB#section-5a771d0d828202c82411)
 
 ---
 
-<a name="section-二计算图把神经网络展开成数学表达式"></a>
+<a name="section-faef131b0a56286b4326"></a>
 
 ## 二、计算图：把神经网络展开成数学表达式
 
-<a name="section-21-一个简单网络的计算图"></a>
+<a name="section-c2b938a71de158b2c2fd"></a>
 
 ### 2.1 一个简单网络的计算图
 
@@ -134,7 +134,7 @@ L = -\sum_{c=1}^C y_c \log\left(\frac{e^{\hat{y}_c}}{\sum_j e^{\hat{y}_j}}\right
 
 
 
-<a name="section-22-计算图的有向无环图dag"></a>
+<a name="section-931f1e81986135abb067"></a>
 
 ### 2.2 计算图的有向无环图（DAG）
 
@@ -176,11 +176,11 @@ L = -\sum_{c=1}^C y_c \log\left(\frac{e^{\hat{y}_c}}{\sum_j e^{\hat{y}_j}}\right
 
 ---
 
-<a name="section-三反向传播从后往前的链式法则"></a>
+<a name="section-f805554c679ab3799553"></a>
 
 ## 三、反向传播：从后往前的链式法则
 
-<a name="section-31-核心思想"></a>
+<a name="section-f3d86694feb87ed1ebe8"></a>
 
 ### 3.1 核心思想
 
@@ -197,7 +197,7 @@ L = -\sum_{c=1}^C y_c \log\left(\frac{e^{\hat{y}_c}}{\sum_j e^{\hat{y}_j}}\right
 
 **关键技巧**：不每次都从头算乘积，而是**缓存中间结果**（前向传播时已经算过）。
 
-<a name="section-32-逐层反向传播的数学"></a>
+<a name="section-68b148511056719eea29"></a>
 
 ### 3.2 逐层反向传播的数学
 
@@ -265,7 +265,7 @@ L = -\sum_{c=1}^C y_c \log\left(\frac{e^{\hat{y}_c}}{\sum_j e^{\hat{y}_j}}\right
 
 **Step 6**：依此类推...
 
-<a name="section-33-通用公式"></a>
+<a name="section-c54380a35fb2439da741"></a>
 
 ### 3.3 通用公式
 
@@ -300,11 +300,11 @@ z_l = W_l h_{l-1} + b_l, \quad h_l = \sigma(z_l)
 
 ---
 
-<a name="section-四计算图上的自动微分"></a>
+<a name="section-ebacd4b0d0a75f56f9ce"></a>
 
 ## 四、计算图上的自动微分
 
-<a name="section-41-前向模式-vs-反向模式"></a>
+<a name="section-87c219eb728a470b2c72"></a>
 
 ### 4.1 前向模式 vs 反向模式
 
@@ -320,7 +320,7 @@ z_l = W_l h_{l-1} + b_l, \quad h_l = \sigma(z_l)
 
 训练求的是损失对全部参数的梯度，输入维数应数参数个数，而不是图像维数 784。标量损失加大量参数通常使反向模式更高效；并非数学上必须使用。
 
-<a name="section-42-pytorch-的-autograd-是怎么工作的"></a>
+<a name="section-603b1b6a79e1d111aa3b"></a>
 
 ### 4.2 PyTorch 的 autograd 是怎么工作的
 
@@ -367,11 +367,11 @@ z = MatMulFunction.apply(W, x.unsqueeze(1)).squeeze(1)  # 此实现限二维矩�
 
 ---
 
-<a name="section-五手动实现反向传播"></a>
+<a name="section-2d0674052d38bcbe913a"></a>
 
 ## 五、手动实现反向传播
 
-<a name="section-51-最简化示例2层-mlp-从零实现"></a>
+<a name="section-6b757fda7470fe563d4c"></a>
 
 ### 5.1 最简化示例：2层 MLP 从零实现
 
@@ -466,7 +466,7 @@ for epoch in range(100):
         print(f"Epoch {epoch}: loss = {loss.item():.4f}")
 ```
 
-<a name="section-52-反向传播-vs-有限差分"></a>
+<a name="section-4a25351c4b798b7ff06d"></a>
 
 ### 5.2 反向传播 vs 有限差分
 
@@ -512,11 +512,11 @@ print(f"最大差异: {(analytical_grad - numerical_grad).abs().max():.2e}")
 
 ---
 
-<a name="section-六计算图上的魔法"></a>
+<a name="section-a016abf458c768754e5f"></a>
 
 ## 六、计算图上的"魔法"
 
-<a name="section-61-为什么反向传播比数值微分快"></a>
+<a name="section-6263643fa8af0353ab21"></a>
 
 ### 6.1 为什么反向传播比数值微分快
 
@@ -528,7 +528,7 @@ print(f"最大差异: {(analytical_grad - numerical_grad).abs().max():.2e}")
 
 反向传播的复杂度是**与参数数量无关的常数倍**——因为它在一次反向遍历中同时计算所有梯度。
 
-<a name="section-62-计算图上的-jacobi-矩阵"></a>
+<a name="section-e6e448511216533a5ab1"></a>
 
 ### 6.2 计算图上的 Jacobi 矩阵
 
@@ -552,11 +552,11 @@ J^T·dL: 反向传播的伴随（损失对各输入的敏感度）
 
 ---
 
-<a name="section-七进阶计算图上的旁路"></a>
+<a name="section-8f70de2d706d2a0fcf8e"></a>
 
 ## 七、进阶：计算图上的"旁路"
 
-<a name="section-71-非可微操作的梯度"></a>
+<a name="section-859a1b7a75c37a439d9e"></a>
 
 ### 7.1 非可微操作的梯度
 
@@ -591,7 +591,7 @@ class StraightThrough(torch.autograd.Function):
         return grad_output
 ```
 
-<a name="section-72-二阶导数hessian-vector-product"></a>
+<a name="section-6b7b2b8d4b59979f34fc"></a>
 
 ### 7.2 二阶导数（Hessian-Vector Product）
 
@@ -615,7 +615,7 @@ def hvp(loss, params, v):
 
 ---
 
-<a name="section-八完整映射图"></a>
+<a name="section-9d327412b46319035a30"></a>
 
 ## 八、完整映射图
 
@@ -647,7 +647,7 @@ def hvp(loss, params, v):
 
 ---
 
-<a name="section-九直觉总结"></a>
+<a name="section-4bb98f0fbddf9aa3782c"></a>
 
 ## 九、直觉总结
 
@@ -669,24 +669,24 @@ def hvp(loss, params, v):
 
 ---
 
-<a name="section-十延伸阅读"></a>
+<a name="section-71f1e213e62ee1b01b82"></a>
 
 ## 十、延伸阅读
 
-<a name="section-论文"></a>
+<a name="section-916a0b17530c915bab5c"></a>
 
 ### 论文
 - **反向传播原始论文**：Rumelhart, Hinton, Williams (1986) "Learning representations by back-propagating errors"
 - **自动微分综述**：Baydin et al. (2018) "Automatic Differentiation in Machine Learning"
 - **Pearlmutter**：Pearlmutter (1994) "Fast Exact Multiplication by the Hessian"
 
-<a name="section-课程"></a>
+<a name="section-60db1afb402244837613"></a>
 
 ### 课程
 - [CS231n: Computing the Analytical Gradient](http://cs231n.stanford.edu/) — Stanford 最清晰的反向传播讲解
 - [3Blue1Brown: Neural Networks](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) — 可视化的反向传播
 
-<a name="section-关联文章"></a>
+<a name="section-80b848411cf301d7674f"></a>
 
 ### 关联文章
 - [Taylor展开 → 二阶优化](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFC-%E4%BC%98%E5%8C%96%E7%90%86%E8%AE%BA--02-Taylor%E5%B1%95%E5%BC%80%E2%86%92%E4%BA%8C%E9%98%B6%E4%BC%98%E5%8C%96)（轴线C第二篇）
@@ -695,7 +695,7 @@ def hvp(loss, params, v):
 
 ---
 
-<a name="section-联系网络"></a>
+<a name="section-e66b0b57aab840ceec82"></a>
 
 ## 联系网络
 

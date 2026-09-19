@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-轴线c-优化理论"></a>
+<a name="section-41601d00777b0e580c4c"></a>
 
 # 轴线C-优化理论
 

@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-part-03-专题映射"></a>
+<a name="section-8ba1f1cb7f50c8b1e061"></a>
 
 # PART-03-专题映射
 

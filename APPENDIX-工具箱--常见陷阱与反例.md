@@ -1,12 +1,12 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-常见陷阱与反例"></a>
+<a name="section-e474cc1db9eaf7860747"></a>
 
 # 常见陷阱与反例
 
 > 数学直觉在机器学习里会失效的场景。这些"反直觉"案例，每个都对应一个真实工程陷阱。
 
-<a name="section-陷阱-1梯度下降找的不一定是全局最小"></a>
+<a name="section-5945cecd52cd0c401c6c"></a>
 
 ## 陷阱 1：梯度下降找的不一定是全局最小
 
@@ -22,7 +22,7 @@
 
 ---
 
-<a name="section-陷阱-2relu-网络的死亡神经元"></a>
+<a name="section-37627e9926216066b075"></a>
 
 ## 陷阱 2：ReLU 网络的"死亡神经元"
 
@@ -41,7 +41,7 @@
 
 ---
 
-<a name="section-陷阱-3用-mse-做分类"></a>
+<a name="section-3666056ef483a96d3be6"></a>
 
 ## 陷阱 3：用 MSE 做分类
 
@@ -57,7 +57,7 @@
 
 ---
 
-<a name="section-陷阱-4softmax-数值爆炸"></a>
+<a name="section-9ff71662e6d4095e97b1"></a>
 
 ## 陷阱 4：softmax 数值爆炸
 
@@ -81,7 +81,7 @@ PyTorch 的 `F.cross_entropy` 内部已做。
 
 ---
 
-<a name="section-陷阱-5忘记-traineval"></a>
+<a name="section-0985eca743e352f01a1f"></a>
 
 ## 陷阱 5：忘记 train()/eval()
 
@@ -98,7 +98,7 @@ model.eval()   # 验证/推理前
 
 ---
 
-<a name="section-陷阱-6过拟合--训练损失还能降"></a>
+<a name="section-111385e985d72bea512c"></a>
 
 ## 陷阱 6：过拟合 ≠ 训练损失还能降
 
@@ -114,7 +114,7 @@ model.eval()   # 验证/推理前
 
 ---
 
-<a name="section-陷阱-7维度不匹配的静默广播"></a>
+<a name="section-4f99e643e61ea4bb8cec"></a>
 
 ## 陷阱 7：维度不匹配的静默广播
 
@@ -138,7 +138,7 @@ z = x + y        # (N,)+(N,1)→(N,N)：一行代码悄悄放大 N 倍内存
 
 ---
 
-<a name="section-陷阱-8梯度累加不清零"></a>
+<a name="section-40c0f57ed69c92e4143b"></a>
 
 ## 陷阱 8：梯度累加不清零
 
@@ -156,7 +156,7 @@ opt.step()
 
 ---
 
-<a name="section-陷阱-9小-batch-的-batchnorm-失效"></a>
+<a name="section-c0a21b158ad258b8ecef"></a>
 
 ## 陷阱 9：小 batch 的 BatchNorm 失效
 
@@ -170,7 +170,7 @@ opt.step()
 
 ---
 
-<a name="section-陷阱-10相关--因果"></a>
+<a name="section-61c50aa109d2d3062ffd"></a>
 
 ## 陷阱 10：相关 ≠ 因果
 
@@ -184,7 +184,7 @@ opt.step()
 
 ---
 
-<a name="section-陷阱-11评估数据泄漏"></a>
+<a name="section-fbbeb8e30032cd787103"></a>
 
 ## 陷阱 11：评估数据泄漏
 
@@ -196,7 +196,7 @@ opt.step()
 
 ---
 
-<a name="section-陷阱-12deep-网络不一定好"></a>
+<a name="section-be03574acf847d28792a"></a>
 
 ## 陷阱 12：deep 网络不一定好
 
@@ -212,7 +212,7 @@ opt.step()
 
 ---
 
-<a name="section-陷阱-13学习率太大太小的症状相似"></a>
+<a name="section-357c4471ca375329d33f"></a>
 
 ## 陷阱 13：学习率太大/太小的症状相似
 
@@ -230,7 +230,7 @@ opt.step()
 
 ---
 
-<a name="section-陷阱-14universal-approximation--能学到"></a>
+<a name="section-801b6652d0012dfd20ea"></a>
 
 ## 陷阱 14：Universal Approximation ≠ 能学到
 
@@ -244,7 +244,7 @@ opt.step()
 
 ---
 
-<a name="section-陷阱-15迁移学习的负迁移"></a>
+<a name="section-99c421a5d54a9287b4f7"></a>
 
 ## 陷阱 15：迁移学习的负迁移
 

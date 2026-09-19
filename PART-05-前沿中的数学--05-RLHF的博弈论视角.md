@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-rlhf-的博弈论视角"></a>
+<a name="section-60132d6b705ce980534e"></a>
 
 # RLHF 的博弈论视角
 
@@ -8,17 +8,17 @@
 
 **难度**：[前沿]（需要博弈论 + 强化学习 + KL 散度）
 
-<a name="section-一纯数学博弈论基础"></a>
+<a name="section-1753b03283dbe053f18d"></a>
 
 ## 一、纯数学：博弈论基础
 
-<a name="section-11-标准式博弈"></a>
+<a name="section-b8bea928c5a2c4598d5c"></a>
 
 ### 1.1 标准式博弈
 
 博弈 $`(\mathcal{A}, \mathcal{B}, u_A, u_B)`$：玩家、策略集、效用函数。每个玩家选策略，效用由所有玩家的选择共同决定。
 
-<a name="section-12-纳什均衡"></a>
+<a name="section-fe79d22461561db0fcbf"></a>
 
 ### 1.2 纳什均衡
 
@@ -36,7 +36,7 @@ u_A(\pi_A^*, \pi_B^*) \geq u_A(\pi_A, \pi_B^*) \quad \forall \pi_A
 
 > 📖 博弈论基础：纳什均衡、势博弈——Monderer & Shapley 1996
 
-<a name="section-13-潜在博弈"></a>
+<a name="section-c7c8ffd3f6f9b9297e25"></a>
 
 ### 1.3 潜在博弈
 
@@ -54,11 +54,11 @@ u_i(\pi_i', \pi_{-i}) - u_i(\pi_i, \pi_{-i}) = \Phi(\pi_i', \pi_{-i}) - \Phi(\pi
 
 ---
 
-<a name="section-二rlhf-的博弈结构"></a>
+<a name="section-8d960f186df960cc26e4"></a>
 
 ## 二、RLHF 的博弈结构
 
-<a name="section-21-奖励模型与策略的角色"></a>
+<a name="section-fbaf84dfd121acdeb5f3"></a>
 
 ### 2.1 奖励模型与策略的角色
 
@@ -67,7 +67,7 @@ u_i(\pi_i', \pi_{-i}) - u_i(\pi_i, \pi_{-i}) = \Phi(\pi_i', \pi_{-i}) - \Phi(\pi
 
 RM 由 **Bradley-Terry 模型**训练：$`p(y_w \succ y_l \mid x) = \sigma(r(x, y_w) - r(x, y_l))`$——它是奖励模型训练与 DPO 推导的起点。
 
-<a name="section-22-不加约束的灾难"></a>
+<a name="section-5df44bfc6cf1bfb43a4a"></a>
 
 ### 2.2 不加约束的灾难
 
@@ -83,7 +83,7 @@ RM 由 **Bradley-Terry 模型**训练：$`p(y_w \succ y_l \mid x) = \sigma(r(x, 
 
 **reward hacking**：策略会找到 RM 的盲点——如重复"好评"词、生成长篇废话刷分。**RM 是有缺陷的近似**，纯最大化会放大缺陷。
 
-<a name="section-23-kl-约束的博弈改造"></a>
+<a name="section-9d23b7c3fdba8def2c87"></a>
 
 ### 2.3 KL 约束的博弈改造
 
@@ -105,11 +105,11 @@ RM 由 **Bradley-Terry 模型**训练：$`p(y_w \succ y_l \mid x) = \sigma(r(x, 
 
 ---
 
-<a name="section-三rlhf-的收敛性"></a>
+<a name="section-726d05f86848eaaf4263"></a>
 
 ## 三、RLHF 的收敛性
 
-<a name="section-31-kl-目标的收敛性"></a>
+<a name="section-5c9483e493d3778dab58"></a>
 
 ### 3.1 KL 目标的收敛性
 
@@ -125,7 +125,7 @@ RM 由 **Bradley-Terry 模型**训练：$`p(y_w \succ y_l \mid x) = \sigma(r(x, 
 
 以上需 $`\beta>0`$、有限动作集、有限奖励且参考策略在可选动作上为正。对**参数化语言模型与 PPO 无此收敛定理保证**。
 
-<a name="section-32-闭式解"></a>
+<a name="section-3b07c1c895f762be6d90"></a>
 
 ### 3.2 闭式解
 
@@ -141,7 +141,7 @@ RM 由 **Bradley-Terry 模型**训练：$`p(y_w \succ y_l \mid x) = \sigma(r(x, 
 
 > 📖 DPO 与互信息：[03-互信息→RLHF](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFE-%E4%BF%A1%E6%81%AF%E8%AE%BA--03-%E4%BA%92%E4%BF%A1%E6%81%AF%E2%86%92RLHF)
 
-<a name="section-33-β-的权衡"></a>
+<a name="section-3348322847f146b2011a"></a>
 
 ### 3.3 β 的权衡
 
@@ -152,11 +152,11 @@ RM 由 **Bradley-Terry 模型**训练：$`p(y_w \succ y_l \mid x) = \sigma(r(x, 
 
 ---
 
-<a name="section-四多智能体与对齐难题"></a>
+<a name="section-942c5cd3eca245c9f799"></a>
 
 ## 四、多智能体与对齐难题
 
-<a name="section-41-多目标博弈"></a>
+<a name="section-fa1133f5085ee61f54ed"></a>
 
 ### 4.1 多目标博弈
 
@@ -172,7 +172,7 @@ RM 由 **Bradley-Terry 模型**训练：$`p(y_w \succ y_l \mid x) = \sigma(r(x, 
 
 不同目标可能冲突（"无害" vs "有用"），权重 $`w_k`$ 调节权衡。
 
-<a name="section-42-对手的攻防"></a>
+<a name="section-635f1dff757810400b74"></a>
 
 ### 4.2 对手的攻防
 
@@ -182,7 +182,7 @@ RM 由 **Bradley-Terry 模型**训练：$`p(y_w \succ y_l \mid x) = \sigma(r(x, 
 
 只有指定双方策略集、信息与收益后，才能分析均衡存在性及学习动态；红队流程本身不足以推出均衡不存在或不稳定。
 
-<a name="section-43-自我对弈constitutional-ai"></a>
+<a name="section-8942a5899fd6e4da5292"></a>
 
 ### 4.3 自我对弈（Constitutional AI）
 
@@ -190,11 +190,11 @@ Constitutional AI 使用原则指导模型批评、修订及生成偏好数据�
 
 ---
 
-<a name="section-五工程实现层"></a>
+<a name="section-fcd2f6f2d323c299bc9c"></a>
 
 ## 五、工程实现层
 
-<a name="section-51-ppo-裁剪代理目标序列级教学接口"></a>
+<a name="section-f8f8e78277803f7a5205"></a>
 
 ### 5.1 PPO 裁剪代理目标（序列级教学接口）
 
@@ -230,7 +230,7 @@ def ppo_step(policy, ref_policy, rm, prompts, beta=0.1, clip=0.2, rollout=None):
 
 多轮更新先调用一次 `rollout = collect_rollout(policy, ref_policy, rm, prompts)`，随后各次 `ppo_step(..., rollout=rollout)` 复用它。只有第一次更新前 ratio 为 1；参数改变后比例才偏离 1，裁剪才起作用。不能在每轮更新前重新采样并重定义旧策略。
 
-<a name="section-52-dpo-的简化"></a>
+<a name="section-1ba242d77d1350435a17"></a>
 
 ### 5.2 DPO 的简化
 
@@ -247,7 +247,7 @@ def dpo_loss(policy, ref, x, y_win, y_lose, beta=0.1):
 
 ---
 
-<a name="section-六完整映射图"></a>
+<a name="section-6dd0c6d27456bd00e2a6"></a>
 
 ## 六、完整映射图
 
@@ -278,7 +278,7 @@ def dpo_loss(policy, ref, x, y_win, y_lose, beta=0.1):
 
 ---
 
-<a name="section-七直觉总结"></a>
+<a name="section-ad41d1093638bafc1ace"></a>
 
 ## 七、直觉总结
 
@@ -294,11 +294,11 @@ def dpo_loss(policy, ref, x, y_win, y_lose, beta=0.1):
 
 ---
 
-<a name="section-八延伸阅读"></a>
+<a name="section-3234fced76d40ccac8c2"></a>
 
 ## 八、延伸阅读
 
-<a name="section-论文"></a>
+<a name="section-916a0b17530c915bab5c"></a>
 
 ### 论文
 - **Christiano et al. (2017)** "Deep RL from Human Preferences"——RLHF 起源
@@ -306,7 +306,7 @@ def dpo_loss(policy, ref, x, y_win, y_lose, beta=0.1):
 - [Rafailov et al. (2023), Direct Preference Optimization](https://arxiv.org/abs/2305.18290)（DPO）
 - **Monderer & Shapley (1996)** "Potential Games"——潜在博弈理论
 
-<a name="section-关联文章"></a>
+<a name="section-80b848411cf301d7674f"></a>
 
 ### 关联文章
 - [03-互信息→RLHF](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFE-%E4%BF%A1%E6%81%AF%E8%AE%BA--03-%E4%BA%92%E4%BF%A1%E6%81%AF%E2%86%92RLHF)（信息论视角的 RLHF）
@@ -314,7 +314,7 @@ def dpo_loss(policy, ref, x, y_win, y_lose, beta=0.1):
 
 ---
 
-<a name="section-联系网络"></a>
+<a name="section-e66b0b57aab840ceec82"></a>
 
 ## 联系网络
 

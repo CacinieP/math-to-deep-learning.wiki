@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-熵--交叉熵损失"></a>
+<a name="section-8291d78d5a4c6af43b6a"></a>
 
 # 熵 → 交叉熵损失
 
@@ -10,11 +10,11 @@
 
 本文自然对数的单位为 nat；以 2 为底时才用 bit，代码采用自然对数。
 
-<a name="section-一纯数学版熵与极大熵原理"></a>
+<a name="section-c3bc339988894c53b1f3"></a>
 
 ## 一、纯数学版：熵与极大熵原理
 
-<a name="section-11-shannon-熵信息论视角"></a>
+<a name="section-1c4a05f2c494cca76bc5"></a>
 
 ### 1.1 Shannon 熵（信息论视角）
 
@@ -37,7 +37,7 @@ H(p) = -\sum_x p(x) \log p(x) = \mathbb{E}_{x \sim p}\!\left[\log \frac{1}{p(x)}
 
 > 📖 概率与期望：[数字特征详解](https://github.com/CacinieP/Mathematics-Universe/wiki/05-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1--04-%E6%95%B0%E5%AD%97%E7%89%B9%E5%BE%81--%E6%95%B0%E5%AD%97%E7%89%B9%E5%BE%81%E8%AF%A6%E8%A7%A3)
 
-<a name="section-12-微分熵连续情形"></a>
+<a name="section-ea72fdf619945f4d4277"></a>
 
 ### 1.2 微分熵（连续情形）
 
@@ -53,7 +53,7 @@ h(p) = -\int p(x)\log p(x)\,dx
 
 **注意**：微分熵可为负（不像离散熵恒非负），且对坐标变换敏感。KL 是交叉熵减去自身熵（不是任意两个微分熵相减），在适当可逆变换下保持不变。
 
-<a name="section-13-极大熵原理"></a>
+<a name="section-5775d6db61e32f7274f8"></a>
 
 ### 1.3 极大熵原理
 
@@ -71,11 +71,11 @@ h(p) = -\int p(x)\log p(x)\,dx
 
 ---
 
-<a name="section-二交叉熵与-kl-散度"></a>
+<a name="section-9950472539d614f73efc"></a>
 
 ## 二、交叉熵与 KL 散度
 
-<a name="section-21-交叉熵的定义"></a>
+<a name="section-d15cc3883def20322471"></a>
 
 ### 2.1 交叉熵的定义
 
@@ -91,7 +91,7 @@ H(p, q) = -\sum_x p(x) \log q(x) = \mathbb{E}_{x \sim p}\!\left[\log \frac{1}{q(
 
 **关键不等式**：$`H(p, q) \geq H(p)`$，等号当 $`p = q`$。
 
-<a name="section-22-kl-散度交叉熵超出熵的部分"></a>
+<a name="section-1c07eb7624a87a969e8c"></a>
 
 ### 2.2 KL 散度：交叉熵超出熵的部分
 
@@ -113,7 +113,7 @@ D_{\text{KL}}(p \| q) = H(p, q) - H(p) = \sum_x p(x) \log \frac{p(x)}{q(x)} \geq
 
 
 
-<a name="section-23-为什么分类用交叉熵"></a>
+<a name="section-206eac9b828e94fc49b1"></a>
 
 ### 2.3 为什么分类用交叉熵
 
@@ -147,11 +147,11 @@ H(p, q) = -\sum_c p_c \log q_c = -\log q_y
 
 ---
 
-<a name="section-三从熵到-softmax为什么这个输出层"></a>
+<a name="section-05e8caaaf9dbe14559f2"></a>
 
 ## 三、从熵到 softmax：为什么这个输出层
 
-<a name="section-31-softmax-的信息论起源"></a>
+<a name="section-1bd3eedbb61b1cde187a"></a>
 
 ### 3.1 softmax 的信息论起源
 
@@ -167,7 +167,7 @@ q_c = \frac{e^{z_c}}{\sum_k e^{z_k}}
 
 若改为固定期望 logit 的极大熵约束问题，会出现由约束决定的温度乘数；温度为 1 才得到上式。
 
-<a name="section-32-交叉熵--softmax-的优美梯度"></a>
+<a name="section-cc61e4bac17cdf330c63"></a>
 
 ### 3.2 交叉熵 + softmax 的优美梯度
 
@@ -183,11 +183,11 @@ L = -\log q_y, \quad \frac{\partial L}{\partial z_c} = q_c - \mathbf{1}[c = y]
 
 ---
 
-<a name="section-四工程实现层pytorch-交叉熵"></a>
+<a name="section-4047e116d6961c0405d0"></a>
 
 ## 四、工程实现层：PyTorch 交叉熵
 
-<a name="section-41-多分类最常用"></a>
+<a name="section-d969b46894d13a825a71"></a>
 
 ### 4.1 多分类（最常用）
 
@@ -202,7 +202,7 @@ loss = F.cross_entropy(logits, labels)    # 内含 softmax + NLL, 数值稳定
 
 **永远传 logits，不要传 probs**——内部用 LogSumExp 技巧保证数值稳定。
 
-<a name="section-42-手写交叉熵理解内部"></a>
+<a name="section-1e2b94fdab1109765e39"></a>
 
 ### 4.2 手写交叉熵（理解内部）
 
@@ -221,7 +221,7 @@ labels = torch.tensor([0, 1, 2, 1])
 print(cross_entropy(logits, labels), F.cross_entropy(logits, labels))
 ```
 
-<a name="section-43-二分类二元交叉熵"></a>
+<a name="section-52ee059bf8ecef87fee4"></a>
 
 ### 4.3 二分类（二元交叉熵）
 
@@ -232,7 +232,7 @@ targets = torch.randint(0, 2, (32,)).float()
 loss = F.binary_cross_entropy_with_logits(logits, targets)
 ```
 
-<a name="section-44-带-label-smoothing-的交叉熵"></a>
+<a name="section-53ae84a7df866ad8bda0"></a>
 
 ### 4.4 带 label smoothing 的交叉熵
 
@@ -246,7 +246,7 @@ loss = F.cross_entropy(logits, labels, label_smoothing=0.1)
 
 ---
 
-<a name="section-五数值稳定性logsumexp"></a>
+<a name="section-00d04e4067f4300bc013"></a>
 
 ## 五、数值稳定性：LogSumExp
 
@@ -273,23 +273,23 @@ log_probs = F.log_softmax(logits, dim=1)
 
 ---
 
-<a name="section-六熵视角能解释的现象"></a>
+<a name="section-0577cf4e6eb65c263cc4"></a>
 
 ## 六、熵视角能解释的现象
 
-<a name="section-61-类别不平衡熵加权"></a>
+<a name="section-937c3b6204501039ec96"></a>
 
 ### 6.1 类别不平衡：熵加权
 
 类别加权可按类频率等设定并用验证集选择；Focal loss 用 $`(1-p_t)^\gamma`$ 降低易分样本贡献，这个因子不是 Shannon 熵。不能用 $`1/H`$ 直接处理 one-hot 标签（熵为零），也不能不经归一化就用 $`1-H`$ 当非负权重：多类熵可以大于 1。
 
-<a name="section-62-知识蒸馏软标签传递类别关系"></a>
+<a name="section-a86675ebef121f5b148f"></a>
 
 ### 6.2 知识蒸馏：软标签传递类别关系
 
 Teacher 模型输出软标签 $`q^T`$（非 one-hot，熵 $`>0`$），Student 学 $`q^T`$ 而非硬标签。**软标签的完整概率向量提供了类别之间的关系；熵只是一个不确定性标量，不能区分类别排列**（如"7 像 1"），Student 学到更丰富的结构。
 
-<a name="section-63-信息瓶颈用互信息压缩"></a>
+<a name="section-6375ea1e0ebfffbab0cc"></a>
 
 ### 6.3 信息瓶颈：用互信息压缩
 
@@ -299,7 +299,7 @@ Teacher 模型输出软标签 $`q^T`$（非 one-hot，熵 $`>0`$），Student �
 
 ---
 
-<a name="section-七完整映射图"></a>
+<a name="section-22fa13e3e537d43a3c4d"></a>
 
 ## 七、完整映射图
 
@@ -330,7 +330,7 @@ Teacher 模型输出软标签 $`q^T`$（非 one-hot，熵 $`>0`$），Student �
 
 ---
 
-<a name="section-八直觉总结"></a>
+<a name="section-6a4d7402754cca79b1dd"></a>
 
 ## 八、直觉总结
 
@@ -347,17 +347,17 @@ KL(p‖q):     q 比 p "多花"的比特(≥0, p=q 时为 0)
 
 ---
 
-<a name="section-九延伸阅读"></a>
+<a name="section-ac11d1f79a6c8d804835"></a>
 
 ## 九、延伸阅读
 
-<a name="section-书与论文"></a>
+<a name="section-17bd88ea7176221c38e9"></a>
 
 ### 书与论文
 - **Cover & Thomas**《Elements of Information Theory》——信息论圣经
 - **Shannon (1948)** "A Mathematical Theory of Communication"——开山之作
 
-<a name="section-关联文章"></a>
+<a name="section-80b848411cf301d7674f"></a>
 
 ### 关联文章
 - [02-KL散度→信息瓶颈](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFE-%E4%BF%A1%E6%81%AF%E8%AE%BA--02-KL%E6%95%A3%E5%BA%A6%E2%86%92%E4%BF%A1%E6%81%AF%E7%93%B6%E9%A2%88)（KL 的深度应用）
@@ -366,7 +366,7 @@ KL(p‖q):     q 比 p "多花"的比特(≥0, p=q 时为 0)
 
 ---
 
-<a name="section-联系网络"></a>
+<a name="section-e66b0b57aab840ceec82"></a>
 
 ## 联系网络
 

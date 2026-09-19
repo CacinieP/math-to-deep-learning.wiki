@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-公式速查"></a>
+<a name="section-80edad1665789e120c45"></a>
 
 # 公式速查
 
@@ -8,7 +8,7 @@
 
 约定：向量范数取欧氏范数、矩阵范数取诱导 2-范数；梯度最陡方向指可微点且梯度非零时的欧氏局部一阶结论。概率求和式用于离散分布且期望/熵有限，$`\log`$ 为自然对数（nat）。标准化要求 $`\sigma>0`$；梯度为零时裁剪定义为不变。
 
-<a name="section-线性代数"></a>
+<a name="section-f830684c231eea3e841d"></a>
 
 ## 线性代数
 
@@ -19,7 +19,7 @@
 | $`W = U\Sigma V^\top`$ | SVD 分解 | [01-特征值分解→PCA](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFA-%E7%9F%A9%E9%98%B5%E5%88%86%E8%A7%A3--01-%E7%89%B9%E5%BE%81%E5%80%BC%E5%88%86%E8%A7%A3%E2%86%92PCA%E2%86%92%E8%87%AA%E7%BC%96%E7%A0%81%E5%99%A8) |
 | $`\Vert{}W\mathbf{x}\Vert{} \leq \Vert{}W\Vert{}\cdot\Vert{}\mathbf{x}\Vert{}`$ | 矩阵范数不等式 | [02-梯度消失爆炸](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-04-%E4%BB%8E%E7%90%86%E8%AE%BA%E5%88%B0%E5%B7%A5%E7%A8%8B--02-%E6%A2%AF%E5%BA%A6%E6%B6%88%E5%A4%B1%E7%88%86%E7%82%B8%E7%9A%84%E6%95%B0%E5%AD%A6%E6%A0%B9%E6%BA%90) |
 
-<a name="section-微积分与优化"></a>
+<a name="section-81af6e0bdc0f8b4601f8"></a>
 
 ## 微积分与优化
 
@@ -30,7 +30,7 @@
 | $`f(\mathbf{x}+\Delta) \approx f + \nabla f^\top\Delta + \frac12\Delta^\top H\Delta`$ | 二阶 Taylor | [02-Taylor展开](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFC-%E4%BC%98%E5%8C%96%E7%90%86%E8%AE%BA--02-Taylor%E5%B1%95%E5%BC%80%E2%86%92%E4%BA%8C%E9%98%B6%E4%BC%98%E5%8C%96) |
 | $`\frac{dL}{dx} = \frac{dL}{dy}\cdot\frac{dy}{dx}`$ | 链式法则 | [01-梯度→反向传播](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFC-%E4%BC%98%E5%8C%96%E7%90%86%E8%AE%BA--01-%E6%A2%AF%E5%BA%A6%E2%86%92%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD) |
 
-<a name="section-概率与信息论"></a>
+<a name="section-66801e8f19900e4225b7"></a>
 
 ## 概率与信息论
 
@@ -42,7 +42,7 @@
 | $`D_{\text{KL}}(p\Vert{}q) = \sum p\log\frac{p}{q} \geq 0`$ | KL 散度 | [02-KL散度](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFE-%E4%BF%A1%E6%81%AF%E8%AE%BA--02-KL%E6%95%A3%E5%BA%A6%E2%86%92%E4%BF%A1%E6%81%AF%E7%93%B6%E9%A2%88) |
 | $`I(X;Y) = H(Y) - H(Y\mid X)`$ | 互信息 | [03-互信息](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFE-%E4%BF%A1%E6%81%AF%E8%AE%BA--03-%E4%BA%92%E4%BF%A1%E6%81%AF%E2%86%92RLHF) |
 
-<a name="section-损失函数"></a>
+<a name="section-9a6c5c9ea0b60333ba07"></a>
 
 ## 损失函数
 
@@ -53,7 +53,7 @@
 | Focal | $`-(1-\hat p_y)^\gamma\log\hat p_y`$ | 类别不平衡 | 同上 |
 | Huber | 分段平方/线性 | 稳健回归 | 同上 |
 
-<a name="section-神经网络核心"></a>
+<a name="section-3572ccd6d25318fd756d"></a>
 
 ## 神经网络核心
 
@@ -64,7 +64,7 @@
 | $`\text{Attn} = \text{softmax}(QK^\top/\sqrt{d_k})V`$ | 注意力 | [04-注意力机制](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-04-%E4%BB%8E%E7%90%86%E8%AE%BA%E5%88%B0%E5%B7%A5%E7%A8%8B--04-%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6%E7%9A%84%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E6%9C%AC%E8%B4%A8) |
 | $`\mathbf{h}_{l+1} = \mathbf{h}_l + f_l(\mathbf{h}_l)`$ | 残差 | [03-正交基→残差](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFD-%E5%87%BD%E6%95%B0%E9%80%BC%E8%BF%91--03-%E6%AD%A3%E4%BA%A4%E5%9F%BA%E2%86%92%E6%AE%8B%E5%B7%AE%E4%B8%8E%E5%8F%98%E6%8D%A2) |
 
-<a name="section-正则化"></a>
+<a name="section-b28111c4757820e9783e"></a>
 
 ## 正则化
 
@@ -74,7 +74,7 @@
 | L1 | $`L + \lambda\Vert{}\theta\Vert{}_1`$ | 同上 |
 | Dropout | 训练时随机置零概率 $`p`$ | 同上 |
 
-<a name="section-优化器"></a>
+<a name="section-3e249b97990c92036048"></a>
 
 ## 优化器
 
@@ -84,7 +84,7 @@
 | Momentum | $`v \leftarrow \beta v + \nabla L;\ \theta \leftarrow \theta - \eta v`$ | 同上 |
 | Adam | $`\theta \mathrel{-}= \eta\hat m/(\sqrt{\hat v}+\epsilon)`$ | 同上 |
 
-<a name="section-数值稳定"></a>
+<a name="section-c4d0d5b5844ed1345bb3"></a>
 
 ## 数值稳定
 
@@ -94,7 +94,7 @@
 | 稳定 softmax | $`\frac{e^{z_i-m}}{\sum e^{z_k-m}}`$ | 同上 |
 | 梯度裁剪 | $`\nabla \leftarrow \min(1, \tau/\Vert{}\nabla\Vert{})\nabla`$ | 同上 |
 
-<a name="section-归一化"></a>
+<a name="section-1c38872ca00c35f11b5f"></a>
 
 ## 归一化
 
@@ -104,7 +104,7 @@
 | LayerNorm | 对特征维归一化 | 同上 |
 | 标准化 | $`\frac{X-\mu}{\sigma}`$ | 同上 |
 
-<a name="section-前沿"></a>
+<a name="section-ff9135fb75779c7c160d"></a>
 
 ## 前沿
 

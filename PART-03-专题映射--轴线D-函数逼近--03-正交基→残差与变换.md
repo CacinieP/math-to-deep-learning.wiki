@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-正交基--残差与变换"></a>
+<a name="section-6e5ad89fdc9737206be5"></a>
 
 # 正交基 → 残差与变换
 
@@ -8,11 +8,11 @@
 
 **难度**：[进阶]（需要正交基 + 投影 + 残差网络经验）
 
-<a name="section-一纯数学版正交基与投影"></a>
+<a name="section-f1dc665c0655c71a0a7e"></a>
 
 ## 一、纯数学版：正交基与投影
 
-<a name="section-11-正交基的定义"></a>
+<a name="section-e55e8e6720d8728f964c"></a>
 
 ### 1.1 正交基的定义
 
@@ -35,7 +35,7 @@
 
 > 📖 正交：[特征值与特征向量详解](https://github.com/CacinieP/Mathematics-Universe/wiki/04-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0--05-%E7%89%B9%E5%BE%81%E5%80%BC%E4%B8%8E%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F--%E7%89%B9%E5%BE%81%E5%80%BC%E4%B8%8E%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E8%AF%A6%E8%A7%A3)
 
-<a name="section-12-正交投影与展开"></a>
+<a name="section-1aef0a15add51d75f414"></a>
 
 ### 1.2 正交投影与展开
 
@@ -51,7 +51,7 @@
 
 **展开系数 = 投影长度**。正交基的价值：表示与重建都**最简单、最稳定**（数值不放大误差）。
 
-<a name="section-13-正交变换保长度保内积"></a>
+<a name="section-2fdf88736b62a035d08b"></a>
 
 ### 1.3 正交变换保长度保内积
 
@@ -67,7 +67,7 @@
 
 **几何**：旋转、反射、置换——刚体变换，不改变距离。这在残差网络分析里极重要。
 
-<a name="section-14-完备性与-parseval-等式"></a>
+<a name="section-bcbb5989abdb9525441a"></a>
 
 ### 1.4 完备性与 Parseval 等式
 
@@ -85,11 +85,11 @@
 
 ---
 
-<a name="section-二残差连接恒等基--修正"></a>
+<a name="section-f34a2cad84d0a9ae9f9c"></a>
 
 ## 二、残差连接：恒等基 + 修正
 
-<a name="section-21-残差块的结构"></a>
+<a name="section-e75e463a83a7d4a28e9b"></a>
 
 ### 2.1 残差块的结构
 
@@ -105,7 +105,7 @@ ResNet 的核心模块：
 
 输出 = **输入（恒等）** + **学到的残差 $`f_l`$**。
 
-<a name="section-22-正交基视角在恒等方向上做小扰动"></a>
+<a name="section-037a341c59a8baee8f78"></a>
 
 ### 2.2 正交基视角：在恒等方向上做小扰动
 
@@ -121,7 +121,7 @@ ResNet 的核心模块：
 
 **对比无残差**：$`\mathbf{h}_{l+1} = g_l(\mathbf{h}_l)`$ 要让 $`g_l`$ 同时学"保留信息"和"变换信息"，负担重。残差把"保留"交给恒等，让 $`f_l`$ 只学"变换"。
 
-<a name="section-23-从优化视角梯度的高速公路"></a>
+<a name="section-97fad1861b6d9b4a7379"></a>
 
 ### 2.3 从优化视角：梯度的高速公路
 
@@ -139,7 +139,7 @@ ResNet 的核心模块：
 
 > 📖 链式法则：[01-梯度→反向传播](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFC-%E4%BC%98%E5%8C%96%E7%90%86%E8%AE%BA--01-%E6%A2%AF%E5%BA%A6%E2%86%92%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD)
 
-<a name="section-24-残差--显式恒等映射"></a>
+<a name="section-10382222c94145dfda65"></a>
 
 ### 2.4 残差 = 显式恒等映射
 
@@ -147,11 +147,11 @@ ResNet 的核心模块：
 
 ---
 
-<a name="section-三正交性与网络稳定性的深层联系"></a>
+<a name="section-6110a369d9992cf2b249"></a>
 
 ## 三、正交性与网络稳定性的深层联系
 
-<a name="section-31-正交初始化为何有效"></a>
+<a name="section-eb18ddf41bc581f8dc79"></a>
 
 ### 3.1 正交初始化为何有效
 
@@ -169,7 +169,7 @@ ResNet 的核心模块：
 
 > 📖 初始化与方差：[03-正态分布→Xavier-He初始化](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFB-%E6%A6%82%E7%8E%87%E6%A8%A1%E5%9E%8B--03-%E6%AD%A3%E6%80%81%E5%88%86%E5%B8%83%E2%86%92Xavier-He%E5%88%9D%E5%A7%8B%E5%8C%96)
 
-<a name="section-32-谱范数与-lipschitz-约束"></a>
+<a name="section-222e3c4b56fed7b7a6b7"></a>
 
 ### 3.2 谱范数与 Lipschitz 约束
 
@@ -179,7 +179,7 @@ ResNet 的核心模块：
 - GAN 里谱归一化判别器（让 Lipschitz 有界，稳定训练）
 - 深网络里限制每层谱范数，缓解梯度爆炸
 
-<a name="section-33-正交权重机器学习研究"></a>
+<a name="section-b1b31527cab9a67b2943"></a>
 
 ### 3.3 正交权重机器学习研究
 
@@ -187,11 +187,11 @@ ResNet 的核心模块：
 
 ---
 
-<a name="section-四transformer-里的正交与残差"></a>
+<a name="section-bff0da47124fc93cc49f"></a>
 
 ## 四、Transformer 里的正交与残差
 
-<a name="section-41-残差是-transformer-的骨架"></a>
+<a name="section-3261115aa131ad4352cc"></a>
 
 ### 4.1 残差是 Transformer 的骨架
 
@@ -209,13 +209,13 @@ ResNet 的核心模块：
 
 **子层**（注意力、FFN）都包在残差里。残差有助于典型深 Transformer 的优化，但并非所有可训练架构都必须使用残差。
 
-<a name="section-42-layer-norm-的标准化作用"></a>
+<a name="section-c20aa64c03b68ab2d241"></a>
 
 ### 4.2 Layer Norm 的标准化作用
 
 LayerNorm 在每个 token 的指定特征维内标准化：仿射前均值为 0、方差为 $`v/(v+\epsilon)`$，随后乘可学习的 $`\gamma`$ 并加 $`\beta`$。它不做样本间的逐特征标准化或白化，也不保证梯度各方向均衡。
 
-<a name="section-43-注意力残差--加权聚合--恒等路径"></a>
+<a name="section-b3d95a82700f4bf8f75c"></a>
 
 ### 4.3 注意力残差 = 加权聚合 + 恒等路径
 
@@ -223,11 +223,11 @@ LayerNorm 在每个 token 的指定特征维内标准化：仿射前均值为 0�
 
 ---
 
-<a name="section-五工程实现层pytorch-残差与正交"></a>
+<a name="section-025106f9a868f1652914"></a>
 
 ## 五、工程实现层：PyTorch 残差与正交
 
-<a name="section-51-残差块"></a>
+<a name="section-7f61ecdd94c6bdf5a9d6"></a>
 
 ### 5.1 残差块
 
@@ -247,7 +247,7 @@ class ResidualBlock(nn.Module):
 model = nn.Sequential(*[ResidualBlock(128) for _ in range(100)])
 ```
 
-<a name="section-52-正交初始化"></a>
+<a name="section-f57f058d6e2486a56347"></a>
 
 ### 5.2 正交初始化
 
@@ -259,7 +259,7 @@ init.orthogonal_(linear.weight)    # 正交初始化权重
 # 信号前向时能量近似守恒, 缓解深网络梯度问题
 ```
 
-<a name="section-53-谱归一化gan-用"></a>
+<a name="section-f69320881e5da1580442"></a>
 
 ### 5.3 谱归一化（GAN 用）
 
@@ -270,7 +270,7 @@ import torch.nn.utils.spectral_norm as sn
 discriminator = sn(nn.Linear(128, 1))
 ```
 
-<a name="section-54-transformer-层残差--norm--attention"></a>
+<a name="section-63cb1fa7d3f36e24f2ee"></a>
 
 ### 5.4 Transformer 层（残差 + Norm + Attention）
 
@@ -292,7 +292,7 @@ class TransformerLayer(nn.Module):
 
 ---
 
-<a name="section-六完整映射图"></a>
+<a name="section-6dd0c6d27456bd00e2a6"></a>
 
 ## 六、完整映射图
 
@@ -324,7 +324,7 @@ class TransformerLayer(nn.Module):
 
 ---
 
-<a name="section-七直觉总结"></a>
+<a name="section-ad41d1093638bafc1ace"></a>
 
 ## 七、直觉总结
 
@@ -342,18 +342,18 @@ class TransformerLayer(nn.Module):
 
 ---
 
-<a name="section-八延伸阅读"></a>
+<a name="section-3234fced76d40ccac8c2"></a>
 
 ## 八、延伸阅读
 
-<a name="section-论文"></a>
+<a name="section-916a0b17530c915bab5c"></a>
 
 ### 论文
 - **He et al. (2016)** "Deep Residual Learning for Image Recognition"——ResNet
 - **Sussillo & Barak (2013)** "Opening the Black Box"——正交初始化与 RNN
 - **Miyato et al. (2018)** "Spectral Normalization for GANs"
 
-<a name="section-关联文章"></a>
+<a name="section-80b848411cf301d7674f"></a>
 
 ### 关联文章
 - [01-Weierstrass逼近→通用近似定理](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFD-%E5%87%BD%E6%95%B0%E9%80%BC%E8%BF%91--01-Weierstrass%E9%80%BC%E8%BF%91%E2%86%92%E9%80%9A%E7%94%A8%E8%BF%91%E4%BC%BC%E5%AE%9A%E7%90%86)（函数基的另一面）
@@ -362,7 +362,7 @@ class TransformerLayer(nn.Module):
 
 ---
 
-<a name="section-联系网络"></a>
+<a name="section-e66b0b57aab840ceec82"></a>
 
 ## 联系网络
 

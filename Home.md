@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-纯数学到深度学习用应用数学串联数学知识与深度学习教程"></a>
+<a name="section-50bfe1fc0b18bb0b3b0f"></a>
 
 # 纯数学到深度学习：用应用数学串联数学知识与深度学习教程
 
@@ -10,7 +10,7 @@
 
 ---
 
-<a name="section--姊妹仓库caciniepmathematics-universe"></a>
+<a name="section-e0ca83314ead191f254b"></a>
 
 ### 🪐 姊妹仓库：[CacinieP/Mathematics-Universe](https://github.com/CacinieP/Mathematics-Universe)
 
@@ -25,7 +25,7 @@
 
 ---
 
-<a name="section--仓库状态"></a>
+<a name="section-ce7387fb89c588f94e16"></a>
 
 ### 📊 仓库状态
 
@@ -41,13 +41,13 @@
 
 ---
 
-<a name="section-设计理念"></a>
+<a name="section-1fd5f03b5931ce01a77c"></a>
 
 ## 设计理念
 
 本仓库是 [CacinieP/Mathematics-Universe](https://github.com/CacinieP/Mathematics-Universe) 的**应用侧延伸**。纯数学仓库回答"它是什么、为什么成立"，本仓库回答"它怎么用、代码怎么写"。
 
-<a name="section-三层叙事结构"></a>
+<a name="section-bf39e43b4e59432741b7"></a>
 
 ### 三层叙事结构
 
@@ -62,11 +62,11 @@
   → Python/PyTorch 最小可运行示例
 ```
 
-<a name="section-目录结构"></a>
+<a name="section-d5b44828a907501e21da"></a>
 
 ## 目录结构
 
-<a name="section-part-01数学基础回顾机器学习视角"></a>
+<a name="section-5f8d9a76b578d70aa4ea"></a>
 
 ### PART-01：数学基础回顾（机器学习视角）
 
@@ -80,7 +80,7 @@
 | 04 | [信息论（机器学习视角）](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-01-%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80%E5%9B%9E%E9%A1%BE--04-%E4%BF%A1%E6%81%AF%E8%AE%BA%EF%BC%88%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E8%A7%86%E8%A7%92%EF%BC%89) | 05-概率论与数理统计（母仓库暂无信息论专章） |
 | 05 | [函数空间与逼近论（机器学习视角）](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-01-%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80%E5%9B%9E%E9%A1%BE--05-%E5%87%BD%E6%95%B0%E7%A9%BA%E9%97%B4%E4%B8%8E%E9%80%BC%E8%BF%91%E8%AE%BA%EF%BC%88%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E8%A7%86%E8%A7%92%EF%BC%89) | 03+06 跨章节 |
 
-<a name="section-part-02深度学习核心"></a>
+<a name="section-24a9a373b618ce0df55e"></a>
 
 ### PART-02：深度学习核心
 
@@ -94,7 +94,7 @@
 | 04 | [正则化](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-02-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A0%B8%E5%BF%83--04-%E6%AD%A3%E5%88%99%E5%8C%96) | 偏差-方差分解、Sobolev空间 |
 | 05 | [损失函数](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-02-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A0%B8%E5%BF%83--05-%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0) | 概率分布、KL散度、信息论 |
 
-<a name="section-part-03专题映射五条轴线"></a>
+<a name="section-7bd1ef764ee60935acb1"></a>
 
 ### PART-03：专题映射（五条轴线）
 
@@ -108,7 +108,7 @@
 | **D** | [函数逼近](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFD-%E5%87%BD%E6%95%B0%E9%80%BC%E8%BF%91) | Weierstrass/Fourier/正交基 | 通用近似定理 → 注意力 → 残差 |
 | **E** | [信息论](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFE-%E4%BF%A1%E6%81%AF%E8%AE%BA) | 熵/KL散度/互信息 | 交叉熵 → 信息瓶颈 → RLHF |
 
-<a name="section-part-04从理论到工程"></a>
+<a name="section-1c39063ee20da491d228"></a>
 
 ### PART-04：从理论到工程
 
@@ -122,7 +122,7 @@
 | 04 | [注意力机制的线性代数本质](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-04-%E4%BB%8E%E7%90%86%E8%AE%BA%E5%88%B0%E5%B7%A5%E7%A8%8B--04-%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6%E7%9A%84%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E6%9C%AC%E8%B4%A8) | Softmax=概率归一化、QKV=基变换 |
 | 05 | [Transformer的谱分析](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-04-%E4%BB%8E%E7%90%86%E8%AE%BA%E5%88%B0%E5%B7%A5%E7%A8%8B--05-Transformer%E7%9A%84%E8%B0%B1%E5%88%86%E6%9E%90) | 注意力矩阵的特征值、SVD |
 
-<a name="section-part-05前沿中的数学"></a>
+<a name="section-882fe93a264dc80aec08"></a>
 
 ### PART-05：前沿中的数学
 
@@ -136,7 +136,7 @@
 | 04 | [大语言模型的缩放定律](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-05-%E5%89%8D%E6%B2%BF%E4%B8%AD%E7%9A%84%E6%95%B0%E5%AD%A6--04-%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%BC%A9%E6%94%BE%E5%AE%9A%E5%BE%8B) | 幂律、相变、临界现象 |
 | 05 | [RLHF的博弈论视角](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-05-%E5%89%8D%E6%B2%BF%E4%B8%AD%E7%9A%84%E6%95%B0%E5%AD%A6--05-RLHF%E7%9A%84%E5%8D%9A%E5%BC%88%E8%AE%BA%E8%A7%86%E8%A7%92) | 纳什均衡、潜在博弈 |
 
-<a name="section-appendix工具箱"></a>
+<a name="section-b5325040299c0100a9f6"></a>
 
 ### APPENDIX：工具箱
 
@@ -144,11 +144,11 @@
 - [代码实现映射](https://github.com/CacinieP/math-to-deep-learning/wiki/APPENDIX-%E5%B7%A5%E5%85%B7%E7%AE%B1--%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0%E6%98%A0%E5%B0%84) — 数学概念 → PyTorch API 对照表
 - [常见陷阱与反例](https://github.com/CacinieP/math-to-deep-learning/wiki/APPENDIX-%E5%B7%A5%E5%85%B7%E7%AE%B1--%E5%B8%B8%E8%A7%81%E9%99%B7%E9%98%B1%E4%B8%8E%E5%8F%8D%E4%BE%8B) — 数学直觉在ML中失效的场景
 
-<a name="section-如何阅读"></a>
+<a name="section-2f64b829fe9f1700126e"></a>
 
 ## 如何阅读
 
-<a name="section-如果你是深度学习初学者"></a>
+<a name="section-b632698fbdb6c96ab744"></a>
 
 ### 如果你是深度学习初学者
 
@@ -156,7 +156,7 @@
 PART-01（选你薄弱的那章）→ PART-02（01-05按顺序）→ PART-03 轴线A
 ```
 
-<a name="section-如果你有ml基础想深入理解为什么"></a>
+<a name="section-3e05c693035c6532c60b"></a>
 
 ### 如果你有ML基础，想深入理解"为什么"
 
@@ -164,7 +164,7 @@ PART-01（选你薄弱的那章）→ PART-02（01-05按顺序）→ PART-03 轴
 直接进 PART-03，选你最感兴趣的一条轴线，顺着读到底
 ```
 
-<a name="section-如果你要攻克具体难题"></a>
+<a name="section-e3092ae090f5ba613f24"></a>
 
 ### 如果你要攻克具体难题
 
@@ -172,7 +172,7 @@ PART-01（选你薄弱的那章）→ PART-02（01-05按顺序）→ PART-03 轴
 PART-04（梯度消失、数值稳定性等工程问题）→ PART-05（前沿模型）
 ```
 
-<a name="section-如果你在备考或复习数学"></a>
+<a name="section-c167d80cf7bd8d4bd00b"></a>
 
 ### 如果你在备考或复习数学
 
@@ -180,7 +180,7 @@ PART-04（梯度消失、数值稳定性等工程问题）→ PART-05（前沿�
 Mathematics-Universe（纯数学）→ PART-01（ML视角裁剪版）→ PART-03（轴线映射）
 ```
 
-<a name="section-与-mathematics-universe-的关系"></a>
+<a name="section-350a74758cab66bef5db"></a>
 
 ## 与 Mathematics-Universe 的关系
 
@@ -191,7 +191,7 @@ Mathematics-Universe（纯数学）→ PART-01（ML视角裁剪版）→ PART-03
 
 两个仓库通过文章中的标准 Markdown 链接互联；在线阅读版会自动跳转到配套读本的对应章节。
 
-<a name="section-难度标注"></a>
+<a name="section-26643836ed9c8be72b31"></a>
 
 ## 难度标注
 
@@ -200,13 +200,13 @@ Mathematics-Universe（纯数学）→ PART-01（ML视角裁剪版）→ PART-03
 - `[进阶]` — 需要扎实的数学 + 中等ML经验
 - `[前沿]` — 需要数学 + ML + 追踪论文的能力
 
-<a name="section-贡献"></a>
+<a name="section-0de5539bc1de3701d684"></a>
 
 ## 贡献
 
 见 [CONTRIBUTING.md](https://github.com/CacinieP/math-to-deep-learning/wiki/CONTRIBUTING)
 
-<a name="section-许可证"></a>
+<a name="section-1b2ad79bbbdabd3e3d57"></a>
 
 ## 许可证
 

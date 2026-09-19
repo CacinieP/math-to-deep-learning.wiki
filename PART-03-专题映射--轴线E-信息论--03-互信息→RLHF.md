@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-互信息--rlhf-与表示学习"></a>
+<a name="section-e613a2c9ba5acfab9212"></a>
 
 # 互信息 → RLHF 与表示学习
 
@@ -8,11 +8,11 @@
 
 **难度**：[前沿]（需要互信息 + 强化学习 + 对比学习直觉）
 
-<a name="section-一纯数学版互信息的三张面孔"></a>
+<a name="section-cf6cc0b54edf075bca34"></a>
 
 ## 一、纯数学版：互信息的三张面孔
 
-<a name="section-11-经典定义"></a>
+<a name="section-34f0e565a4ac4ecee368"></a>
 
 ### 1.1 经典定义
 
@@ -26,7 +26,7 @@ I(X; Y) = \mathbb{E}\!\left[\log \frac{p(X, Y)}{p(X)p(Y)}\right] = H(Y) - H(Y|X)
 
 **解读**：知道 $`X`$ 后 $`Y`$ 的不确定性减少了多少。
 
-<a name="section-12-几何视角互信息与-kl-的等价"></a>
+<a name="section-4e8b7488f930406d578c"></a>
 
 ### 1.2 几何视角：互信息与 KL 的等价
 
@@ -40,7 +40,7 @@ I(X; Y) = D_{\text{KL}}(p_{X,Y} \| p_X \otimes p_Y)
 
 **几何**：互信息度量**联合分布偏离"独立分布"多远**。完全独立则 $`I=0`$。
 
-<a name="section-13-数据处理不等式关键约束"></a>
+<a name="section-b7b3a3d9590cdd1650cb"></a>
 
 ### 1.3 数据处理不等式（关键约束）
 
@@ -60,11 +60,11 @@ I(X; Y) \geq I(Z; Y)
 
 ---
 
-<a name="section-二对比学习互信息的神经估计"></a>
+<a name="section-64645ef70ab13bdc7ceb"></a>
 
 ## 二、对比学习：互信息的神经估计
 
-<a name="section-21-核心目标"></a>
+<a name="section-970c5c149ee8419fda2b"></a>
 
 ### 2.1 核心目标
 
@@ -78,7 +78,7 @@ I(X; Y) \geq I(Z; Y)
 
 
 
-<a name="section-22-infonce互信息的下界"></a>
+<a name="section-5f87915a5583f4ba0ee4"></a>
 
 ### 2.2 InfoNCE：互信息的下界
 
@@ -106,7 +106,7 @@ I(Z_1; Z_2) \geq \log K - \mathcal{L}_{\text{NCE}}
 
 
 
-<a name="section-23-simclr--clip-的实质"></a>
+<a name="section-656b15e0e37848a20669"></a>
 
 ### 2.3 SimCLR / CLIP 的实质
 
@@ -117,11 +117,11 @@ I(Z_1; Z_2) \geq \log K - \mathcal{L}_{\text{NCE}}
 
 ---
 
-<a name="section-三rlhf偏好作为隐变量"></a>
+<a name="section-9f980c102773adbe641c"></a>
 
 ## 三、RLHF：偏好作为隐变量
 
-<a name="section-31-rlhf-三阶段"></a>
+<a name="section-c258c89a7520dd5abf3e"></a>
 
 ### 3.1 RLHF 三阶段
 
@@ -129,7 +129,7 @@ I(Z_1; Z_2) \geq \log K - \mathcal{L}_{\text{NCE}}
 2. **奖励模型 RM**：学人类偏好的标量奖励 $`r(x, y)`$
 3. **PPO**：用 RL 优化策略 $`\pi`$ 最大化奖励，同时用 KL 约束防止偏离太远
 
-<a name="section-32-奖励模型bradley-terry-偏好模型"></a>
+<a name="section-8f1cccfad3b5bfa4d63d"></a>
 
 ### 3.2 奖励模型：Bradley-Terry 偏好模型
 
@@ -145,7 +145,7 @@ P(y_w \succ y_l | x) = \sigma(r(x, y_w) - r(x, y_l))
 
 训练 RM 即最大化该似然（等价于二元交叉熵）。**RM 在捕捉"人类偏好"这一隐变量的信息**。
 
-<a name="section-33-ppo-阶段kl-约束的策略优化"></a>
+<a name="section-21536e7b090c69ca8e61"></a>
 
 ### 3.3 PPO 阶段：KL 约束的策略优化
 
@@ -164,7 +164,7 @@ P(y_w \succ y_l | x) = \sigma(r(x, y_w) - r(x, y_l))
 
 **信息论解读**：KL 项限制策略"信息偏离量"。它可抑制过度优化奖励模型的风险，但无 KL 不一定退化、有 KL 也不保证没有 reward hacking。模型在"**偏好信息增益**"与"**语言先验保持**"间权衡。
 
-<a name="section-34-dpo绕过-rl-的简化"></a>
+<a name="section-4c1c6caeba838a3fed88"></a>
 
 ### 3.4 DPO：绕过 RL 的简化
 
@@ -182,11 +182,11 @@ P(y_w \succ y_l | x) = \sigma(r(x, y_w) - r(x, y_l))
 
 ---
 
-<a name="section-四工程实现层"></a>
+<a name="section-07cdca39ac614fea03d1"></a>
 
 ## 四、工程实现层
 
-<a name="section-41-infonce对比学习"></a>
+<a name="section-852f463873fa25293883"></a>
 
 ### 4.1 InfoNCE（对比学习）
 
@@ -204,7 +204,7 @@ def info_nce(z1, z2, temperature=0.1):
     return F.cross_entropy(logits, labels)
 ```
 
-<a name="section-42-奖励模型训练bradley-terry"></a>
+<a name="section-0c75978d7dd035e646fc"></a>
 
 ### 4.2 奖励模型训练（Bradley-Terry）
 
@@ -215,7 +215,7 @@ def rm_loss(rm, x, y_win, y_lose):
     return -F.logsigmoid(r_w - r_l).mean()   # 二元交叉熵
 ```
 
-<a name="section-43-带-kl-的策略梯度序列级教学示例"></a>
+<a name="section-aa45282db294cba08997"></a>
 
 ### 4.3 带 KL 的策略梯度（序列级教学示例）
 
@@ -232,7 +232,7 @@ def policy_gradient_loss(policy, ref_policy, rm, x, beta=0.1):
     return -(logp * advantage.detach()).mean()
 ```
 
-<a name="section-44-dpo-损失"></a>
+<a name="section-5c731edaa724976941ba"></a>
 
 ### 4.4 DPO 损失
 
@@ -249,23 +249,23 @@ def dpo_loss(policy, ref_policy, x, y_w, y_l, beta=0.1):
 
 ---
 
-<a name="section-五互信息视角能解释的现象"></a>
+<a name="section-4a3d43625c861092986b"></a>
 
 ## 五、互信息视角能解释的现象
 
-<a name="section-51-为什么对比学习有效"></a>
+<a name="section-344eef9705e1083c616a"></a>
 
 ### 5.1 为什么对比学习有效
 
 对比目标鼓励匹配正样本并区分负样本；增强设计合适时可学到有用不变性。但增强不变的特征不一定是语义，也不能保证丢弃所有细节；这不等价于显式最小化 $`I(X;Z)`$ 的信息瓶颈。
 
-<a name="section-52-为什么-rlhf-需要-kl-约束"></a>
+<a name="section-4ecd894880e3709e4d44"></a>
 
 ### 5.2 为什么 RLHF 需要 KL 约束
 
 没有 KL 时，策略可能过度优化有缺陷的奖励模型（例如利用重复模式刷分）。KL 项保持策略接近语言先验，相当于**信息论正则化**——只让偏好信息"有控制地"流入策略。
 
-<a name="section-53-大模型的能力-vs-对齐"></a>
+<a name="section-b552d5347ecde2f5ba47"></a>
 
 ### 5.3 大模型的能力 vs 对齐
 
@@ -273,7 +273,7 @@ def dpo_loss(policy, ref_policy, x, y_w, y_l, beta=0.1):
 
 ---
 
-<a name="section-六完整映射图"></a>
+<a name="section-6dd0c6d27456bd00e2a6"></a>
 
 ## 六、完整映射图
 
@@ -304,7 +304,7 @@ def dpo_loss(policy, ref_policy, x, y_w, y_l, beta=0.1):
 
 ---
 
-<a name="section-七直觉总结"></a>
+<a name="section-ad41d1093638bafc1ace"></a>
 
 ## 七、直觉总结
 
@@ -324,11 +324,11 @@ RLHF:    奖励 = 学到的标量偏好评分（不是互信息量）
 
 ---
 
-<a name="section-八延伸阅读"></a>
+<a name="section-3234fced76d40ccac8c2"></a>
 
 ## 八、延伸阅读
 
-<a name="section-论文"></a>
+<a name="section-916a0b17530c915bab5c"></a>
 
 ### 论文
 - [van den Oord et al. (2018), Representation Learning with Contrastive Predictive Coding](https://arxiv.org/abs/1807.03748)——InfoNCE
@@ -337,7 +337,7 @@ RLHF:    奖励 = 学到的标量偏好评分（不是互信息量）
 - **Christiano et al. (2017)** "Deep RL from Human Preferences"——RLHF 奠基
 - **Rafailov et al. (2023)** "Direct Preference Optimization"——DPO
 
-<a name="section-关联文章"></a>
+<a name="section-80b848411cf301d7674f"></a>
 
 ### 关联文章
 - [01-熵→交叉熵损失](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFE-%E4%BF%A1%E6%81%AF%E8%AE%BA--01-%E7%86%B5%E2%86%92%E4%BA%A4%E5%8F%89%E7%86%B5%E6%8D%9F%E5%A4%B1)、[02-KL散度→信息瓶颈](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFE-%E4%BF%A1%E6%81%AF%E8%AE%BA--02-KL%E6%95%A3%E5%BA%A6%E2%86%92%E4%BF%A1%E6%81%AF%E7%93%B6%E9%A2%88)（信息论基础）
@@ -345,7 +345,7 @@ RLHF:    奖励 = 学到的标量偏好评分（不是互信息量）
 
 ---
 
-<a name="section-联系网络"></a>
+<a name="section-e66b0b57aab840ceec82"></a>
 
 ## 联系网络
 

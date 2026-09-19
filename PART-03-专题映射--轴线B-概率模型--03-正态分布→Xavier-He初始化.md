@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-正态分布--xavierhe-初始化"></a>
+<a name="section-69f20332c655e58aad74"></a>
 
 # 正态分布 → Xavier/He 初始化
 
@@ -8,11 +8,11 @@
 
 **难度**：[标准]（需要概率论 + 了解前向传播 + 一点随机过程）
 
-<a name="section-一纯数学版"></a>
+<a name="section-4351d0b0e878365cfaa5"></a>
 
 ## 一、纯数学版
 
-<a name="section-11-正态分布的三个角色"></a>
+<a name="section-f0c6371d41a87d33e6a7"></a>
 
 ### 1.1 正态分布的三个角色
 
@@ -56,9 +56,9 @@ w_{ij} \sim \mathcal{N}(0, \sigma_w^2)
 
 在深度学习中的角色三，核心问题变成了：**$`\sigma_w`$ 应该设多大？**
 
-> 📖 正态分布的完整性质：[随机变量及其分布](https://github.com/CacinieP/Mathematics-Universe/wiki/05-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1--02-%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E5%8F%8A%E5%85%B6%E5%88%86%E5%B8%83--%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E5%8F%8A%E5%85%B6%E5%88%86%E5%B8%83%E8%AF%A6%E8%A7%A3#section-23-%E6%AD%A3%E6%80%81%E5%88%86%E5%B8%83-nmusigma2)
+> 📖 正态分布的完整性质：[随机变量及其分布](https://github.com/CacinieP/Mathematics-Universe/wiki/05-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1--02-%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E5%8F%8A%E5%85%B6%E5%88%86%E5%B8%83--%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E5%8F%8A%E5%85%B6%E5%88%86%E5%B8%83%E8%AF%A6%E8%A7%A3#section-acd9792d8dcd49d4ef14)
 
-<a name="section-12-方差传播delta-method"></a>
+<a name="section-f48179ab281ccea46a1b"></a>
 
 ### 1.2 方差传播（Delta Method）
 
@@ -86,15 +86,15 @@ w_{ij} \sim \mathcal{N}(0, \sigma_w^2)
 
 **这是神经网络初始化分析的核心工具。**
 
-> 📖 Taylor展开的数学基础：[一元微分学详解](https://github.com/CacinieP/Mathematics-Universe/wiki/03-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6--02-%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E5%AD%A6--%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E5%AD%A6%E8%AF%A6%E8%A7%A3#section-%E4%B8%89taylor%E5%85%AC%E5%BC%8F)
+> 📖 Taylor展开的数学基础：[一元微分学详解](https://github.com/CacinieP/Mathematics-Universe/wiki/03-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6--02-%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E5%AD%A6--%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E5%AD%A6%E8%AF%A6%E8%A7%A3#section-b4cf6b0d7eca14d32218)
 
 ---
 
-<a name="section-二神经网络的信号传播"></a>
+<a name="section-1e8ad10ef78dbede9963"></a>
 
 ## 二、神经网络的信号传播
 
-<a name="section-21-前向传播的方差"></a>
+<a name="section-793574d9238857a38b1a"></a>
 
 ### 2.1 前向传播的方差
 
@@ -146,7 +146,7 @@ a = Wx + b, \quad h = \text{ReLU}(a), \quad y = Vh + c
 
 **这意味着**：如果 $`\sigma_w`$ 固定，输入维度越大，输出的方差越大——信号会越来越大（或越来越小）。
 
-<a name="section-22-信号消失和爆炸"></a>
+<a name="section-4cb0a19f59e73be933cc"></a>
 
 ### 2.2 信号消失和爆炸
 
@@ -168,11 +168,11 @@ a = Wx + b, \quad h = \text{ReLU}(a), \quad y = Vh + c
 
 ---
 
-<a name="section-三xavier-初始化glorot--bengio-2010"></a>
+<a name="section-9f20279264b3cd396096"></a>
 
 ## 三、Xavier 初始化（Glorot & Bengio, 2010）
 
-<a name="section-31-推导"></a>
+<a name="section-636b4acf6166546002bc"></a>
 
 ### 3.1 推导
 
@@ -225,7 +225,7 @@ a = Wx + b, \quad h = \text{ReLU}(a), \quad y = Vh + c
 
 这是 **Xavier 初始化**（也称 Glorot 初始化）的标准差；方差是它的平方。
 
-<a name="section-32-均匀分布版本"></a>
+<a name="section-4f249ef0a1e38ad7703a"></a>
 
 ### 3.2 均匀分布版本
 
@@ -249,7 +249,7 @@ W \sim U\left[-\sqrt{\frac{6}{n_{in} + n_{out}}}, \sqrt{\frac{6}{n_{in} + n_{out
 
 
 
-<a name="section-33-代码"></a>
+<a name="section-eb95924469303dc032d6"></a>
 
 ### 3.3 代码
 
@@ -282,11 +282,11 @@ torch.nn.init.xavier_normal_(W)
 
 ---
 
-<a name="section-四he-初始化he-et-al-2015"></a>
+<a name="section-052a5fe0aa3adf79a913"></a>
 
 ## 四、He 初始化（He et al., 2015）
 
-<a name="section-41-为什么需要新的初始化"></a>
+<a name="section-0339395e18ece79e11de"></a>
 
 ### 4.1 为什么需要新的初始化
 
@@ -314,7 +314,7 @@ Xavier 基于近似线性、零中心激活的方差传播分析。但现代深�
 
 注意区分**二阶矩**与**方差**：ReLU 把二阶矩 E[h²] 从 1 降到 0.5，而 Var(h) = E[h²] − (E[h])² ≈ 0.34。He 的前向推导保持激活的**二阶矩**；ReLU 输出均值非零，不能将它说成保持激活方差为 1。随后独立、零均值权重使下一层预激活的方差取决于这个二阶矩。
 
-<a name="section-42-推导"></a>
+<a name="section-03f07eef22d3fcaac5a6"></a>
 
 ### 4.2 推导
 
@@ -355,7 +355,7 @@ torch.nn.init.kaiming_normal_(W)  # He 正态
 torch.nn.init.kaiming_uniform_(W)  # He 均匀
 ```
 
-<a name="section-43-不同激活函数对应的初始化"></a>
+<a name="section-cf8741c7f63d29b1cdf8"></a>
 
 ### 4.3 不同激活函数对应的初始化
 
@@ -386,11 +386,11 @@ print(silu_second_moment(2.4297325))            # 约 1
 
 ---
 
-<a name="section-五反向传播的方差"></a>
+<a name="section-afcd78accc88d0a5aee1"></a>
 
 ## 五、反向传播的方差
 
-<a name="section-51-梯度消失的数学根源"></a>
+<a name="section-d541783d35e1db70decb"></a>
 
 ### 5.1 梯度消失的数学根源
 
@@ -416,7 +416,7 @@ print(silu_second_moment(2.4297325))            # 约 1
 
 这里包含扇出数量、权重方差与激活导数的二阶矩；不能直接写成“各 Jacobian 元素方差的乘积”。Xavier/He 旨在改善这些统计缩放，并不保证每个样本或每个梯度方向稳定。
 
-<a name="section-52-为什么-relu-比-sigmoid-好初始化角度"></a>
+<a name="section-fc82ad60b9ddc83cff20"></a>
 
 ### 5.2 为什么 ReLU 比 sigmoid 好（初始化角度）
 
@@ -432,7 +432,7 @@ ReLU 激活导数为 1 或 0；权重与门控连乘仍可使梯度爆炸或消�
 
 ---
 
-<a name="section-六实验验证"></a>
+<a name="section-91037e14dc5dbec94602"></a>
 
 ## 六、实验验证
 
@@ -504,7 +504,7 @@ plt.savefig('init_comparison.png', dpi=150)
 
 ---
 
-<a name="section-七完整映射图"></a>
+<a name="section-22fa13e3e537d43a3c4d"></a>
 
 ## 七、完整映射图
 
@@ -540,7 +540,7 @@ plt.savefig('init_comparison.png', dpi=150)
 
 ---
 
-<a name="section-八直觉总结"></a>
+<a name="section-6a4d7402754cca79b1dd"></a>
 
 ## 八、直觉总结
 
@@ -567,24 +567,24 @@ plt.savefig('init_comparison.png', dpi=150)
 
 ---
 
-<a name="section-九延伸阅读"></a>
+<a name="section-ac11d1f79a6c8d804835"></a>
 
 ## 九、延伸阅读
 
-<a name="section-论文"></a>
+<a name="section-916a0b17530c915bab5c"></a>
 
 ### 论文
 - **Xavier**：Glorot & Bengio (2010) "Understanding the difficulty of training deep feedforward neural networks"
 - **He**：He et al. (2015) "Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification"
 - **信号传播分析**：Saxe et al. (2013) "Exact solutions to the nonlinear dynamics of learning in deep linear neural networks"
 
-<a name="section-工具"></a>
+<a name="section-5ca6730d441522017552"></a>
 
 ### 工具
 - [PyTorch `torch.nn.init`](https://pytorch.org/docs/stable/nn.init.html) — 所有初始化方法的官方实现
 - [torchinfo](https://github.com/tyleryep/torchinfo) — 查看每层的输入输出维度，帮助你计算 fan_in/fan_out
 
-<a name="section-关联文章"></a>
+<a name="section-80b848411cf301d7674f"></a>
 
 ### 关联文章
 - [MLE → 交叉熵损失](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFB-%E6%A6%82%E7%8E%87%E6%A8%A1%E5%9E%8B--02-MLE%E2%86%92%E4%BA%A4%E5%8F%89%E7%86%B5%E6%8D%9F%E5%A4%B1)（轴线B上一篇）
@@ -593,7 +593,7 @@ plt.savefig('init_comparison.png', dpi=150)
 
 ---
 
-<a name="section-联系网络"></a>
+<a name="section-e66b0b57aab840ceec82"></a>
 
 ## 联系网络
 

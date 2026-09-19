@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-batchnorm-的统计视角"></a>
+<a name="section-8db4b4c1e57cbdf94727"></a>
 
 # BatchNorm 的统计视角
 
@@ -8,11 +8,11 @@
 
 **难度**：[进阶]（需要均值/方差/协方差 + 归一化直觉）
 
-<a name="section-一纯数学白化与归一化"></a>
+<a name="section-16d8e2c9150a8fa5e8e1"></a>
 
 ## 一、纯数学：白化与归一化
 
-<a name="section-11-标准化的统计意义"></a>
+<a name="section-6457c139ee9edde2740f"></a>
 
 ### 1.1 标准化的统计意义
 
@@ -30,7 +30,7 @@
 
 > 📖 期望与方差：[数字特征详解](https://github.com/CacinieP/Mathematics-Universe/wiki/05-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1--04-%E6%95%B0%E5%AD%97%E7%89%B9%E5%BE%81--%E6%95%B0%E5%AD%97%E7%89%B9%E5%BE%81%E8%AF%A6%E8%A7%A3)
 
-<a name="section-12-白化多元情形"></a>
+<a name="section-8905da26c80ddab83740"></a>
 
 ### 1.2 白化（多元情形）
 
@@ -48,7 +48,7 @@
 
 **完整白化的代价**：要算协方差矩阵的逆平方根 $`\Sigma^{-1/2}`$，对高维特征计算量巨大。BatchNorm 是其**简化版**。
 
-<a name="section-13-batchnorm--逐维标准化"></a>
+<a name="section-52f1fcc9b6c0ce5dbd88"></a>
 
 ### 1.3 BatchNorm = 逐维标准化
 
@@ -66,11 +66,11 @@ BN 不算完整协方差，只对每个特征维度**独立**标准化：
 
 ---
 
-<a name="section-二内部协变量偏移ics"></a>
+<a name="section-b41000f476b60e8670b2"></a>
 
 ## 二、内部协变量偏移（ICS）
 
-<a name="section-21-问题陈述"></a>
+<a name="section-6600e60a4c815de2a78d"></a>
 
 ### 2.1 问题陈述
 
@@ -78,13 +78,13 @@ BN 不算完整协方差，只对每个特征维度**独立**标准化：
 
 **症状**：学习率必须小（否则震荡），训练慢，深网络难收敛。
 
-<a name="section-22-bn-的缓解"></a>
+<a name="section-aeb8ad61cf351b44e7b8"></a>
 
 ### 2.2 BN 的缓解
 
 BN 仿射前的 batch 均值为 0，方差为 $`\sigma_j^2/(\sigma_j^2+\epsilon)`$；仿射后均值为 $`\beta_j`$、方差再乘 $`\gamma_j^2`$。它控制这些统计量，但不固定高阶分布或保证 ICS 消失；可用更大学习率是常见经验收益。
 
-<a name="section-23-争议bn-真的是因为-ics-吗"></a>
+<a name="section-d7537ce213ca50505192"></a>
 
 ### 2.3 争议：BN 真的是因为 ICS 吗
 
@@ -92,11 +92,11 @@ BN 仿射前的 batch 均值为 0，方差为 $`\sigma_j^2/(\sigma_j^2+\epsilon)
 
 ---
 
-<a name="section-三bn-的完整公式"></a>
+<a name="section-2e6585bc288ad574e90e"></a>
 
 ## 三、BN 的完整公式
 
-<a name="section-31-训练时用-batch-统计"></a>
+<a name="section-88bb3ce582a4710c9834"></a>
 
 ### 3.1 训练时（用 batch 统计）
 
@@ -128,7 +128,7 @@ y_{i,j} = \gamma_j \hat x_{i,j} + \beta_j
 
 $`\gamma_j, \beta_j`$ 是**可学参数**，调整均值与尺度（输入在该维方差为零时，仿射不能恢复非零方差）。
 
-<a name="section-32-推理时用总体统计"></a>
+<a name="section-342c25090ef5c388c919"></a>
 
 ### 3.2 推理时（用总体统计）
 
@@ -150,7 +150,7 @@ model.eval()   # 推理模式
 
 若设置 `track_running_stats=False`，train 与 eval 都使用当前 batch 统计。参见 [PyTorch BatchNorm 文档](https://docs.pytorch.org/docs/2.14/generated/torch.nn.BatchNorm1d.html)。
 
-<a name="section-33-小-batch-的问题"></a>
+<a name="section-0722327713184e2a0173"></a>
 
 ### 3.3 小 batch 的问题
 
@@ -158,7 +158,7 @@ model.eval()   # 推理模式
 
 ---
 
-<a name="section-四归一化家族对比"></a>
+<a name="section-d1fcb5e6eecf64815917"></a>
 
 ## 四、归一化家族对比
 
@@ -179,11 +179,11 @@ LN:       □      ■    □     (在特征 上归一化)
 
 ---
 
-<a name="section-五工程实现层"></a>
+<a name="section-fcd2f6f2d323c299bc9c"></a>
 
 ## 五、工程实现层
 
-<a name="section-51-一行使用"></a>
+<a name="section-6c25189f1a7d311db050"></a>
 
 ### 5.1 一行使用
 
@@ -194,7 +194,7 @@ bn = nn.BatchNorm1d(128)     # 对 128 维特征做 BN
 ln = nn.LayerNorm(512)       # Transformer 标配
 ```
 
-<a name="section-52-手写-bn-的统计部分教学用"></a>
+<a name="section-89b2c75abe121aacfdee"></a>
 
 ### 5.2 手写 BN 的统计部分（教学用）
 
@@ -230,7 +230,7 @@ class BatchNorm1d:
         return self.gamma * x_hat + self.beta
 ```
 
-<a name="section-53-traineval-必须切换"></a>
+<a name="section-871d82f01155452215b1"></a>
 
 ### 5.3 train/eval 必须切换
 
@@ -243,7 +243,7 @@ model.eval()    # 关闭 dropout + BN 用移动平均
 
 ---
 
-<a name="section-六bn-的副作用轻微正则"></a>
+<a name="section-b05a17ef5290068c1b01"></a>
 
 ## 六、BN 的副作用：轻微正则
 
@@ -253,7 +253,7 @@ BN 的 batch 统计引入了**随机性**（每个 mini-batch 的 $`\mu, \sigma`
 
 ---
 
-<a name="section-七完整映射图"></a>
+<a name="section-22fa13e3e537d43a3c4d"></a>
 
 ## 七、完整映射图
 
@@ -282,7 +282,7 @@ BN 的 batch 统计引入了**随机性**（每个 mini-batch 的 $`\mu, \sigma`
 
 ---
 
-<a name="section-八直觉总结"></a>
+<a name="section-6a4d7402754cca79b1dd"></a>
 
 ## 八、直觉总结
 
@@ -299,18 +299,18 @@ BN = 每个 mini-batch 把激活去均值除标准差
 
 ---
 
-<a name="section-九延伸阅读"></a>
+<a name="section-ac11d1f79a6c8d804835"></a>
 
 ## 九、延伸阅读
 
-<a name="section-论文"></a>
+<a name="section-916a0b17530c915bab5c"></a>
 
 ### 论文
 - **Ioffe & Szegedy (2015)** "Batch Normalization"——BN 原文
 - **Santurkar et al. (2018)** "How Does Batch Normalization Help Optimization?"——重新解释 BN
 - **Ba et al. (2016)** "Layer Normalization"
 
-<a name="section-关联文章"></a>
+<a name="section-80b848411cf301d7674f"></a>
 
 ### 关联文章
 - [01-数值稳定性](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-04-%E4%BB%8E%E7%90%86%E8%AE%BA%E5%88%B0%E5%B7%A5%E7%A8%8B--01-%E6%95%B0%E5%80%BC%E7%A8%B3%E5%AE%9A%E6%80%A7)，[02-梯度消失爆炸的数学根源](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-04-%E4%BB%8E%E7%90%86%E8%AE%BA%E5%88%B0%E5%B7%A5%E7%A8%8B--02-%E6%A2%AF%E5%BA%A6%E6%B6%88%E5%A4%B1%E7%88%86%E7%82%B8%E7%9A%84%E6%95%B0%E5%AD%A6%E6%A0%B9%E6%BA%90)（BN 缓解这些问题）
@@ -318,7 +318,7 @@ BN = 每个 mini-batch 把激活去均值除标准差
 
 ---
 
-<a name="section-联系网络"></a>
+<a name="section-e66b0b57aab840ceec82"></a>
 
 ## 联系网络
 

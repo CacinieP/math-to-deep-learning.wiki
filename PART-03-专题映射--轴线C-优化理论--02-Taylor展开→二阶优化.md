@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-taylor-展开--二阶优化"></a>
+<a name="section-1957537251efaf481d21"></a>
 
 # Taylor 展开 → 二阶优化
 
@@ -8,11 +8,11 @@
 
 **难度**：[进阶]（需要多元微积分 + 熟悉梯度下降）
 
-<a name="section-一纯数学版"></a>
+<a name="section-4351d0b0e878365cfaa5"></a>
 
 ## 一、纯数学版
 
-<a name="section-11-多元-taylor-展开"></a>
+<a name="section-5b1df039c6ada85d1e21"></a>
 
 ### 1.1 多元 Taylor 展开
 
@@ -31,9 +31,9 @@ f(\mathbf{x}) = f(\mathbf{x}_0) + \nabla f(\mathbf{x}_0)^T(\mathbf{x} - \mathbf{
 - $`H(\mathbf{x}_0)`$：Hessian 矩阵（二阶）
 - $`H_{ij} = \frac{\partial^2 f}{\partial x_i \partial x_j}`$
 
-> 📖 多元 Taylor 展开：[一元微分学详解](https://github.com/CacinieP/Mathematics-Universe/wiki/03-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6--02-%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E5%AD%A6--%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E5%AD%A6%E8%AF%A6%E8%A7%A3#section-%E4%B8%89taylor%E5%85%AC%E5%BC%8F)
+> 📖 多元 Taylor 展开：[一元微分学详解](https://github.com/CacinieP/Mathematics-Universe/wiki/03-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6--02-%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E5%AD%A6--%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E5%AD%A6%E8%AF%A6%E8%A7%A3#section-b4cf6b0d7eca14d32218)
 
-<a name="section-12-为什么二阶信息重要"></a>
+<a name="section-56883be69ba07b8e8318"></a>
 
 ### 1.2 为什么二阶信息重要
 
@@ -71,7 +71,7 @@ f(\mathbf{x}) \approx f(\mathbf{x}_0) + \nabla f(\mathbf{x}_0)^T(\mathbf{x} - \m
 
 **二阶项告诉我们"最陡方向"在局部是有误导的**——因为曲率在不同方向上不同。
 
-<a name="section-13-驻点处的二阶信息"></a>
+<a name="section-e135a3e8953a252c4934"></a>
 
 ### 1.3 驻点处的二阶信息
 
@@ -92,15 +92,15 @@ f(\mathbf{x}) \approx f(\mathbf{x}^*) + \frac{1}{2}(\mathbf{x} - \mathbf{x}^*)^T
 | 特征值有正有负（不定） | 鞍点 |
 | 半正定/半负定且有零特征值 | 二阶判别不充分，需进一步分析；若同时有正负特征值，仍已可判为鞍点 |
 
-> 📖 正定性判别：[二次型详解](https://github.com/CacinieP/Mathematics-Universe/wiki/04-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0--06-%E4%BA%8C%E6%AC%A1%E5%9E%8B--%E4%BA%8C%E6%AC%A1%E5%9E%8B%E8%AF%A6%E8%A7%A3#section-31-%E6%AD%A3%E5%AE%9A%E5%88%A4%E5%88%AB)
+> 📖 正定性判别：[二次型详解](https://github.com/CacinieP/Mathematics-Universe/wiki/04-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0--06-%E4%BA%8C%E6%AC%A1%E5%9E%8B--%E4%BA%8C%E6%AC%A1%E5%9E%8B%E8%AF%A6%E8%A7%A3#section-aa88c4dd3b9be91f9b33)
 
 ---
 
-<a name="section-二newton-法二阶优化的原型"></a>
+<a name="section-6707d0655f9789423f58"></a>
 
 ## 二、Newton 法：二阶优化的原型
 
-<a name="section-21-用二次模型近似"></a>
+<a name="section-3ac8e9b814655f8c1b8e"></a>
 
 ### 2.1 用二次模型近似
 
@@ -150,7 +150,7 @@ m_k(\mathbf{p}) = f(\mathbf{x}_k) + \nabla f(\mathbf{x}_k)^T \mathbf{p} + \frac{
 
 
 
-<a name="section-22-newton-法-vs-梯度下降"></a>
+<a name="section-8ba71f6327a5acf5a2da"></a>
 
 ### 2.2 Newton 法 vs 梯度下降
 
@@ -167,7 +167,7 @@ m_k(\mathbf{p}) = f(\mathbf{x}_k) + \nabla f(\mathbf{x}_k)^T \mathbf{p} + \frac{
 
 **代价**：存储和求逆 $`H`$ 需要 $`O(n^2)`$ 内存和 $`O(n^3)`$ 计算。对于百万参数网络，这是不可行的。
 
-<a name="section-23-手动实现-newton-法"></a>
+<a name="section-50f0d54260accc6e75c0"></a>
 
 ### 2.3 手动实现 Newton 法
 
@@ -214,11 +214,11 @@ for i in range(10):
 
 ---
 
-<a name="section-三从-newton-法到深度学习优化器"></a>
+<a name="section-cefe2f1b89b91b377345"></a>
 
 ## 三、从 Newton 法到深度学习优化器
 
-<a name="section-31-为什么不用-newton-法训练神经网络"></a>
+<a name="section-66e638347496779ef6ed"></a>
 
 ### 3.1 为什么不用 Newton 法训练神经网络
 
@@ -234,7 +234,7 @@ for i in range(10):
 - 深度网络的损失函数有大量鞍点和局部极小
 - Hessian 在鞍点处有负特征值 → Newton 步方向不可靠
 
-<a name="section-32-折中方案拟-newton-法"></a>
+<a name="section-b97d8b915a26b2002f37"></a>
 
 ### 3.2 折中方案：拟 Newton 法
 
@@ -271,7 +271,7 @@ def closure():
 optimizer.step(closure)
 ```
 
-<a name="section-33-现代优化器的二阶视角"></a>
+<a name="section-c6268e0423bca52f85ff"></a>
 
 ### 3.3 现代优化器的二阶视角
 
@@ -291,11 +291,11 @@ optimizer.step(closure)
 
 ---
 
-<a name="section-四二阶优化在深度学习中的实际应用"></a>
+<a name="section-0561b258cc435964006c"></a>
 
 ## 四、二阶优化在深度学习中的实际应用
 
-<a name="section-41-学习率调度的二阶解释"></a>
+<a name="section-729ea34f0974d82a15af"></a>
 
 ### 4.1 学习率调度的二阶解释
 
@@ -315,7 +315,7 @@ w_{k+1} = w_k - \frac{f'(w_k)}{f''(w_k)}
 
 **这就是自适应学习率的直觉来源**——不同参数有不同的"曲率"，应该用不同的步长。
 
-<a name="section-42-二阶信息在-nlp-中的使用"></a>
+<a name="section-c4ce878cbb0d33641786"></a>
 
 ### 4.2 二阶信息在 NLP 中的使用
 
@@ -346,7 +346,7 @@ F_{\text{Fisher}} \approx A \otimes B
 - K-FAC 是按层近似 Fisher 的方法，原始研究报告了特定网络上的优化收益。
 - 是否加速某个 Transformer 必须比较总运行时间、统计估计与通信成本，不能由曲率近似直接推出。参见 [Martens 与 Grosse 原论文](https://proceedings.mlr.press/v37/martens15.html)。
 
-<a name="section-43-newton-cg-方法"></a>
+<a name="section-f1b6d2f8394b07421c0c"></a>
 
 ### 4.3 Newton-CG 方法
 
@@ -365,11 +365,11 @@ Newton-CG 迭代:
 
 ---
 
-<a name="section-五hessian-的几何意义"></a>
+<a name="section-447b5e58866455478490"></a>
 
 ## 五、Hessian 的几何意义
 
-<a name="section-51-hessian-的特征值分解"></a>
+<a name="section-ad417348f3c96408f138"></a>
 
 ### 5.1 Hessian 的特征值分解
 
@@ -391,7 +391,7 @@ H = Q\Lambda Q^T
 - $`\kappa \approx 1`$：接近球面（所有方向曲率相同），优化容易
 - $`\kappa \gg 1`$：像细长的椭球（某些方向极陡，某些极平），优化困难
 
-<a name="section-52-深度网络的-hessian-谱"></a>
+<a name="section-19c6fcb25b5ba42988b6"></a>
 
 ### 5.2 深度网络的 Hessian 谱
 
@@ -417,7 +417,7 @@ H = Q\Lambda Q^T
 
 ---
 
-<a name="section-六直觉总结"></a>
+<a name="section-33f13462b8d70de36e53"></a>
 
 ## 六、直觉总结
 
@@ -438,11 +438,11 @@ f(x) ≈ f(x₀) + ∇f·Δx              ↓
 
 ---
 
-<a name="section-七延伸阅读"></a>
+<a name="section-42ff7ac3b03aff077be9"></a>
 
 ## 七、延伸阅读
 
-<a name="section-论文"></a>
+<a name="section-916a0b17530c915bab5c"></a>
 
 ### 论文
 - **L-BFGS**：Liu & Nocedal (1989) — 有限内存拟 Newton
@@ -450,13 +450,13 @@ f(x) ≈ f(x₀) + ∇f·Δx              ↓
 - **Hessian 谱**：Sagun et al. (2016) — 深度网络 Hessian 的经验研究
 - **Sharpness-Aware Minimization**：Foret et al. (2020) — 寻找平坦极小值
 
-<a name="section-代码"></a>
+<a name="section-e6f04ffbaa424001e971"></a>
 
 ### 代码
 - [PyTorch L-BFGS](https://pytorch.org/docs/stable/generated/torch.optim.LBFGS.html)
 - [PyTorch Hessian](https://pytorch.org/docs/stable/generated/torch.autograd.functional.hessian.html) — 自动计算 Hessian（小模型用）
 
-<a name="section-关联文章"></a>
+<a name="section-80b848411cf301d7674f"></a>
 
 ### 关联文章
 - [梯度 → 反向传播](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFC-%E4%BC%98%E5%8C%96%E7%90%86%E8%AE%BA--01-%E6%A2%AF%E5%BA%A6%E2%86%92%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD)（轴线C上一篇）
@@ -465,7 +465,7 @@ f(x) ≈ f(x₀) + ∇f·Δx              ↓
 
 ---
 
-<a name="section-联系网络"></a>
+<a name="section-e66b0b57aab840ceec82"></a>
 
 ## 联系网络
 

@@ -1,12 +1,12 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-代码实现映射"></a>
+<a name="section-b583002a76756a37b5ea"></a>
 
 # 代码实现映射
 
 > 数学概念 → PyTorch API 对照表。看到公式不知道怎么实现？查这张表。
 
-<a name="section-基础运算"></a>
+<a name="section-eec73272385889aff367"></a>
 
 ## 基础运算
 
@@ -21,7 +21,7 @@
 | 指数 $`e^x`$ | `torch.exp` 或 `x.exp()` | `torch.exp(logits)` |
 | 对数 | `torch.log` | `probs.log()` |
 
-<a name="section-线性代数"></a>
+<a name="section-f830684c231eea3e841d"></a>
 
 ## 线性代数
 
@@ -34,7 +34,7 @@
 | 解线性方程 $`A\mathbf{x}=\mathbf{b}`$ | `torch.linalg.solve` | — |
 | 逆 $`A^{-1}`$ | `torch.linalg.inv` | — |
 
-<a name="section-激活函数"></a>
+<a name="section-95e489aaea4ebeb57498"></a>
 
 ## 激活函数
 
@@ -48,7 +48,7 @@
 | softmax $`\frac{e^{z_i}}{\sum e^{z_k}}`$ | `F.softmax(x, dim)` | [04-注意力](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-04-%E4%BB%8E%E7%90%86%E8%AE%BA%E5%88%B0%E5%B7%A5%E7%A8%8B--04-%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6%E7%9A%84%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E6%9C%AC%E8%B4%A8) |
 | log-softmax | `F.log_softmax` | 数值稳定 | 
 
-<a name="section-损失函数"></a>
+<a name="section-9a6c5c9ea0b60333ba07"></a>
 
 ## 损失函数
 
@@ -61,7 +61,7 @@
 | $`D_{\mathrm{KL}}(p\Vert{}q)`$（batch 平均） | `F.kl_div(log_q, p, reduction="batchmean")`；默认 `mean` 还除类别数 | [02-KL散度](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFE-%E4%BF%A1%E6%81%AF%E8%AE%BA--02-KL%E6%95%A3%E5%BA%A6%E2%86%92%E4%BF%A1%E6%81%AF%E7%93%B6%E9%A2%88) |
 | 三元组(对比) | `nn.TripletMarginLoss` | — |
 
-<a name="section-优化器"></a>
+<a name="section-3e249b97990c92036048"></a>
 
 ## 优化器
 
@@ -74,7 +74,7 @@
 | 学习率调度 | `optim.lr_scheduler.CosineAnnealingLR` | 同上 |
 | 梯度裁剪 | `nn.utils.clip_grad_norm_(params, max_norm)` | [01-数值稳定性](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-04-%E4%BB%8E%E7%90%86%E8%AE%BA%E5%88%B0%E5%B7%A5%E7%A8%8B--01-%E6%95%B0%E5%80%BC%E7%A8%B3%E5%AE%9A%E6%80%A7) |
 
-<a name="section-归一化"></a>
+<a name="section-1c38872ca00c35f11b5f"></a>
 
 ## 归一化
 
@@ -86,7 +86,7 @@
 | 谱归一化 | `nn.utils.spectral_norm(layer)` | [05-Transformer谱分析](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-04-%E4%BB%8E%E7%90%86%E8%AE%BA%E5%88%B0%E5%B7%A5%E7%A8%8B--05-Transformer%E7%9A%84%E8%B0%B1%E5%88%86%E6%9E%90) |
 | 正交初始化 | `nn.init.orthogonal_(W)` | [03-正交基→残差](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFD-%E5%87%BD%E6%95%B0%E9%80%BC%E8%BF%91--03-%E6%AD%A3%E4%BA%A4%E5%9F%BA%E2%86%92%E6%AE%8B%E5%B7%AE%E4%B8%8E%E5%8F%98%E6%8D%A2) |
 
-<a name="section-正则化"></a>
+<a name="section-b28111c4757820e9783e"></a>
 
 ## 正则化
 
@@ -96,7 +96,7 @@
 | Dropout | `nn.Dropout(p)` | 同上 |
 | 手动 L1 | `sum(p.abs().sum() for p in params)` | 同上 |
 
-<a name="section-卷积与注意力"></a>
+<a name="section-4da46a34d1b49cd4cd9e"></a>
 
 ## 卷积与注意力
 
@@ -108,7 +108,7 @@
 | Transformer 层 | `nn.TransformerEncoderLayer` | — |
 | 位置编码 | `sin/cos` 或可学 | [02-Fourier→注意力](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFD-%E5%87%BD%E6%95%B0%E9%80%BC%E8%BF%91--02-Fourier%E5%88%86%E6%9E%90%E2%86%92%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6) |
 
-<a name="section-概率与采样"></a>
+<a name="section-66936bf0be4fe8849b56"></a>
 
 ## 概率与采样
 
@@ -121,7 +121,7 @@
 | Gumbel-softmax | `F.gumbel_softmax` | 连续可微松弛；`hard=True` 用有偏直通梯度 |
 | 重参数化(VAE) | `μ + σ*randn_like(μ)` | [01-Bayes](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFB-%E6%A6%82%E7%8E%87%E6%A8%A1%E5%9E%8B--01-Bayes%E5%AE%9A%E7%90%86%E2%86%92%E8%B4%9D%E5%8F%B6%E6%96%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C) |
 
-<a name="section-自动微分"></a>
+<a name="section-a29edf5dcb61182759d8"></a>
 
 ## 自动微分
 
@@ -135,7 +135,7 @@
 | 向量–雅可比积 VJP | `torch.autograd.grad(..., grad_outputs=v)` | 反向模式 |
 | 雅可比–向量积 JVP | `torch.func.jvp` | 前向模式 |
 
-<a name="section-分布式与混合精度"></a>
+<a name="section-3d1f66800a0bad86ec8b"></a>
 
 ## 分布式与混合精度
 

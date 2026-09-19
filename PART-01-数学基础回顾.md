@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-part-01-数学基础回顾"></a>
+<a name="section-51f6d7b38e738c6c8aca"></a>
 
 # PART-01-数学基础回顾
 

@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-轴线b-概率模型"></a>
+<a name="section-48e9f90136a51905af2d"></a>
 
 # 轴线B-概率模型
 

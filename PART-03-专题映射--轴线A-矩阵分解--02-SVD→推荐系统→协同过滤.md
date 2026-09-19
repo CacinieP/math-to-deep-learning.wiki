@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-svd--推荐系统--协同过滤"></a>
+<a name="section-6607be764d37407bfc6f"></a>
 
 # SVD → 推荐系统 → 协同过滤
 
@@ -8,11 +8,11 @@
 
 **难度**：[标准]（需要线性代数基础 + 了解矩阵乘法）
 
-<a name="section-一纯数学版"></a>
+<a name="section-4351d0b0e878365cfaa5"></a>
 
 ## 一、纯数学版
 
-<a name="section-11-从特征值分解到奇异值分解"></a>
+<a name="section-7d8f1ac72a6224df2717"></a>
 
 ### 1.1 从特征值分解到奇异值分解
 
@@ -25,7 +25,7 @@
 
 **SVD 解决了这个问题**：任何 $`m \times n`$ 矩阵都可以分解。
 
-<a name="section-12-svd-定义"></a>
+<a name="section-a3d58f134d05e13c0b21"></a>
 
 ### 1.2 SVD 定义
 
@@ -57,9 +57,9 @@ A \approx U_k \Sigma_k V_k^T
 
 这是**最低秩近似**——在秩不超过 $`k`$ 的所有矩阵中，$`U_k\Sigma_k V_k^T`$ 是离 $`A`$ 最近的（Frobenius范数意义下）。
 
-> 📖 矩阵分解的背景：[矩阵详解](https://github.com/CacinieP/Mathematics-Universe/wiki/04-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0--%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E5%85%A8%E8%B2%8C#section-23-%E7%9F%A9%E9%98%B5%E5%88%86%E8%A7%A3%E5%9B%A0%E5%BC%8F%E5%88%86%E8%A7%A3%E7%9A%84%E7%9F%A9%E9%98%B5%E7%89%88)
+> 📖 矩阵分解的背景：[矩阵详解](https://github.com/CacinieP/Mathematics-Universe/wiki/04-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0--%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E5%85%A8%E8%B2%8C#section-06cb047728af62770278)
 
-<a name="section-13-svd-与特征值分解的关系"></a>
+<a name="section-cdefe24d69ed62ffa25c"></a>
 
 ### 1.3 SVD 与特征值分解的关系
 
@@ -87,7 +87,7 @@ AA^T \text{ 的特征向量} = U \text{的列（左奇异向量）}
 
 **关键洞察**：SVD 的奇异值 = $`A^TA`$ 特征值开方。数值上更推荐 SVD 的真正原因：奇异值对扰动的敏感度有理论界（Weyl 定理等），而非正规矩阵的特征值扰动可能极端病态——这才是数值上更推荐 SVD 的原因。
 
-<a name="section-14-手动计算示例"></a>
+<a name="section-479cdf60fd3c2de1c818"></a>
 
 ### 1.4 手动计算示例
 
@@ -149,11 +149,11 @@ A \approx \sqrt{3}\, u_2 v_2^T = \begin{pmatrix} 0 & 1 \\ 0 & 1 \\ 0 & 1 \end{pm
 
 ---
 
-<a name="section-二第一次应用推荐系统的数学基础"></a>
+<a name="section-f46953dcd9e3b8925ece"></a>
 
 ## 二、第一次应用：推荐系统的数学基础
 
-<a name="section-21-评分矩阵"></a>
+<a name="section-533ccec036233b50e0ea"></a>
 
 ### 2.1 评分矩阵
 
@@ -174,7 +174,7 @@ r_{m1} & r_{m2} & r_{m3} & \cdots & r_{mn}
 - $`r_{ij}`$ 是用户 $`i`$ 对物品 $`j`$ 的评分（如 1-5 星）
 - **问题**：这个矩阵极度稀疏——大多数用户只评过极少物品
 
-<a name="section-22-核心思想潜在因子模型"></a>
+<a name="section-5eb0619479fcdd768d70"></a>
 
 ### 2.2 核心思想：潜在因子模型
 
@@ -209,7 +209,7 @@ R \approx PQ^T
 
 对完整矩阵的无正则 Frobenius 重构，截断 SVD 给出最优因子解（$`\Sigma`$ 可吸收到因子中）。有缺失评分或正则化时，通常只在已观察项上优化，不能直接等同于对填零矩阵做 SVD。
 
-<a name="section-23-为什么-svd-适用于推荐系统"></a>
+<a name="section-04e99c09e4e2cfb15731"></a>
 
 ### 2.3 为什么 SVD 适用于推荐系统
 
@@ -220,9 +220,9 @@ R \approx PQ^T
 | 冷启动（新用户无评分） | 需已有评分或内容/用户侧信息；纯协同过滤无法解决零评分冷启动 |
 | 可解释性 | 潜在因子可辅助解释，但坐标可旋转，不保证逐维有明确语义 |
 
-> 📖 潜在因子模型与概率的联系：[随机变量及其分布](https://github.com/CacinieP/Mathematics-Universe/wiki/05-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1--02-%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E5%8F%8A%E5%85%B6%E5%88%86%E5%B8%83--%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E5%8F%8A%E5%85%B6%E5%88%86%E5%B8%83%E8%AF%A6%E8%A7%A3#section-%E4%B8%89%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E5%87%BD%E6%95%B0%E7%9A%84%E5%88%86%E5%B8%83)
+> 📖 潜在因子模型与概率的联系：[随机变量及其分布](https://github.com/CacinieP/Mathematics-Universe/wiki/05-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1--02-%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E5%8F%8A%E5%85%B6%E5%88%86%E5%B8%83--%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E5%8F%8A%E5%85%B6%E5%88%86%E5%B8%83%E8%AF%A6%E8%A7%A3#section-849b4b6d33d4832d1463)
 
-<a name="section-24-手写矩阵分解推荐"></a>
+<a name="section-78c9536f4657e161a8de"></a>
 
 ### 2.4 手写矩阵分解推荐
 
@@ -301,11 +301,11 @@ R_pred = P_learned @ Q_learned.T
 
 ---
 
-<a name="section-三第二次应用协同过滤"></a>
+<a name="section-46a439bbf4051c2f2047"></a>
 
 ## 三、第二次应用：协同过滤
 
-<a name="section-31-基于用户的协同过滤"></a>
+<a name="section-ac570946b1281e80cd1f"></a>
 
 ### 3.1 基于用户的协同过滤
 
@@ -354,7 +354,7 @@ def user_based_cf(R, target_user, target_item, k=10):
     return pred / weight_sum if weight_sum > 0 else 0
 ```
 
-<a name="section-32-基于物品的协同过滤"></a>
+<a name="section-4b2319e156b61f29fe36"></a>
 
 ### 3.2 基于物品的协同过滤
 
@@ -371,7 +371,7 @@ def user_based_cf(R, target_user, target_item, k=10):
 
 这就是为什么 Netflix 大奖赛的获胜方案大量使用了矩阵分解——本质上是在低维空间做相似度计算，避免了 $`O(n^2)`$ 的全量比较。
 
-<a name="section-33-内积的深层含义"></a>
+<a name="section-ae8b0690da9b177b8b18"></a>
 
 ### 3.3 内积的深层含义
 
@@ -383,15 +383,15 @@ def user_based_cf(R, target_user, target_item, k=10):
 | 注意力 | $`QK^T`$ | 查询与键的相关性 |
 | Transformer | $`\text{softmax}(QK^T/\sqrt{d_k})V`$ | 加权求和 |
 
-> 📖 内积的完整故事：[函数与代数详解](https://github.com/CacinieP/Mathematics-Universe/wiki/01-%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80--01-%E5%87%BD%E6%95%B0%E4%B8%8E%E4%BB%A3%E6%95%B0--%E5%87%BD%E6%95%B0%E4%B8%8E%E4%BB%A3%E6%95%B0%E8%AF%A6%E8%A7%A3#section-21-%E5%87%BD%E6%95%B0%E7%9A%84%E5%A4%8D%E5%90%88%E4%B8%8E%E5%8F%8D%E5%87%BD%E6%95%B0) 和 [跨分支深层联系](https://github.com/CacinieP/Mathematics-Universe/wiki/08-%E6%95%B0%E5%AD%A6%E8%81%94%E7%B3%BB%E7%BD%91%E7%BB%9C--%E8%B7%A8%E5%88%86%E6%94%AF%E6%B7%B1%E5%B1%82%E8%81%94%E7%B3%BB#section-14-fourier%E5%88%86%E6%9E%90--%E6%97%A0%E7%A9%B7%E7%BB%B4%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0)
+> 📖 内积的完整故事：[函数与代数详解](https://github.com/CacinieP/Mathematics-Universe/wiki/01-%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80--01-%E5%87%BD%E6%95%B0%E4%B8%8E%E4%BB%A3%E6%95%B0--%E5%87%BD%E6%95%B0%E4%B8%8E%E4%BB%A3%E6%95%B0%E8%AF%A6%E8%A7%A3#section-b902b84d1674415f4e34) 和 [跨分支深层联系](https://github.com/CacinieP/Mathematics-Universe/wiki/08-%E6%95%B0%E5%AD%A6%E8%81%94%E7%B3%BB%E7%BD%91%E7%BB%9C--%E8%B7%A8%E5%88%86%E6%94%AF%E6%B7%B1%E5%B1%82%E8%81%94%E7%B3%BB#section-cbc3e3dc0bcc85b12ec3)
 
 ---
 
-<a name="section-四第三次应用svd-在-nlp-中的角色词嵌入"></a>
+<a name="section-e25fc96cb58fec4b3ddd"></a>
 
 ## 四、第三次应用：SVD 在 NLP 中的角色——词嵌入
 
-<a name="section-41-词-文档矩阵"></a>
+<a name="section-55c427b59462c8455525"></a>
 
 ### 4.1 词-文档矩阵
 
@@ -408,7 +408,7 @@ def user_based_cf(R, target_user, target_item, k=10):
 
 这就是**潜在语义分析（LSA）** 的核心。
 
-<a name="section-42-为什么-svd-能做词嵌入"></a>
+<a name="section-25fadc97cc5a3c6c9756"></a>
 
 ### 4.2 为什么 SVD 能做词嵌入
 
@@ -441,11 +441,11 @@ word_embeddings_svd = U[:, :k] @ torch.diag(S[:k])  # (vocab, k)
 
 ---
 
-<a name="section-五奇异值的故事"></a>
+<a name="section-323aae46541ca3abbf29"></a>
 
 ## 五、奇异值的"故事"
 
-<a name="section-51-奇异值谱的意义"></a>
+<a name="section-dfb9a2ca7abe72bc958a"></a>
 
 ### 5.1 奇异值谱的意义
 
@@ -480,7 +480,7 @@ for i, e in enumerate(energy):
 # 前2个保留 ~92.4%，前4个保留 ~99.7%
 ```
 
-<a name="section-52-奇异值的数值稳定性"></a>
+<a name="section-6bc126c294ce6749e47c"></a>
 
 ### 5.2 奇异值的数值稳定性
 
@@ -501,7 +501,7 @@ for i, e in enumerate(energy):
 
 ---
 
-<a name="section-六完整进化链"></a>
+<a name="section-440d312e2e8100dd8729"></a>
 
 ## 六、完整进化链
 
@@ -536,7 +536,7 @@ for i, e in enumerate(energy):
 
 ---
 
-<a name="section-七直觉总结"></a>
+<a name="section-ad41d1093638bafc1ace"></a>
 
 ## 七、直觉总结
 
@@ -556,25 +556,25 @@ SVD:            A = UΣV^T          ← A 可以是任意形状
 
 ---
 
-<a name="section-八延伸阅读"></a>
+<a name="section-3234fced76d40ccac8c2"></a>
 
 ## 八、延伸阅读
 
-<a name="section-论文"></a>
+<a name="section-916a0b17530c915bab5c"></a>
 
 ### 论文
 - **SVD**：Eckart-Young-Mirsky 定理（1936）— 最优低秩近似的数学证明
 - **矩阵分解推荐**：Koren et al. (2009) "Matrix Factorization Techniques for Recommender Systems"
 - **神经协同过滤**：He et al. (2017) "Neural Collaborative Filtering" — 用MLP替代内积
 
-<a name="section-工具"></a>
+<a name="section-5ca6730d441522017552"></a>
 
 ### 工具
 - [scikit-learn TruncatedSVD](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.TruncatedSVD.html) — 稀疏矩阵的截断SVD
 - [Surprise](http://surpriselib.com/) — 经典推荐系统库（含矩阵分解）
 - [LightFM](https://github.com/lyst/lightfm) — 混合推荐系统（矩阵分解 + 内容特征）
 
-<a name="section-关联文章"></a>
+<a name="section-80b848411cf301d7674f"></a>
 
 ### 关联文章
 - [特征值分解 → PCA → 自编码器](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFA-%E7%9F%A9%E9%98%B5%E5%88%86%E8%A7%A3--01-%E7%89%B9%E5%BE%81%E5%80%BC%E5%88%86%E8%A7%A3%E2%86%92PCA%E2%86%92%E8%87%AA%E7%BC%96%E7%A0%81%E5%99%A8)（轴线A上一篇）
@@ -583,7 +583,7 @@ SVD:            A = UΣV^T          ← A 可以是任意形状
 
 ---
 
-<a name="section-联系网络"></a>
+<a name="section-e66b0b57aab840ceec82"></a>
 
 ## 联系网络
 

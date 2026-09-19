@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-kl-散度--信息瓶颈"></a>
+<a name="section-3566d233bd3a7eb5e40d"></a>
 
 # KL 散度 → 信息瓶颈
 
@@ -8,11 +8,11 @@
 
 **难度**：[进阶]（需要 KL 散度 + 互信息 + 变分推断直觉）
 
-<a name="section-一纯数学版从-kl-到互信息"></a>
+<a name="section-d95d81eea854dc46bee8"></a>
 
 ## 一、纯数学版：从 KL 到互信息
 
-<a name="section-11-kl-散度的性质回顾"></a>
+<a name="section-13795211127b7e11a476"></a>
 
 ### 1.1 KL 散度的性质回顾
 
@@ -30,7 +30,7 @@ D_{\text{KL}}(p \| q) = \sum_x p(x) \log \frac{p(x)}{q(x)} = \mathbb{E}_{x \sim 
 
 > 📖 KL 散度：[01-熵→交叉熵损失](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFE-%E4%BF%A1%E6%81%AF%E8%AE%BA--01-%E7%86%B5%E2%86%92%E4%BA%A4%E5%8F%89%E7%86%B5%E6%8D%9F%E5%A4%B1)
 
-<a name="section-12-互信息--kl-的期望形式"></a>
+<a name="section-c0b040bf316848408adf"></a>
 
 ### 1.2 互信息 = KL 的期望形式
 
@@ -57,7 +57,7 @@ I(X; Y) = H(Y) - H(Y|X) = H(X) - H(X|Y)
 - $`X, Y`$ 独立：$`I = 0`$
 - 离散且熵有限时，$`X = Y`$ 有 $`I=H(X)`$；非原子的连续 $`X=Y`$ 通常有 $`I(X;X)=+\infty`$，不能代成微分熵。
 
-<a name="section-13-数据处理不等"></a>
+<a name="section-b0570f2ff2d1da575a88"></a>
 
 ### 1.3 数据处理不等
 
@@ -75,11 +75,11 @@ I(X; Y) \geq I(Z; Y)
 
 ---
 
-<a name="section-二信息瓶颈理论tishby-pereira--bialek-19992000"></a>
+<a name="section-1a2006d0bc74f1be4d7b"></a>
 
 ## 二、信息瓶颈理论（Tishby, Pereira & Bialek, 1999/2000）
 
-<a name="section-21-核心目标"></a>
+<a name="section-970c5c149ee8419fda2b"></a>
 
 ### 2.1 核心目标
 
@@ -99,7 +99,7 @@ I(X; Y) \geq I(Z; Y)
 
 $`\beta`$ 控制压缩与预测的权衡。
 
-<a name="section-22-信息瓶颈的几何图示"></a>
+<a name="section-8385feb3da751e23073d"></a>
 
 ### 2.2 信息瓶颈的几何图示
 
@@ -115,7 +115,7 @@ Z (表示)        I(X;Z) 小(压缩)
 Y (标签)
 ```
 
-<a name="section-23-与交叉熵损失的关系"></a>
+<a name="section-e45c96f4326211f7c67e"></a>
 
 ### 2.3 与交叉熵损失的关系
 
@@ -123,11 +123,11 @@ Y (标签)
 
 ---
 
-<a name="section-三kl-散度在变分推断中的角色"></a>
+<a name="section-c7bd38e9e780dcdd6832"></a>
 
 ## 三、KL 散度在变分推断中的角色
 
-<a name="section-31-vae-的损失elbo"></a>
+<a name="section-44c4e88dc0c127c53f69"></a>
 
 ### 3.1 VAE 的损失（ELBO）
 
@@ -153,7 +153,7 @@ Y (标签)
 
 因此既惩罚表示携带的输入信息，也惩罚聚合后验与先验的不匹配。
 
-<a name="section-32-高斯情形的-kl-闭式解"></a>
+<a name="section-10c6445f86241f7ac693"></a>
 
 ### 3.2 高斯情形的 KL 闭式解
 
@@ -173,11 +173,11 @@ D_{\text{KL}}(q \| p) = \frac{1}{2}\left(\mu^2 + \sigma^2 - \log\sigma^2 - 1\rig
 
 ---
 
-<a name="section-四知识蒸馏kl-作为教学目标"></a>
+<a name="section-d22a1e278178479f598b"></a>
 
 ## 四、知识蒸馏：KL 作为教学目标
 
-<a name="section-41-软标签蒸馏"></a>
+<a name="section-cd924e379df550b1d02b"></a>
 
 ### 4.1 软标签蒸馏
 
@@ -193,7 +193,7 @@ Teacher 模型输出软分布 $`q^T`$（带温度 $`T`$ 的 softmax）。Student
 
 $`q^{S,1}`$ 是温度 1 的学生分布；$`q^{T,T},q^{S,T}`$ 是同一温度 $`T>0`$ 的教师/学生分布，对应下方代码。**KL 项**传递完整软概率向量中的类间关系，熵标量本身不能携带类别排列信息。
 
-<a name="section-42-软标签与硬标签的区别"></a>
+<a name="section-8bd9462b8286f6b2d298"></a>
 
 ### 4.2 软标签与硬标签的区别
 
@@ -201,11 +201,11 @@ $`q^{S,1}`$ 是温度 1 的学生分布；$`q^{T,T},q^{S,T}`$ 是同一温度 $`
 
 ---
 
-<a name="section-五工程实现层pytorch-实现"></a>
+<a name="section-f3435f412fe447f863e0"></a>
 
 ## 五、工程实现层：PyTorch 实现
 
-<a name="section-51-vae-的-kl-项"></a>
+<a name="section-097412024754ff62e373"></a>
 
 ### 5.1 VAE 的 KL 项
 
@@ -223,7 +223,7 @@ recon = decoder(z)
 loss = recon_loss(recon, x) + vae_kl(mu, logvar)
 ```
 
-<a name="section-52-知识蒸馏"></a>
+<a name="section-67eabd6b40fe8ad446bd"></a>
 
 ### 5.2 知识蒸馏
 
@@ -240,7 +240,7 @@ def distillation_loss(student_logits, teacher_logits, labels, T=4, alpha=0.7):
     return (1 - alpha) * hard + alpha * soft
 ```
 
-<a name="section-53-互信息的神经估计mine"></a>
+<a name="section-c8a118960c2156988380"></a>
 
 ### 5.3 互信息的神经估计（MINE）
 
@@ -259,23 +259,23 @@ def mine_loss(joint_scores, marginal_scores):
 
 ---
 
-<a name="section-六信息瓶颈能解释什么"></a>
+<a name="section-68e40cdd19f994926051"></a>
 
 ## 六、信息瓶颈能解释什么
 
-<a name="section-61-泛化的信息论界限"></a>
+<a name="section-8174512d429276370c75"></a>
 
 ### 6.1 泛化的信息论界限
 
 常见信息论泛化界涉及整个训练集与训练算法输出之间的互信息，不能直接替换成单样本 $`I(X;Z)`$。常量表示有 $`I(X;Z)=0`$，却可能无法预测标签；压缩必须同时保留任务信息，不能保证越压缩泛化越好。
 
-<a name="section-62-深度学习训练两阶段tishby-假说"></a>
+<a name="section-c4850da4a2f2d9d51424"></a>
 
 ### 6.2 深度学习训练两阶段（Tishby 假说）
 
 经验观察：训练初期网络**快速降低训练误差**（拟合阶段），后期**压缩表示**（$`I(X;Z)`$ 下降，泛化提升）。这个"压缩阶段"是否真实存在仍有争议。
 
-<a name="section-63-表示解耦"></a>
+<a name="section-efeeb61c9069a343c1db"></a>
 
 ### 6.3 表示解耦
 
@@ -283,7 +283,7 @@ def mine_loss(joint_scores, marginal_scores):
 
 ---
 
-<a name="section-七完整映射图"></a>
+<a name="section-22fa13e3e537d43a3c4d"></a>
 
 ## 七、完整映射图
 
@@ -314,7 +314,7 @@ def mine_loss(joint_scores, marginal_scores):
 
 ---
 
-<a name="section-八直觉总结"></a>
+<a name="section-6a4d7402754cca79b1dd"></a>
 
 ## 八、直觉总结
 
@@ -333,11 +333,11 @@ VAE: KL 项把隐表示压向先验(信息瓶颈实例)
 
 ---
 
-<a name="section-九延伸阅读"></a>
+<a name="section-ac11d1f79a6c8d804835"></a>
 
 ## 九、延伸阅读
 
-<a name="section-论文"></a>
+<a name="section-916a0b17530c915bab5c"></a>
 
 ### 论文
 - **Tishby et al. (2000)** "The Information Bottleneck Method"——信息瓶颈理论
@@ -345,7 +345,7 @@ VAE: KL 项把隐表示压向先验(信息瓶颈实例)
 - **Hinton et al. (2015)** "Distilling the Knowledge in a Neural Network"
 - [Belghazi et al. (2018), Mutual Information Neural Estimation](https://proceedings.mlr.press/v80/belghazi18a.html)
 
-<a name="section-关联文章"></a>
+<a name="section-80b848411cf301d7674f"></a>
 
 ### 关联文章
 - [01-熵→交叉熵损失](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFE-%E4%BF%A1%E6%81%AF%E8%AE%BA--01-%E7%86%B5%E2%86%92%E4%BA%A4%E5%8F%89%E7%86%B5%E6%8D%9F%E5%A4%B1)（熵与 KL 的基础）
@@ -354,7 +354,7 @@ VAE: KL 项把隐表示压向先验(信息瓶颈实例)
 
 ---
 
-<a name="section-联系网络"></a>
+<a name="section-e66b0b57aab840ceec82"></a>
 
 ## 联系网络
 

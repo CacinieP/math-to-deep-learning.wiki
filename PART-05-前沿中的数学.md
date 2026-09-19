@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-part-05-前沿中的数学"></a>
+<a name="section-6254a0fcf42bfe769c40"></a>
 
 # PART-05-前沿中的数学
 

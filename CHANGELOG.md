@@ -1,10 +1,19 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-changelog"></a>
+<a name="section-6665bc2f57c4a7045d34"></a>
 
 # Changelog
 
-<a name="section-2026-09-19--严格数学复核与-github-wiki"></a>
+<a name="section-2d5ded77aa6be3198975"></a>
+
+## 2026-09-19 · Wiki 章节跳转与矩阵文本修复
+
+- 发布后在实际浏览器发现 GitHub Wiki 会编码中文自定义锚点，导致章节链接未滚动至目标。
+- 改用由原章节 ID 生成的稳定 ASCII 锚点，并让链接、锚点和导出清单共用同一映射；导出时检测碰撞，新增编码链接与碰撞回归。
+
+- 保护普通段落中的矩阵双中括号，避免 GitHub Wiki 将其误识别为 Wiki 链接而改变正文。
+
+<a name="section-14d13b46b461ee399610"></a>
 
 ## 2026-09-19 · 严格数学复核与 GitHub Wiki
 
@@ -12,7 +21,7 @@
 - 修复表格公式漏渲染，新增未渲染公式检测；站点与 GitHub Wiki 共用正文，Wiki 导出保护 TeX 转义和矩阵换行。
 - 新增 Wiki 全文、章节侧栏、跨仓库跳转与稳定锚点；保留在线阅读版及许可证归属。
 
-<a name="section-2026-09-17--全量复核与在线阅读版"></a>
+<a name="section-58690715d65849886cdc"></a>
 
 ## 2026-09-17 · 全量复核与在线阅读版
 
@@ -22,7 +31,7 @@
 
 所有对教程库的更新记录在此。
 
-<a name="section-2026-08-17-全量内容审核与修复约-110-处"></a>
+<a name="section-83b313909e40cef60abe"></a>
 
 ## [2026-08-17] 全量内容审核与修复（约 110 处）
 
@@ -30,14 +39,14 @@
 
 > 📋 完整审核报告（覆盖本仓库与 [Mathematics-Universe](https://github.com/CacinieP/Mathematics-Universe) 两仓库）：[Mathematics-Universe/docs/审核报告-2026-08-17.md](https://github.com/CacinieP/Mathematics-Universe/wiki/docs--%E5%AE%A1%E6%A0%B8%E6%8A%A5%E5%91%8A-2026-08-17)
 
-<a name="section-基建"></a>
+<a name="section-f3418849b28318caf4ce"></a>
 
 ### 基建
 - **补齐 LICENSE**：此前仓库无 LICENSE 文件（GitHub license 检测为空），现为官方 CC BY-SA 4.0 全文，与 README/CONTRIBUTING 声明一致
 - **修复 README 目录 20 个死链**（PART-01/02/04/05 的链接误写为目录路径，现指向 .md 文件）；徽章"正文 39 篇"更正为 38 篇
 - 修正本 CHANGELOG 2026-07-07 条目的失实统计（见下）
 
-<a name="section-数学概念修复择要"></a>
+<a name="section-65d07a936b7c4e909895"></a>
 
 ### 数学/概念修复（择要）
 - `轴线A/SVD`：手算 SVD 示例整体重写（原 AᵀA、奇异值、U 全错）；能量占比数值修正；"JPEG 本质是 SVD"改为 DCT 表述；稳定性理由改为扰动理论
@@ -55,17 +64,17 @@
 - `APPENDIX`：动量速查式、反例极小点（±√1.5）、静默广播示例等修正；PyTorch 2.4+ 新 API 更新
 - 两处伪代码块改为可运行代码（兑现 CONTRIBUTING"代码可运行"承诺）
 
-<a name="section-2026-07-07-条目统计勘误"></a>
+<a name="section-d0a813dbe9a03806b81f"></a>
 
 ### 2026-07-07 条目统计勘误
 - 原记"文件数 11 → 41（正文 9 → 39 篇）"：实为 11 → 42 个文件（41 个 md + .gitignore，不含 LICENSE——LICENSE 为本次 2026-08-17 新增）、正文 9 → **38** 篇（新增 26 篇正文 + 3 篇 APPENDIX + CONTRIBUTING）
 - "新增正文（30 篇）"实为 29 篇（26 正文 + 3 APPENDIX）
 
-<a name="section-2026-07-07-全量补全--完成度-19--100"></a>
+<a name="section-3577eaa005df2a6ae98f"></a>
 
 ## [2026-07-07] 全量补全 — 完成度 19% → 100%
 
-<a name="section-新增正文30-篇"></a>
+<a name="section-1967e1593ab347a23bec"></a>
 
 ### 新增正文（30 篇）
 
@@ -107,14 +116,14 @@
 - `APPENDIX-工具箱/常见陷阱与反例.md` — 15 个数学直觉失效场景
 - `CONTRIBUTING.md` — 贡献指南（三层叙事模板 + 写作规范）
 
-<a name="section-写作规范"></a>
+<a name="section-74e4a787cedf69663235"></a>
 
 ### 写作规范
 - 所有新文章遵循统一的三层叙事模板（纯数学层 → 应用映射层 → 工程实现层）
 - 每篇含：难度标注、点睛语、完整映射图、直觉总结、延伸阅读、联系网络框
 - 双向链接：`[[Mathematics-Universe/...]]` 指向母仓库（路径已核实），`[[PART-xx/...]]` 互链
 
-<a name="section-仓库统计"></a>
+<a name="section-56a603519bf1ce9426c2"></a>
 
 ### 仓库统计
 - 文件数：11 → 42（正文 9 → 38 篇；41 个 md + .gitignore，LICENSE 当时未创建）
@@ -123,7 +132,7 @@
 
 ---
 
-<a name="section-早期-仓库初建"></a>
+<a name="section-ec7317edeb90f8b06957"></a>
 
 ## [早期] 仓库初建
 

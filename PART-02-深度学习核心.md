@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-part-02-深度学习核心"></a>
+<a name="section-078b2f21aff08ab7c585"></a>
 
 # PART-02-深度学习核心
 

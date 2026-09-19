@@ -1,6 +1,6 @@
 > [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-<a name="section-appendix-工具箱"></a>
+<a name="section-e35ff19c8c1542f51ea2"></a>
 
 # APPENDIX-工具箱
 
