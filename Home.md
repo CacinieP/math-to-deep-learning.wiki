@@ -1,7 +1,213 @@
-# 从数学到深度学习
+> [在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning) · [Wiki 首页](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)
 
-系统学习数学与深度学习的知识库。
+<a name="section-纯数学到深度学习用应用数学串联数学知识与深度学习教程"></a>
 
-[在线阅读版](https://caciniep.github.io/math-to-deep-learning/) · [源仓库](https://github.com/CacinieP/math-to-deep-learning)
+# 纯数学到深度学习：用应用数学串联数学知识与深度学习教程
 
-已完成 2026-09-19 数学准确性与 LaTeX 审校，详细修订与验证范围见仓库审核报告。
+**[在线阅读](https://github.com/CacinieP/math-to-deep-learning/wiki/Home)** · [GitHub Wiki](https://github.com/CacinieP/math-to-deep-learning/wiki) · [配套读本](https://github.com/CacinieP/Mathematics-Universe/wiki/Home) · [构建与贡献](https://github.com/CacinieP/math-to-deep-learning/wiki/CONTRIBUTING)
+
+> 同一个数学概念，从纸笔推导（Mathematics-Universe）到 GPU 训练（PyTorch），是一条连续的理解线。
+
+---
+
+<a name="section--姊妹仓库caciniepmathematics-universe"></a>
+
+### 🪐 姊妹仓库：[CacinieP/Mathematics-Universe](https://github.com/CacinieP/Mathematics-Universe)
+
+本仓库的所有内容都以 **纯数学母仓库** 为地基。两个仓库配套使用，形成完整的「数学 → 深度学习」学习闭环：
+
+| 仓库 | 定位 | 回答的问题 |
+|------|------|-----------|
+| 🪐 **[Mathematics-Universe](https://github.com/CacinieP/Mathematics-Universe)** | 纯数学纵向知识图谱（高中→考研→超纲） | "定理怎么证？概念怎么定义？" |
+| 📡 **math-to-deep-learning**（本仓库） | 数学在 ML 中的应用棱镜 | "这个概念怎么变成模型的一层？代码怎么写？" |
+
+> 📌 本仓库文章的上游引用和联系网络可跳转到母仓库的详细推导。**建议同时 Star 两个仓库，对照阅读。**
+
+---
+
+<a name="section--仓库状态"></a>
+
+### 📊 仓库状态
+
+![完成度](https://img.shields.io/badge/完成度-100%25-brightgreen)
+![正文](https://img.shields.io/badge/正文-38篇-blue)
+![更新](https://img.shields.io/badge/最后更新-2026--09--19-orange)
+
+**本次更新（2026-09-19）**：严格复核知识准确性与 LaTeX，补齐定理条件和反例，修复公式漏渲染，新增 GitHub Wiki。详见 [本次审核报告](https://github.com/CacinieP/math-to-deep-learning/wiki/docs--%E5%AE%A1%E6%A0%B8%E6%8A%A5%E5%91%8A-2026-09-19)。
+
+**前次更新（2026-09-17）**：复核数学条件、代码示例与跨仓库链接，新增可搜索的在线阅读版及构建检查。详见 [前次审核报告](https://github.com/CacinieP/math-to-deep-learning/wiki/docs--%E5%AE%A1%E6%A0%B8%E6%8A%A5%E5%91%8A-2026-09-17)。
+
+**前次更新（[2026-08-17] 审核修复）**：依据全量内容审核修复约 110 处数学/代码/链接问题（含补齐 LICENSE、修复目录死链）。前次更新（[2026-07-07] 全量补全）：完成度从 19% → 100%，PART-01 至 PART-05 + APPENDIX 全部填满。详见 [CHANGELOG](https://github.com/CacinieP/math-to-deep-learning/wiki/CHANGELOG)。
+
+---
+
+<a name="section-设计理念"></a>
+
+## 设计理念
+
+本仓库是 [CacinieP/Mathematics-Universe](https://github.com/CacinieP/Mathematics-Universe) 的**应用侧延伸**。纯数学仓库回答"它是什么、为什么成立"，本仓库回答"它怎么用、代码怎么写"。
+
+<a name="section-三层叙事结构"></a>
+
+### 三层叙事结构
+
+每篇文章遵循统一的叙事节奏：
+
+```
+纯数学层（"它是什么"）
+  → 引用 Mathematics-Universe 的详细推导
+应用映射层（"它在ML中变成什么"）
+  → 图示 + 类比 + 直觉
+工程实现层（"代码怎么写"）
+  → Python/PyTorch 最小可运行示例
+```
+
+<a name="section-目录结构"></a>
+
+## 目录结构
+
+<a name="section-part-01数学基础回顾机器学习视角"></a>
+
+### PART-01：数学基础回顾（机器学习视角）
+
+对纯数学仓库的每章内容做"ML裁剪版"——只保留深度学习需要的那部分，去除纯数学中不需要的证明细节。
+
+| 编号 | 内容 | 对应纯数学仓库 |
+|------|------|---------------|
+| 01 | [线性代数（机器学习视角）](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-01-%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80%E5%9B%9E%E9%A1%BE--01-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%EF%BC%88%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E8%A7%86%E8%A7%92%EF%BC%89) | 04-线性代数 |
+| 02 | [概率论与统计（机器学习视角）](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-01-%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80%E5%9B%9E%E9%A1%BE--02-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E7%BB%9F%E8%AE%A1%EF%BC%88%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E8%A7%86%E8%A7%92%EF%BC%89) | 05-概率论与数理统计 |
+| 03 | [微积分与优化（机器学习视角）](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-01-%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80%E5%9B%9E%E9%A1%BE--03-%E5%BE%AE%E7%A7%AF%E5%88%86%E4%B8%8E%E4%BC%98%E5%8C%96%EF%BC%88%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E8%A7%86%E8%A7%92%EF%BC%89) | 03-高等数学 |
+| 04 | [信息论（机器学习视角）](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-01-%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80%E5%9B%9E%E9%A1%BE--04-%E4%BF%A1%E6%81%AF%E8%AE%BA%EF%BC%88%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E8%A7%86%E8%A7%92%EF%BC%89) | 05-概率论与数理统计（母仓库暂无信息论专章） |
+| 05 | [函数空间与逼近论（机器学习视角）](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-01-%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80%E5%9B%9E%E9%A1%BE--05-%E5%87%BD%E6%95%B0%E7%A9%BA%E9%97%B4%E4%B8%8E%E9%80%BC%E8%BF%91%E8%AE%BA%EF%BC%88%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E8%A7%86%E8%A7%92%EF%BC%89) | 03+06 跨章节 |
+
+<a name="section-part-02深度学习核心"></a>
+
+### PART-02：深度学习核心
+
+从零构建深度学习的数学骨架，每节都明确标注其背后的纯数学来源。
+
+| 编号 | 内容 | 核心数学 |
+|------|------|----------|
+| 01 | [神经网络基础](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-02-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A0%B8%E5%BF%83--01-%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80) | 函数复合、线性映射 |
+| 02 | [反向传播](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-02-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A0%B8%E5%BF%83--02-%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD) | 链式法则（高数）→ Jacobi矩阵（线代） |
+| 03 | [优化算法](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-02-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A0%B8%E5%BF%83--03-%E4%BC%98%E5%8C%96%E7%AE%97%E6%B3%95) | 梯度下降、凸优化、Taylor展开 |
+| 04 | [正则化](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-02-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A0%B8%E5%BF%83--04-%E6%AD%A3%E5%88%99%E5%8C%96) | 偏差-方差分解、Sobolev空间 |
+| 05 | [损失函数](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-02-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A0%B8%E5%BF%83--05-%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0) | 概率分布、KL散度、信息论 |
+
+<a name="section-part-03专题映射五条轴线"></a>
+
+### PART-03：专题映射（五条轴线）
+
+**核心部分**——按"纯数学概念 → 深度学习应用"的轴线组织，每条轴线是一条从理论到实践的完整理解链。
+
+| 轴线 | 主题 | 纯数学核心 | 深度学习终点 |
+|------|------|-----------|-------------|
+| **A** | [矩阵分解](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFA-%E7%9F%A9%E9%98%B5%E5%88%86%E8%A7%A3) | 特征值/SVD/QR/Cholesky | PCA → 自编码器 → Neural ODE |
+| **B** | [概率模型](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFB-%E6%A6%82%E7%8E%87%E6%A8%A1%E5%9E%8B) | Bayes/MLE/正态/变分推断 | 贝叶斯网络 → VAE → 扩散模型 |
+| **C** | [优化理论](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFC-%E4%BC%98%E5%8C%96%E7%90%86%E8%AE%BA) | 梯度/凸优化/Taylor/Lagrange | 反向传播 → Adam → 约束优化 |
+| **D** | [函数逼近](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFD-%E5%87%BD%E6%95%B0%E9%80%BC%E8%BF%91) | Weierstrass/Fourier/正交基 | 通用近似定理 → 注意力 → 残差 |
+| **E** | [信息论](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-03-%E4%B8%93%E9%A2%98%E6%98%A0%E5%B0%84--%E8%BD%B4%E7%BA%BFE-%E4%BF%A1%E6%81%AF%E8%AE%BA) | 熵/KL散度/互信息 | 交叉熵 → 信息瓶颈 → RLHF |
+
+<a name="section-part-04从理论到工程"></a>
+
+### PART-04：从理论到工程
+
+数学理论落地时的工程问题——为什么"理论上成立"的东西在GPU上会崩。
+
+| 编号 | 内容 | 涉及的数学 |
+|------|------|-----------|
+| 01 | [数值稳定性](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-04-%E4%BB%8E%E7%90%86%E8%AE%BA%E5%88%B0%E5%B7%A5%E7%A8%8B--01-%E6%95%B0%E5%80%BC%E7%A8%B3%E5%AE%9A%E6%80%A7) | 浮点误差、条件数 |
+| 02 | [梯度消失/爆炸的数学根源](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-04-%E4%BB%8E%E7%90%86%E8%AE%BA%E5%88%B0%E5%B7%A5%E7%A8%8B--02-%E6%A2%AF%E5%BA%A6%E6%B6%88%E5%A4%B1%E7%88%86%E7%82%B8%E7%9A%84%E6%95%B0%E5%AD%A6%E6%A0%B9%E6%BA%90) | 矩阵乘积范数、谱半径 |
+| 03 | [BatchNorm的统计视角](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-04-%E4%BB%8E%E7%90%86%E8%AE%BA%E5%88%B0%E5%B7%A5%E7%A8%8B--03-BatchNorm%E7%9A%84%E7%BB%9F%E8%AE%A1%E8%A7%86%E8%A7%92) | 协方差、白化、分布对齐 |
+| 04 | [注意力机制的线性代数本质](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-04-%E4%BB%8E%E7%90%86%E8%AE%BA%E5%88%B0%E5%B7%A5%E7%A8%8B--04-%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6%E7%9A%84%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E6%9C%AC%E8%B4%A8) | Softmax=概率归一化、QKV=基变换 |
+| 05 | [Transformer的谱分析](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-04-%E4%BB%8E%E7%90%86%E8%AE%BA%E5%88%B0%E5%B7%A5%E7%A8%8B--05-Transformer%E7%9A%84%E8%B0%B1%E5%88%86%E6%9E%90) | 注意力矩阵的特征值、SVD |
+
+<a name="section-part-05前沿中的数学"></a>
+
+### PART-05：前沿中的数学
+
+最新模型背后的数学前沿——持续更新。
+
+| 编号 | 内容 | 数学前沿 |
+|------|------|---------|
+| 01 | [Diffusion模型的随机微分方程](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-05-%E5%89%8D%E6%B2%BF%E4%B8%AD%E7%9A%84%E6%95%B0%E5%AD%A6--01-Diffusion%E6%A8%A1%E5%9E%8B%E7%9A%84SDE%E8%A7%86%E8%A7%92) | SDE、Ornstein-Uhlenbeck过程 |
+| 02 | [流模型与微分同胚](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-05-%E5%89%8D%E6%B2%BF%E4%B8%AD%E7%9A%84%E6%95%B0%E5%AD%A6--02-%E6%B5%81%E6%A8%A1%E5%9E%8B%E4%B8%8E%E5%BE%AE%E5%88%86%E5%90%8C%E8%83%9A) | 微分几何、Jacobian行列式 |
+| 03 | [图神经网络的谱图理论](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-05-%E5%89%8D%E6%B2%BF%E4%B8%AD%E7%9A%84%E6%95%B0%E5%AD%A6--03-%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E8%B0%B1%E5%9B%BE%E7%90%86%E8%AE%BA) | 图Laplacian、谱聚类 |
+| 04 | [大语言模型的缩放定律](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-05-%E5%89%8D%E6%B2%BF%E4%B8%AD%E7%9A%84%E6%95%B0%E5%AD%A6--04-%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%BC%A9%E6%94%BE%E5%AE%9A%E5%BE%8B) | 幂律、相变、临界现象 |
+| 05 | [RLHF的博弈论视角](https://github.com/CacinieP/math-to-deep-learning/wiki/PART-05-%E5%89%8D%E6%B2%BF%E4%B8%AD%E7%9A%84%E6%95%B0%E5%AD%A6--05-RLHF%E7%9A%84%E5%8D%9A%E5%BC%88%E8%AE%BA%E8%A7%86%E8%A7%92) | 纳什均衡、潜在博弈 |
+
+<a name="section-appendix工具箱"></a>
+
+### APPENDIX：工具箱
+
+- [公式速查](https://github.com/CacinieP/math-to-deep-learning/wiki/APPENDIX-%E5%B7%A5%E5%85%B7%E7%AE%B1--%E5%85%AC%E5%BC%8F%E9%80%9F%E6%9F%A5) — 深度学习中最常用的数学公式速查表
+- [代码实现映射](https://github.com/CacinieP/math-to-deep-learning/wiki/APPENDIX-%E5%B7%A5%E5%85%B7%E7%AE%B1--%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0%E6%98%A0%E5%B0%84) — 数学概念 → PyTorch API 对照表
+- [常见陷阱与反例](https://github.com/CacinieP/math-to-deep-learning/wiki/APPENDIX-%E5%B7%A5%E5%85%B7%E7%AE%B1--%E5%B8%B8%E8%A7%81%E9%99%B7%E9%98%B1%E4%B8%8E%E5%8F%8D%E4%BE%8B) — 数学直觉在ML中失效的场景
+
+<a name="section-如何阅读"></a>
+
+## 如何阅读
+
+<a name="section-如果你是深度学习初学者"></a>
+
+### 如果你是深度学习初学者
+
+```
+PART-01（选你薄弱的那章）→ PART-02（01-05按顺序）→ PART-03 轴线A
+```
+
+<a name="section-如果你有ml基础想深入理解为什么"></a>
+
+### 如果你有ML基础，想深入理解"为什么"
+
+```
+直接进 PART-03，选你最感兴趣的一条轴线，顺着读到底
+```
+
+<a name="section-如果你要攻克具体难题"></a>
+
+### 如果你要攻克具体难题
+
+```
+PART-04（梯度消失、数值稳定性等工程问题）→ PART-05（前沿模型）
+```
+
+<a name="section-如果你在备考或复习数学"></a>
+
+### 如果你在备考或复习数学
+
+```
+Mathematics-Universe（纯数学）→ PART-01（ML视角裁剪版）→ PART-03（轴线映射）
+```
+
+<a name="section-与-mathematics-universe-的关系"></a>
+
+## 与 Mathematics-Universe 的关系
+
+| 仓库 | 定位 | 回答的问题 |
+|------|------|-----------|
+| [Mathematics-Universe](https://github.com/CacinieP/Mathematics-Universe) | 纯数学纵向知识图谱 | "定理怎么证？概念怎么定义？" |
+| **math-to-deep-learning** | 数学在ML中的应用棱镜 | "这个概念怎么变成模型的一层？代码怎么写？" |
+
+两个仓库通过文章中的标准 Markdown 链接互联；在线阅读版会自动跳转到配套读本的对应章节。
+
+<a name="section-难度标注"></a>
+
+## 难度标注
+
+- `[基础]` — 需要高中数学 + 一点编程经验
+- `[标准]` — 需要大学数学 + ML入门（能写MNIST分类器）
+- `[进阶]` — 需要扎实的数学 + 中等ML经验
+- `[前沿]` — 需要数学 + ML + 追踪论文的能力
+
+<a name="section-贡献"></a>
+
+## 贡献
+
+见 [CONTRIBUTING.md](https://github.com/CacinieP/math-to-deep-learning/wiki/CONTRIBUTING)
+
+<a name="section-许可证"></a>
+
+## 许可证
+
+CC-BY-SA-4.0 — 与 Mathematics-Universe 一致
