@@ -1,1 +1,1 @@
-内容按 [CC BY-SA 4.0](https://github.com/CacinieP/math-to-deep-learning/blob/main/LICENSE) 共享。源版本：[a4f551f](https://github.com/CacinieP/math-to-deep-learning/commit/a4f551ff0e316914f6ac1d2487037d50020a55a0)。请在源仓库修改正文，再重新生成 Wiki。
+内容按 [CC BY-SA 4.0](https://github.com/CacinieP/math-to-deep-learning/blob/main/LICENSE) 共享。源版本：[027bf89](https://github.com/CacinieP/math-to-deep-learning/commit/027bf897292ce3560f8440f794b844dc6e2e839d)。请在源仓库修改正文，再重新生成 Wiki。

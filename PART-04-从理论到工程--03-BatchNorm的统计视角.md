@@ -26,7 +26,7 @@
 
 
 
-要求 $`0<\operatorname{Var}(X)<\infty`$。标准化后 $`\mathbb{E}[\tilde X] = 0`$，$`\text{Var}(\tilde X) = 1`$。**消除尺度和偏移差异**，让不同特征在同一量纲下比较。
+要求 $`0<\mathop{\mathrm{Var}}\nolimits(X)<\infty`$。标准化后 $`\mathbb{E}[\tilde X] = 0`$，$`\text{Var}(\tilde X) = 1`$。**消除尺度和偏移差异**，让不同特征在同一量纲下比较。
 
 > 📖 期望与方差：[数字特征详解](https://github.com/CacinieP/Mathematics-Universe/wiki/05-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1--04-%E6%95%B0%E5%AD%97%E7%89%B9%E5%BE%81--%E6%95%B0%E5%AD%97%E7%89%B9%E5%BE%81%E8%AF%A6%E8%A7%A3)
 
